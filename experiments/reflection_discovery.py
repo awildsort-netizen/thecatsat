@@ -189,7 +189,7 @@ def experiment_coverage_against_registered(discovered: dict[str, tuple[OperatorC
 
 
 def main() -> None:
-    modules = ("sat_field", "composer", "disass.stream", "attention_policies")
+    modules = ("sat_field", "composer", "disass.stream", "disass.attention")
     discovered = experiment_module_surface(modules)
     experiment_provider_fit(discovered)
     experiment_safety_audit(discovered)

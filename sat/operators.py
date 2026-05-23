@@ -4,12 +4,13 @@
 from __future__ import annotations
 
 import math
-from typing import Callable, Mapping
+from typing import Mapping
 
 from composer import (
     Composer,
     FieldContext,
     FieldOperator,
+    OperatorRegistry,
     materialize_function_operator,
     operator_candidate,
     require_keys,
@@ -24,25 +25,9 @@ import calorie.sprites as sprites
 # ---------------------------------------------------------------------------
 EXCITABLE_POLICY = "excitable_fiber"
 CURRICULUM_SEED_POLICY = sat_curriculum.CURRICULUM_SEED_POLICY
-EFFECT_BASIS = ("pressure", "bridge", "loop_escape", "memory")
-OperatorFactory = Callable[[], FieldOperator]
-_OPERATOR_REGISTRY: dict[str, list[OperatorFactory]] = {"solver": [], "trial": []}
-
-
-def sat_operator(group: str) -> Callable[[OperatorFactory], OperatorFactory]:
-    """Collect SAT operator factories under an explicit composer group."""
-    if group not in _OPERATOR_REGISTRY:
-        raise ValueError(f"unknown SAT operator group: {group}")
-
-    def _register(factory: OperatorFactory) -> OperatorFactory:
-        _OPERATOR_REGISTRY[group].append(factory)
-        return factory
-
-    return _register
-
-
-def _operators_for(group: str) -> tuple[FieldOperator, ...]:
-    return tuple(factory() for factory in _OPERATOR_REGISTRY[group])
+EFFECT_BASIS = sat_curriculum.EFFECT_BASIS
+_OPERATOR_REGISTRY = OperatorRegistry(("solver", "trial"))
+sat_operator = _OPERATOR_REGISTRY.register
 
 
 def formula_graph(formula: list) -> sat_field.FormulaGraph:
@@ -494,7 +479,7 @@ def _spin_update_operator() -> FieldOperator:
 
 def build_solver_composer() -> Composer:
     """Returns a Composer registered with all furnace step operators."""
-    return Composer(operators=_operators_for("solver"))
+    return Composer(operators=_OPERATOR_REGISTRY.operators_for("solver"))
 
 
 # ---------------------------------------------------------------------------
@@ -1197,5 +1182,5 @@ def _excitable_trace_metrics(
 
 def build_trial_composer() -> Composer:
     """Returns a Composer for a single benchmark trial (E1–E4 operators + graph)."""
-    return Composer(operators=_operators_for("trial"))
+    return Composer(operators=_OPERATOR_REGISTRY.operators_for("trial"))
 

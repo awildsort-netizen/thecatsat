@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
 
+from composer import IterationContract, restore_renamed_outputs, run_iteration_contract
 import sat.field as sat_field
 
 
@@ -128,7 +129,7 @@ def generate_structural_unsat(variables: int, clauses: int, clause_size: int, rn
     return formula[:clauses]
 
 
-_EPOCH_TARGETS = (
+SOLVER_ITERATION_TARGETS = (
     "pressures", "clause_frustrations", "unsatisfied", "influence_matrix",
     "heat", "free_energy", "integration", "entropy",
     "best_spins", "best_unsatisfied",
@@ -166,28 +167,30 @@ def sat_before_step(ctx, _index):
     return {}
 
 
+SAT_ITERATION_CONTRACT = IterationContract(
+    targets=SOLVER_ITERATION_TARGETS,
+    rename_map=SAT_RENAME_MAP,
+    preserve=SAT_PRESERVE,
+    step_key="t",
+    before_step=sat_before_step,
+)
+
+
 def restore_iteration_outputs(ctx: dict[str, object]) -> dict[str, object]:
-    restored = dict(ctx)
-    for src, dst in SAT_RENAME_MAP.items():
-        if dst in restored:
-            restored[src] = restored[dst]
-    return restored
+    return restore_renamed_outputs(ctx, SAT_RENAME_MAP)
 
 
 def run_solver_iteration(composer, ctx: dict[str, object], steps: int, collect=()):
-    return composer.iterate(
-        _EPOCH_TARGETS,
-        count=steps,
-        initial_context=ctx,
-        rename_map=SAT_RENAME_MAP,
-        preserve=SAT_PRESERVE,
-        step_key="t",
-        before_step=sat_before_step,
+    return run_iteration_contract(
+        composer,
+        SAT_ITERATION_CONTRACT,
+        steps,
+        ctx,
         collect=collect,
     )
 
 
-def _init_epoch_context(
+def initial_solver_context(
     *,
     formula: CNF,
     variables: int,
@@ -260,7 +263,7 @@ def run_furnace(
     from sat.operators import build_solver_composer
 
     composer = build_solver_composer()
-    ctx = _init_epoch_context(
+    ctx = initial_solver_context(
         formula=formula,
         variables=variables,
         steps=steps,
@@ -427,11 +430,6 @@ def _adaptive_activation_state(samples: Sequence[FurnaceSample], unsatisfied: in
     if oscillating_without_gain:
         return True, "active_oscillating_without_gain"
     return False, "inactive_progressing"
-
-
-def _adaptive_should_activate(samples: Sequence[FurnaceSample], unsatisfied: int, best_unsatisfied: int) -> bool:
-    active, _ = _adaptive_activation_state(samples, unsatisfied, best_unsatisfied)
-    return active
 
 
 def _trace_operator(

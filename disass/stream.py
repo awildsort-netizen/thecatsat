@@ -27,19 +27,21 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Iterable, Iterator
 
+from disass.attention import AttentionPayload, AttentionPolicy, latest_wins
+
 
 @dataclass(frozen=True)
 class GeneToken:
     """A single decoded gene token after motif expansion.
 
     ``window`` is the label of the type window active when this token was
-    emitted (``None`` if no window is open). ``attention`` carries an
-    inheritance hint from the most recent ``A:`` token, consumed on use.
+    emitted (``None`` if no window is open). ``attention`` carries the
+    payload resolved from queued ``A:`` tokens, consumed on use.
     """
 
     name: str
     window: str | None = None
-    attention: str | None = None
+    attention: AttentionPayload = None
 
 
 @dataclass
@@ -49,7 +51,7 @@ class StreamState:
     emitted: list[GeneToken] = field(default_factory=list)
     motifs: dict[int, tuple[str, ...]] = field(default_factory=dict)
     window_stack: list[str] = field(default_factory=list)
-    pending_attention: str | None = None
+    pending_attention: list[str] = field(default_factory=list)
     ended: bool = False
 
     @property
@@ -77,8 +79,9 @@ class StreamableGenome:
     ``composable_now()``.
     """
 
-    def __init__(self) -> None:
+    def __init__(self, attention_policy: AttentionPolicy = latest_wins) -> None:
         self.state = StreamState()
+        self.attention_policy = attention_policy
 
     def feed(self, token: str) -> None:
         if self.state.ended:
@@ -97,7 +100,7 @@ class StreamableGenome:
             if self.state.window_stack:
                 self.state.window_stack.pop()
         elif head == "A":
-            self.state.pending_attention = rest
+            self.state.pending_attention.append(rest)
         elif head == "E":
             self.state.ended = True
         else:
@@ -108,8 +111,8 @@ class StreamableGenome:
             self.feed(token)
 
     def _emit(self, name: str) -> None:
-        attention = self.state.pending_attention
-        self.state.pending_attention = None
+        attention = self.attention_policy(tuple(self.state.pending_attention))
+        self.state.pending_attention.clear()
         self.state.emitted.append(
             GeneToken(name=name, window=self.state.window, attention=attention)
         )
@@ -126,22 +129,26 @@ class StreamableGenome:
         self.state.motifs[slot] = names
 
 
-def stream(tokens: Iterable[str]) -> StreamState:
+def stream(
+    tokens: Iterable[str], attention_policy: AttentionPolicy = latest_wins
+) -> StreamState:
     """Decode an entire token iterable and return the final state."""
 
-    genome = StreamableGenome()
+    genome = StreamableGenome(attention_policy=attention_policy)
     genome.feed_all(tokens)
     return genome.state
 
 
-def iter_partial_states(tokens: Iterable[str]) -> Iterator[StreamState]:
+def iter_partial_states(
+    tokens: Iterable[str], attention_policy: AttentionPolicy = latest_wins
+) -> Iterator[StreamState]:
     """Yield the decoder state after each consumed token.
 
     Useful for tests and for planners that want to observe how composable
     pathways grow as the stream unfolds.
     """
 
-    genome = StreamableGenome()
+    genome = StreamableGenome(attention_policy=attention_policy)
     for token in tokens:
         genome.feed(token)
         yield genome.state

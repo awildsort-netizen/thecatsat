@@ -5,6 +5,7 @@ from __future__ import annotations
 import unittest
 
 from composer import Composer, FieldOperator
+from disass.attention import accumulate
 
 from disass.stream import (
     StreamableGenome,
@@ -102,6 +103,11 @@ class StreamableGeneTests(unittest.TestCase):
         first, second = state.emitted
         self.assertEqual(first.attention, "carry_pressure")
         self.assertIsNone(second.attention)
+
+    def test_attention_policy_can_accumulate_multiple_hints(self) -> None:
+        state = stream(["A:first", "A:second", "L:clause_pressure", "E"], attention_policy=accumulate)
+
+        self.assertEqual(state.emitted[0].attention, ("first", "second"))
 
     def test_pathway_hint_filters_to_known_composer_operators(self) -> None:
         def make_op(name: str, outputs: tuple[str, ...]) -> FieldOperator:

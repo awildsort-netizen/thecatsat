@@ -46,34 +46,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import sat.furnace as sat_furnace
 import sat.metabolism as sm
 import disass.stream as gene_stream
-from sat.furnace import _EPOCH_TARGETS, _init_epoch_context
+from sat.furnace import initial_solver_context, restore_iteration_outputs, run_solver_iteration
 from sat.operators import EXCITABLE_POLICY, build_solver_composer
 
-
-# Same rename contract used by experiments/sat_as_composer.py — keeps the
-# per-epoch DAG cyclic-by-rename instead of cyclic-by-error.
-_SAT_RENAME_MAP = {
-    "next_spins": "spins",
-    "next_velocity": "velocity",
-    "samples": "prev_samples",
-    "spatial_samples": "prev_spatial_samples",
-    "operator_traces": "prev_operator_traces",
-    "best_spins": "prev_best_spins",
-    "best_unsatisfied": "prev_best_unsatisfied",
-    "concentrations": "prev_concentrations",
-}
-_SAT_PRESERVE = ("fiber_memory",)
-
-
-def _sat_before_step(ctx, index):
-    prev_samples = ctx.get("prev_samples") or []
-    if prev_samples:
-        ctx["previous_unsatisfied"] = prev_samples[-1].unsatisfied_clauses
-        ctx["previous_integration"] = prev_samples[-1].integration
-    else:
-        ctx["previous_unsatisfied"] = ctx.get("prev_best_unsatisfied", 0)
-        ctx["previous_integration"] = 0.0
-    return {}
 
 
 @dataclass(frozen=True)
@@ -116,7 +91,7 @@ def run_metabolism(
 ) -> MetabolismTrace:
     composer = build_solver_composer()
     rng = random.Random(seed)
-    ctx = _init_epoch_context(
+    ctx = initial_solver_context(
         formula=formula,
         variables=variables,
         steps=steps,
@@ -135,20 +110,13 @@ def run_metabolism(
     )
     initial_assignment = sm.spins_to_assignment(ctx["spins"])
 
-    iteration = composer.iterate(
-        _EPOCH_TARGETS,
-        count=steps,
-        initial_context=ctx,
-        rename_map=_SAT_RENAME_MAP,
-        preserve=_SAT_PRESERVE,
-        step_key="t",
-        before_step=_sat_before_step,
+    iteration = run_solver_iteration(
+        composer,
+        ctx,
+        steps,
         collect=("next_spins",),
     )
-    final_ctx = dict(iteration.context)
-    for src, dst in _SAT_RENAME_MAP.items():
-        if dst in final_ctx:
-            final_ctx[src] = final_ctx[dst]
+    final_ctx = restore_iteration_outputs(iteration.context)
     final = composer.run(
         ("final_assignment", "solved", "furnace_result"), final_ctx,
     )

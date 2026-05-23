@@ -28,13 +28,12 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Mapping
 
-from composer import Composer, FieldOperator
+from composer import Composer, FieldOperator, OperatorRegistry
 import sat.furnace as sat_furnace
 import sat.metabolism as sm
 from sat.furnace import (
-    _EPOCH_TARGETS,
-    _init_epoch_context,
     clause_satisfied,
+    initial_solver_context,
     restore_iteration_outputs,
     run_solver_iteration,
 )
@@ -184,7 +183,7 @@ def furnace_solve_via_iterate(
 ) -> SolveResult:
     composer = build_solver_composer()
     rng = random.Random(seed)
-    ctx = _init_epoch_context(
+    ctx = initial_solver_context(
         formula=formula,
         variables=variables,
         steps=steps,
@@ -248,9 +247,14 @@ def furnace_solve_via_iterate(
     )
 
 
+_BENCHMARK_SOLVERS = OperatorRegistry(("solver",))
+benchmark_solver = _BENCHMARK_SOLVERS.register
+
+
 # ---------------------------------------------------------------------------
 # Benchmark composer.
 # ---------------------------------------------------------------------------
+@benchmark_solver("solver")
 def _brute_op() -> FieldOperator:
     def _run(ctx):
         return {"brute_result": brute_force_solve(ctx["formula"], ctx["variables"])}
@@ -263,6 +267,7 @@ def _brute_op() -> FieldOperator:
     )
 
 
+@benchmark_solver("solver")
 def _dpll_op() -> FieldOperator:
     def _run(ctx):
         return {"dpll_result": dpll_solve(ctx["formula"], ctx["variables"])}
@@ -275,6 +280,7 @@ def _dpll_op() -> FieldOperator:
     )
 
 
+@benchmark_solver("solver")
 def _furnace_op() -> FieldOperator:
     def _run(ctx):
         return {
@@ -301,4 +307,5 @@ def build_sat_benchmark_composer() -> Composer:
     the furnace also reads optional ``furnace_steps`` and ``furnace_seed``.
     Targets: ``brute_result``, ``dpll_result``, ``furnace_benchmark_result``.
     """
-    return Composer([_brute_op(), _dpll_op(), _furnace_op()])
+    return Composer(_BENCHMARK_SOLVERS.operators_for("solver"))
+

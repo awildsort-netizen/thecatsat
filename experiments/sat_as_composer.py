@@ -25,7 +25,12 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import sat.furnace as sat_furnace
-from sat.furnace import _EPOCH_TARGETS, _init_epoch_context
+from sat.furnace import (
+    SOLVER_ITERATION_TARGETS,
+    initial_solver_context,
+    restore_iteration_outputs,
+    run_solver_iteration,
+)
 from sat.operators import build_solver_composer
 
 
@@ -49,7 +54,7 @@ def experiment_plan_visibility() -> None:
     banner("1. The solver composer's per-epoch plan is just a DAG")
     composer = build_solver_composer()
     available = (
-        # everything _init_epoch_context seeds before the first call
+        # everything initial_solver_context seeds before the first call
         "formula", "variables", "steps", "temperature", "learning_rate",
         "inertia", "noise", "adaptive", "policy", "spike_threshold",
         "spike_slope", "memory_decay", "memory_drive", "planted_assignment",
@@ -59,8 +64,8 @@ def experiment_plan_visibility() -> None:
         "prev_best_spins", "prev_best_unsatisfied", "prev_concentrations",
         "previous_unsatisfied", "previous_integration", "t",
     )
-    plan = composer.plan(_EPOCH_TARGETS, available)
-    graph = composer.graph(_EPOCH_TARGETS, available)
+    plan = composer.plan(SOLVER_ITERATION_TARGETS, available)
+    graph = composer.graph(SOLVER_ITERATION_TARGETS, available)
     print(f"  operators in order ({len(plan.order)}):")
     for i, name in enumerate(plan.order, 1):
         print(f"    {i:>2}. {name}")
@@ -78,35 +83,6 @@ def experiment_plan_visibility() -> None:
     print("  registered operators. No solver-specific control flow lives")
     print("  outside the composer plan itself.")
 
-
-_SAT_RENAME_MAP = {
-    # Per-step state that becomes the next step's input under a different name.
-    "next_spins": "spins",
-    "next_velocity": "velocity",
-    "samples": "prev_samples",
-    "spatial_samples": "prev_spatial_samples",
-    "operator_traces": "prev_operator_traces",
-    "best_spins": "prev_best_spins",
-    "best_unsatisfied": "prev_best_unsatisfied",
-    "concentrations": "prev_concentrations",
-}
-
-# fiber_memory is in _EPOCH_TARGETS but no operator produces it — it is
-# initial state mutated in-place by downstream operators. ``preserve`` tells
-# ``iterate`` to keep it across the stale-key sweep.
-_SAT_PRESERVE = ("fiber_memory",)
-
-
-def _sat_before_step(ctx, index):
-    """Derive scalar previous-step metrics from the renamed prev_samples list."""
-    prev_samples = ctx.get("prev_samples") or []
-    if prev_samples:
-        ctx["previous_unsatisfied"] = prev_samples[-1].unsatisfied_clauses
-        ctx["previous_integration"] = prev_samples[-1].integration
-    else:
-        ctx["previous_unsatisfied"] = ctx.get("prev_best_unsatisfied", 0)
-        ctx["previous_integration"] = 0.0
-    return {}
 
 
 def experiment_run_furnace_is_a_driver() -> None:
@@ -131,7 +107,7 @@ def experiment_run_furnace_is_a_driver() -> None:
           f"steps_recorded={len(result.samples)}")
 
     composer = build_solver_composer()
-    ctx = _init_epoch_context(
+    ctx = initial_solver_context(
         formula=formula,
         variables=variables,
         steps=20,
@@ -148,23 +124,16 @@ def experiment_run_furnace_is_a_driver() -> None:
         spike_threshold=0.35,
         spike_slope=8.0,
     )
-    iteration = composer.iterate(
-        _EPOCH_TARGETS,
-        count=20,
-        initial_context=ctx,
-        rename_map=_SAT_RENAME_MAP,
-        preserve=_SAT_PRESERVE,
-        step_key="t",
-        before_step=_sat_before_step,
+    iteration = run_solver_iteration(
+        composer,
+        ctx,
+        20,
         collect=("samples",),
     )
     # Restore renamed sources so the post-iteration composer.run reads the
     # final per-step outputs (samples, best_spins, ...) rather than re-running
     # the per-step operators on top of the carry-forward state.
-    final_ctx = dict(iteration.context)
-    for src, dst in _SAT_RENAME_MAP.items():
-        if dst in final_ctx:
-            final_ctx[src] = final_ctx[dst]
+    final_ctx = restore_iteration_outputs(iteration.context)
     final = composer.run(
         ("final_assignment", "solved", "furnace_result"), final_ctx,
     )
@@ -182,7 +151,7 @@ def experiment_run_furnace_is_a_driver() -> None:
     print(f"  equivalence: {same}")
     print(f"  iteration trace has {len(iteration.steps)} step snapshots.")
     print()
-    print("  Observation: composer.iterate(_EPOCH_TARGETS, count=20, rename_map=...)")
+    print("  Observation: run_solver_iteration(composer, ctx, count=20)")
     print("  reproduces run_furnace exactly. The hand-rolled ``for t in range(steps)``")
     print("  has collapsed into a single counted-cycle call. The cycle in the")
     print("  per-epoch dependency graph (next_spins -> spins, samples ->")
@@ -199,7 +168,7 @@ def experiment_what_resists_being_a_composer() -> None:
         print(f"    - {name}")
     print()
     print("  The remaining 'solver' code is:")
-    print("    * _init_epoch_context: seeds initial dataclass state (memory")
+    print("    * initial_solver_context: seeds initial dataclass state (memory")
     print("      fiber, control_state). Could become an init operator with")
     print("      explicit outputs, but it is run-once not per-step.")
     print("    * the time loop: now expressible as composer.iterate with a")

@@ -751,7 +751,7 @@ def solver_composition_genome() -> CompositionGenome:
     )
     return composition_genome_for_targets(
         composer,
-        sat_furnace._EPOCH_TARGETS,  # type: ignore[attr-defined]
+        sat_furnace.SOLVER_ITERATION_TARGETS,
         available,
     )
 

@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from attention_policies import (
+from disass.attention import (
     POLICIES,
     accumulate,
     first_wins,
@@ -80,6 +80,13 @@ class AttentionPolicyTests(unittest.TestCase):
                 ("carry_bridge", "override_bridge"),
             ),
         )
+
+    def test_stream_decoder_accepts_attention_policy(self) -> None:
+        from disass.stream import stream
+
+        state = stream(["A:a", "A:b", "L:x", "E"], attention_policy=accumulate)
+        self.assertEqual(state.emitted[0].attention, ("a", "b"))
+
 
     def test_policies_diverge_only_when_queue_has_multiple_hints(self) -> None:
         queues = replay_attention_queues(
