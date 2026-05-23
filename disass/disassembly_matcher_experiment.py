@@ -16,7 +16,7 @@ It demonstrates two things on real SAT functions:
     enough cues to propose names for an operator and its locals. That is
     the *cue layer* that any future bytecode->Python pass would consume.
 
-Run with: ``python experiments/disassembly_matcher.py``
+Run with: ``python disass/disassembly_matcher_experiment.py``
 """
 
 from __future__ import annotations
@@ -26,14 +26,14 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from disassembly_matcher import (
+from disass.disassembly_matcher import (
     disassembly_match,
     naming_cues,
     operator_name_candidates,
 )
-from sat_field import formula_graph, formula_graph_to_adjacency
-from sat_furnace import _clause_pressures
-from sat_metabolism import (
+from sat.field import formula_graph, formula_graph_to_adjacency
+from sat.furnace import _clause_pressures
+from sat.metabolism import (
     assignment_hamming_movement,
     motif_reuse_count,
     operator_gene_entropy,

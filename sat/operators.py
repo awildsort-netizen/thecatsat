@@ -1,15 +1,11 @@
 #!/usr/bin/env python3
-"""Operator registrations for SAT graph-field and solver composition targets."""
+"""SAT-specific operators for composer-based solver workflows."""
 
 from __future__ import annotations
 
 import math
-from collections.abc import Mapping
+from typing import Callable, Mapping
 
-import sat_field
-import sat_curriculum
-import sat_furnace
-import sprite_detector
 from composer import (
     Composer,
     FieldContext,
@@ -18,11 +14,35 @@ from composer import (
     operator_candidate,
     require_keys,
 )
+import sat.curriculum as sat_curriculum
+import sat.field as sat_field
+import sat.furnace as sat_furnace
+import calorie.sprites as sprites
 
-
+# ---------------------------------------------------------------------------
+# SAT-specific operator registrations
+# ---------------------------------------------------------------------------
 EXCITABLE_POLICY = "excitable_fiber"
 CURRICULUM_SEED_POLICY = sat_curriculum.CURRICULUM_SEED_POLICY
 EFFECT_BASIS = ("pressure", "bridge", "loop_escape", "memory")
+OperatorFactory = Callable[[], FieldOperator]
+_OPERATOR_REGISTRY: dict[str, list[OperatorFactory]] = {"solver": [], "trial": []}
+
+
+def sat_operator(group: str) -> Callable[[OperatorFactory], OperatorFactory]:
+    """Collect SAT operator factories under an explicit composer group."""
+    if group not in _OPERATOR_REGISTRY:
+        raise ValueError(f"unknown SAT operator group: {group}")
+
+    def _register(factory: OperatorFactory) -> OperatorFactory:
+        _OPERATOR_REGISTRY[group].append(factory)
+        return factory
+
+    return _register
+
+
+def _operators_for(group: str) -> tuple[FieldOperator, ...]:
+    return tuple(factory() for factory in _OPERATOR_REGISTRY[group])
 
 
 def formula_graph(formula: list) -> sat_field.FormulaGraph:
@@ -42,7 +62,7 @@ def graph_runners(
     graph_adjacency: dict,
     runner_quantile: float = 0.90,
 ) -> list:
-    return sprite_detector.detect_graph_runners(
+    return sprites.detect_graph_runners(
         spatial_samples,
         graph_adjacency,
         quantile=float(runner_quantile),
@@ -57,18 +77,22 @@ def _function_operator(
     return materialize_function_operator(operator_candidate(function), outputs=outputs, name=name)
 
 
+@sat_operator("trial")
 def _formula_graph_operator() -> FieldOperator:
     return _function_operator(formula_graph)
 
 
+@sat_operator("trial")
 def _formula_adjacency_operator() -> FieldOperator:
     return _function_operator(graph_adjacency)
 
 
+@sat_operator("trial")
 def _spatial_samples_operator() -> FieldOperator:
     return _function_operator(spatial_samples)
 
 
+@sat_operator("trial")
 def _graph_runners_operator() -> FieldOperator:
     return _function_operator(graph_runners)
 
@@ -154,6 +178,7 @@ def adaptive_control(
     )
 
 
+@sat_operator("solver")
 def _clause_pressure_operator() -> FieldOperator:
     return _function_operator(
         clause_pressure,
@@ -162,10 +187,12 @@ def _clause_pressure_operator() -> FieldOperator:
     )
 
 
+@sat_operator("solver")
 def _influence_lift_operator() -> FieldOperator:
     return _function_operator(influence_lift, outputs=("influence_matrix",), name="solver.influence_lift")
 
 
+@sat_operator("solver")
 def _adaptive_gate_operator() -> FieldOperator:
     return _function_operator(
         adaptive_gate,
@@ -174,10 +201,12 @@ def _adaptive_gate_operator() -> FieldOperator:
     )
 
 
+@sat_operator("solver")
 def _adaptive_strength_operator() -> FieldOperator:
     return _function_operator(adaptive_strength, outputs=("adaptive_gain",), name="solver._adaptive_strength")
 
 
+@sat_operator("solver")
 def _adaptive_control_operator() -> FieldOperator:
     return _function_operator(adaptive_control, outputs=("control_state",), name="solver.adaptive_control")
 
@@ -208,18 +237,27 @@ def operator_effects(
     }
 
 
-def _bias_operators() -> list[FieldOperator]:
-    return [
-        _function_operator(bridge_bias, name="solver.bridge_bias"),
-        _function_operator(loop_escape_bias, outputs=("_loop_escape_bias",), name="solver._loop_escape_bias"),
-        _function_operator(memory_bias, name="solver.memory_bias"),
-    ]
+@sat_operator("solver")
+def _bridge_bias_operator() -> FieldOperator:
+    return _function_operator(bridge_bias, name="solver.bridge_bias")
 
 
+@sat_operator("solver")
+def _loop_escape_bias_operator() -> FieldOperator:
+    return _function_operator(loop_escape_bias, outputs=("_loop_escape_bias",), name="solver._loop_escape_bias")
+
+
+@sat_operator("solver")
+def _memory_bias_operator() -> FieldOperator:
+    return _function_operator(memory_bias, name="solver.memory_bias")
+
+
+@sat_operator("solver")
 def _operator_effects_operator() -> FieldOperator:
     return _function_operator(operator_effects, name="solver.operator_effects")
 
 
+@sat_operator("solver")
 def _concentration_field_operator() -> FieldOperator:
     """Compute transported operator concentrations over the fixed effect basis."""
     def _run(ctx: FieldContext) -> Mapping[str, object]:
@@ -290,6 +328,7 @@ def _concentration_field_operator() -> FieldOperator:
     )
 
 
+@sat_operator("solver")
 def _excitation_inhibition_operator() -> FieldOperator:
     """Decompose concentration channels into excitatory and inhibitory fields."""
     def _run(ctx: FieldContext) -> Mapping[str, object]:
@@ -352,6 +391,7 @@ def _excitation_inhibition_operator() -> FieldOperator:
     )
 
 
+@sat_operator("solver")
 def _spike_gate_operator() -> FieldOperator:
     """Apply smooth threshold activation to the local field strength."""
     def _run(ctx: FieldContext) -> Mapping[str, object]:
@@ -375,6 +415,7 @@ def _spike_gate_operator() -> FieldOperator:
     )
 
 
+@sat_operator("solver")
 def _mixed_drive_operator() -> FieldOperator:
     """Blend operator effect channels into one spike-modulated drive vector."""
     def _run(ctx: FieldContext) -> Mapping[str, object]:
@@ -410,6 +451,7 @@ def _mixed_drive_operator() -> FieldOperator:
     )
 
 
+@sat_operator("solver")
 def _spin_update_operator() -> FieldOperator:
     """Wraps sat_furnace._spin_update_step; outputs next_spins, next_velocity, drive_values."""
     def _run(ctx: FieldContext) -> Mapping[str, object]:
@@ -452,34 +494,7 @@ def _spin_update_operator() -> FieldOperator:
 
 def build_solver_composer() -> Composer:
     """Returns a Composer registered with all furnace step operators."""
-    bias_ops = _bias_operators()
-    return Composer(
-        operators=(
-            _clause_pressure_operator(),
-            _influence_lift_operator(),
-            _adaptive_gate_operator(),
-            _adaptive_strength_operator(),
-            _adaptive_control_operator(),
-            *bias_ops,
-            _operator_effects_operator(),
-            _concentration_field_operator(),
-            _excitation_inhibition_operator(),
-            _spike_gate_operator(),
-            _mixed_drive_operator(),
-            _spin_update_operator(),
-            # Phase B operators
-            _thermo_metrics_operator(),
-            _best_tracker_operator(),
-            _lock_assignment_operator(),
-            _cooling_operator(),
-            _memory_scale_operator(),
-            _sample_append_operator(),
-            _spatial_append_operator(),
-            _trace_append_operator(),
-            _final_assignment_operator(),
-            _furnace_result_operator(),
-        )
-    )
+    return Composer(operators=_operators_for("solver"))
 
 
 # ---------------------------------------------------------------------------
@@ -539,6 +554,7 @@ def memory_scale(
     )
 
 
+@sat_operator("solver")
 def _thermo_metrics_operator() -> FieldOperator:
     return _function_operator(
         thermo_metrics,
@@ -547,6 +563,7 @@ def _thermo_metrics_operator() -> FieldOperator:
     )
 
 
+@sat_operator("solver")
 def _best_tracker_operator() -> FieldOperator:
     return _function_operator(
         best_tracker,
@@ -555,18 +572,22 @@ def _best_tracker_operator() -> FieldOperator:
     )
 
 
+@sat_operator("solver")
 def _lock_assignment_operator() -> FieldOperator:
     return _function_operator(lock_assignment, name="solver.lock_assignment")
 
 
+@sat_operator("solver")
 def _cooling_operator() -> FieldOperator:
     return _function_operator(cooling, name="solver.cooling")
 
 
+@sat_operator("solver")
 def _memory_scale_operator() -> FieldOperator:
     return _function_operator(memory_scale, name="solver.memory_scale")
 
 
+@sat_operator("solver")
 def _sample_append_operator() -> FieldOperator:
     """B7 — append a FurnaceSample for the current epoch and return updated list.
 
@@ -597,6 +618,7 @@ def _sample_append_operator() -> FieldOperator:
     )
 
 
+@sat_operator("solver")
 def _spatial_append_operator() -> FieldOperator:
     """B8 — extend spatial_samples list with current-epoch frame rows.
 
@@ -630,6 +652,7 @@ def _spatial_append_operator() -> FieldOperator:
     )
 
 
+@sat_operator("solver")
 def _trace_append_operator() -> FieldOperator:
     """B9 — append OperatorTrace rows for this epoch to operator_traces.
 
@@ -750,6 +773,7 @@ def _normalize_distribution(values: list[float]) -> list[float]:
     return [value / total for value in clipped]
 
 
+@sat_operator("solver")
 def _final_assignment_operator() -> FieldOperator:
     """B10 — pick final assignment: spins >= 0, fall back to best_spins if better."""
     def _run(ctx: FieldContext) -> Mapping[str, object]:
@@ -776,6 +800,7 @@ def _final_assignment_operator() -> FieldOperator:
     )
 
 
+@sat_operator("solver")
 def _furnace_result_operator() -> FieldOperator:
     """B11 — assemble FurnaceResult from accumulated epoch state."""
     def _run(ctx: FieldContext) -> Mapping[str, object]:
@@ -803,9 +828,10 @@ def _furnace_result_operator() -> FieldOperator:
 
 
 # ---------------------------------------------------------------------------
-# Phase E: trial-level operators for benchmark_calorimeter
+# Phase E: trial-level operators for calorie.benchmark
 # ---------------------------------------------------------------------------
 
+@sat_operator("trial")
 def _trial_furnace_operator() -> FieldOperator:
     """E1 — run the furnace solver and return a FurnaceResult."""
     def _run(ctx: FieldContext) -> Mapping[str, object]:
@@ -839,6 +865,7 @@ def _trial_furnace_operator() -> FieldOperator:
     )
 
 
+@sat_operator("trial")
 def _trial_spatial_rows_operator() -> FieldOperator:
     """E1b — bridge FurnaceResult.spatial_samples → spatial_rows for graph operators."""
     def _run(ctx: FieldContext) -> Mapping[str, object]:
@@ -854,13 +881,14 @@ def _trial_spatial_rows_operator() -> FieldOperator:
     )
 
 
+@sat_operator("trial")
 def _trial_spectral_operator() -> FieldOperator:
     """E2 — run spectral calorimeter analysis on furnace samples."""
     def _run(ctx: FieldContext) -> Mapping[str, object]:
-        import spectral_calorimeter
+        from calorie import spectral
         result = ctx["furnace_result"]
         frames = [
-            spectral_calorimeter.SignalFrame(
+            spectral.SignalFrame(
                 t=float(s.t),
                 heat=s.heat,
                 free_energy=s.free_energy,
@@ -868,7 +896,7 @@ def _trial_spectral_operator() -> FieldOperator:
             )
             for s in result.samples
         ]
-        report = spectral_calorimeter.analyze_frames(
+        report = spectral.analyze_frames(
             frames,
             window_size=int(ctx["window"]),
             step_size=int(ctx["step_size"]),
@@ -884,10 +912,11 @@ def _trial_spectral_operator() -> FieldOperator:
     )
 
 
+@sat_operator("trial")
 def _trial_sprites_operator() -> FieldOperator:
     """E4 — detect sprites from spatial samples."""
     def _run(ctx: FieldContext) -> Mapping[str, object]:
-        return {"sprites": sprite_detector.detect_sprites(ctx["spatial_samples"])}
+        return {"sprites": sprites.detect_sprites(ctx["spatial_samples"])}
 
     return FieldOperator(
         name="trial.sprites",
@@ -898,41 +927,32 @@ def _trial_sprites_operator() -> FieldOperator:
     )
 
 
-def _trial_metrics_row_operator() -> FieldOperator:
-    """E3 — assemble the benchmark metrics dict from all trial outputs."""
+@sat_operator("trial")
+def _trial_core_metrics_operator() -> FieldOperator:
+    """E3 — core trial, baseline, furnace, spectral, sprite, and runner metrics."""
     def _run(ctx: FieldContext) -> Mapping[str, object]:
-        import benchmark_calorimeter as _bc
+        from calorie import benchmark as _bc
+
         result = ctx["furnace_result"]
         report = ctx["calorimeter_report"]
         formula = ctx["formula"]
-        spatial_samples = ctx["spatial_samples"]
         runners = ctx["graph_runners"]
         sprites = ctx["sprites"]
-        kind = str(ctx["kind"])
-        adaptive = bool(ctx.get("adaptive", False))
         policy = str(ctx.get("policy", "baseline"))
-        spike_threshold = float(ctx.get("spike_threshold", 0.35))
-        spike_slope = float(ctx.get("spike_slope", 8.0))
-        window = int(ctx["window"])
-        step_size = int(ctx["step_size"])
-
+        adaptive = bool(ctx.get("adaptive", False))
         furnace_best_unsatisfied = min(
             (s.unsatisfied_clauses for s in result.samples), default=len(formula)
         )
-        furnace_final_assignment_unsatisfied = _bc.count_unsatisfied(
-            formula, result.final_assignment
-        )
-
         row: dict[str, _bc.Scalar] = {
-            "kind": kind,
+            "kind": str(ctx["kind"]),
             "seed": int(ctx["seed"]),
             "variables": int(ctx["variables"]),
             "clauses": len(formula),
             "steps": int(ctx["steps"]),
             "adaptive": adaptive,
             "policy": policy,
-            "spike_threshold": spike_threshold if policy in {EXCITABLE_POLICY, CURRICULUM_SEED_POLICY} else 0.0,
-            "spike_slope": spike_slope if policy in {EXCITABLE_POLICY, CURRICULUM_SEED_POLICY} else 0.0,
+            "spike_threshold": float(ctx.get("spike_threshold", 0.35)) if policy in {EXCITABLE_POLICY, CURRICULUM_SEED_POLICY} else 0.0,
+            "spike_slope": float(ctx.get("spike_slope", 8.0)) if policy in {EXCITABLE_POLICY, CURRICULUM_SEED_POLICY} else 0.0,
             "memory_decay": float(ctx.get("memory_decay", 0.0)) if adaptive else 0.0,
             "memory_drive": float(ctx.get("memory_drive", 0.0)) if adaptive else 0.0,
             "random_restarts": int(ctx.get("baseline_restarts", 0)),
@@ -943,7 +963,7 @@ def _trial_metrics_row_operator() -> FieldOperator:
             "walksat_best_unsatisfied": int(ctx["walksat_best_unsatisfied"]),
             "solved": result.solved,
             "furnace_best_unsatisfied": furnace_best_unsatisfied,
-            "furnace_final_assignment_unsatisfied": furnace_final_assignment_unsatisfied,
+            "furnace_final_assignment_unsatisfied": _bc.count_unsatisfied(formula, result.final_assignment),
             "final_unsatisfied_clauses": result.samples[-1].unsatisfied_clauses,
             "prediction": report.prediction,
             "confidence": report.confidence,
@@ -992,23 +1012,49 @@ def _trial_metrics_row_operator() -> FieldOperator:
             + float(row["runner_mean_loop_score"])
             - float(row["runner_mean_escape_score"])
         )
+        return {"trial_core_metrics": row}
+
+    return FieldOperator(
+        name="trial.core_metrics",
+        inputs=("kind", "seed", "variables", "steps", "formula", "furnace_result",
+                "calorimeter_report", "graph_runners", "sprites", "random_solved",
+                "random_best_unsatisfied", "walksat_flips", "walksat_solved",
+                "walksat_best_unsatisfied"),
+        outputs=("trial_core_metrics",),
+        validate_inputs=require_keys(("kind", "seed", "variables", "steps", "formula",
+                                      "furnace_result", "calorimeter_report",
+                                      "graph_runners", "sprites", "random_solved",
+                                      "random_best_unsatisfied", "walksat_flips",
+                                      "walksat_solved", "walksat_best_unsatisfied")),
+        run=_run,
+    )
+
+
+@sat_operator("trial")
+def _trial_puzzle_metrics_operator() -> FieldOperator:
+    """E3 — puzzle ecology and composition genome metrics."""
+    def _run(ctx: FieldContext) -> Mapping[str, object]:
+        from calorie import benchmark as _bc
+
+        row = dict(ctx["trial_core_metrics"])
+        result = ctx["furnace_result"]
+        genome = _bc.solver_composition_genome()
         row.update(_bc.puzzle_ecology_metrics(
-            formula=formula,
+            formula=ctx["formula"],
             variables=int(ctx["variables"]),
             random_best_unsatisfied=int(ctx["random_best_unsatisfied"]),
             walksat_best_unsatisfied=int(ctx["walksat_best_unsatisfied"]),
-            furnace_best_unsatisfied=int(furnace_best_unsatisfied),
+            furnace_best_unsatisfied=int(row["furnace_best_unsatisfied"]),
             random_solved=bool(ctx["random_solved"]),
             walksat_solved=bool(ctx["walksat_solved"]),
             furnace_solved=bool(result.solved),
         ))
-        genome = _bc.solver_composition_genome()
         row.update(_bc.composition_genome_metrics(
             genome=genome,
             puzzle_border_score=float(row["puzzle_border_score"]),
             puzzle_composition_pressure=float(row["puzzle_composition_pressure"]),
             solved=bool(result.solved),
-            furnace_best_unsatisfied=int(furnace_best_unsatisfied),
+            furnace_best_unsatisfied=int(row["furnace_best_unsatisfied"]),
             walksat_best_unsatisfied=int(ctx["walksat_best_unsatisfied"]),
         ))
         row.update(_bc.gene_border_mutation_metrics(
@@ -1017,36 +1063,73 @@ def _trial_metrics_row_operator() -> FieldOperator:
             puzzle_border_score=float(row["puzzle_border_score"]),
             puzzle_composition_pressure=float(row["puzzle_composition_pressure"]),
             solved=bool(result.solved),
-            furnace_best_unsatisfied=int(furnace_best_unsatisfied),
+            furnace_best_unsatisfied=int(row["furnace_best_unsatisfied"]),
             walksat_best_unsatisfied=int(ctx["walksat_best_unsatisfied"]),
         ))
+        return {"trial_puzzle_metrics": row}
+
+    return FieldOperator(
+        name="trial.puzzle_metrics",
+        inputs=("trial_core_metrics", "formula", "variables", "furnace_result",
+                "random_solved", "random_best_unsatisfied", "walksat_solved",
+                "walksat_best_unsatisfied"),
+        outputs=("trial_puzzle_metrics",),
+        validate_inputs=require_keys(("trial_core_metrics", "formula", "variables",
+                                      "furnace_result", "random_solved",
+                                      "random_best_unsatisfied", "walksat_solved",
+                                      "walksat_best_unsatisfied")),
+        run=_run,
+    )
+
+
+@sat_operator("trial")
+def _trial_coupling_metrics_operator() -> FieldOperator:
+    """E3 — coupling and choice policy metrics from climate windows and runners."""
+    def _run(ctx: FieldContext) -> Mapping[str, object]:
+        from calorie import benchmark as _bc
+
+        report = ctx["calorimeter_report"]
+        row = dict(ctx["trial_puzzle_metrics"])
         row.update(_bc.coupling_metrics(
-            report.windows, spatial_samples, runners,
-            window_size=window, step_size=step_size,
+            report.windows,
+            ctx["spatial_samples"],
+            ctx["graph_runners"],
+            window_size=int(ctx["window"]),
+            step_size=int(ctx["step_size"]),
         ))
-        row.update(_bc.choice_policy_metrics(report.windows, runners))
+        row.update(_bc.choice_policy_metrics(report.windows, ctx["graph_runners"]))
+        return {"trial_coupling_metrics": row}
+
+    return FieldOperator(
+        name="trial.coupling_metrics",
+        inputs=("trial_puzzle_metrics", "calorimeter_report", "spatial_samples",
+                "graph_runners", "window", "step_size"),
+        outputs=("trial_coupling_metrics",),
+        validate_inputs=require_keys(("trial_puzzle_metrics", "calorimeter_report",
+                                      "spatial_samples", "graph_runners", "window",
+                                      "step_size")),
+        run=_run,
+    )
+
+
+@sat_operator("trial")
+def _trial_trace_metrics_operator() -> FieldOperator:
+    """E3 — operator trace and excitable-policy metrics."""
+    def _run(ctx: FieldContext) -> Mapping[str, object]:
+        from calorie import benchmark as _bc
+
+        result = ctx["furnace_result"]
+        row = dict(ctx["trial_coupling_metrics"])
         row.update(_bc.operator_trace_metrics(result.operator_traces))
-        row.update(_bc.transition_motif_metrics(
-            result.operator_traces,
-            climate_metrics=row,
-        ))
-        row.update(_excitable_trace_metrics(result.operator_traces, policy))
+        row.update(_bc.transition_motif_metrics(result.operator_traces, climate_metrics=row))
+        row.update(_excitable_trace_metrics(result.operator_traces, str(ctx.get("policy", "baseline"))))
         return {"metrics_row": row}
 
     return FieldOperator(
-        name="trial.metrics_row",
-        inputs=("kind", "seed", "variables", "steps", "formula", "furnace_result",
-                "calorimeter_report", "spatial_samples", "graph_runners", "sprites",
-                "random_solved", "random_best_unsatisfied",
-                "walksat_flips", "walksat_solved", "walksat_best_unsatisfied",
-            "window", "step_size"),
+        name="trial.trace_metrics",
+        inputs=("trial_coupling_metrics", "furnace_result"),
         outputs=("metrics_row",),
-        validate_inputs=require_keys(("kind", "seed", "variables", "steps", "formula",
-                                      "furnace_result", "calorimeter_report",
-                                      "spatial_samples", "graph_runners", "sprites",
-                                      "random_solved", "random_best_unsatisfied",
-                                      "walksat_flips", "walksat_solved",
-                          "walksat_best_unsatisfied", "window", "step_size")),
+        validate_inputs=require_keys(("trial_coupling_metrics", "furnace_result")),
         run=_run,
     )
 
@@ -1114,18 +1197,5 @@ def _excitable_trace_metrics(
 
 def build_trial_composer() -> Composer:
     """Returns a Composer for a single benchmark trial (E1–E4 operators + graph)."""
-    return Composer(
-        operators=(
-            _trial_furnace_operator(),
-            _trial_spatial_rows_operator(),
-            _trial_spectral_operator(),
-            _trial_sprites_operator(),
-            _trial_metrics_row_operator(),
-            # graph / spatial resolution
-            _formula_graph_operator(),
-            _formula_adjacency_operator(),
-            _spatial_samples_operator(),
-            _graph_runners_operator(),
-        )
-    )
+    return Composer(operators=_operators_for("trial"))
 

@@ -24,9 +24,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import sat_composer
-import sat_furnace
-from sat_furnace import _EPOCH_TARGETS, _init_epoch_context
+import sat.furnace as sat_furnace
+from sat.furnace import _EPOCH_TARGETS, _init_epoch_context
+from sat.operators import build_solver_composer
 
 
 def banner(title: str) -> None:
@@ -47,7 +47,7 @@ def small_planted_instance(seed: int = 7):
 
 def experiment_plan_visibility() -> None:
     banner("1. The solver composer's per-epoch plan is just a DAG")
-    composer = sat_composer.build_solver_composer()
+    composer = build_solver_composer()
     available = (
         # everything _init_epoch_context seeds before the first call
         "formula", "variables", "steps", "temperature", "learning_rate",
@@ -130,7 +130,7 @@ def experiment_run_furnace_is_a_driver() -> None:
           f"unsatisfied={result.samples[-1].unsatisfied_clauses if result.samples else -1} "
           f"steps_recorded={len(result.samples)}")
 
-    composer = sat_composer.build_solver_composer()
+    composer = build_solver_composer()
     ctx = _init_epoch_context(
         formula=formula,
         variables=variables,
@@ -192,7 +192,7 @@ def experiment_run_furnace_is_a_driver() -> None:
 
 def experiment_what_resists_being_a_composer() -> None:
     banner("3. What in the solver does NOT look like a composer operator")
-    composer = sat_composer.build_solver_composer()
+    composer = build_solver_composer()
     op_names = tuple(composer._operators.keys())
     print(f"  registered operators ({len(op_names)}):")
     for name in op_names:

@@ -11,7 +11,7 @@ from __future__ import annotations
 import unittest
 from collections import Counter
 
-from disassembly_matcher import (
+from disass.disassembly_matcher import (
     DisassemblyMatch,
     NamingCues,
     disassembly_match,
@@ -20,7 +20,7 @@ from disassembly_matcher import (
     operator_name_candidates,
     shared_motifs,
 )
-from sat_field import formula_graph, formula_graph_to_adjacency
+from sat.field import formula_graph, formula_graph_to_adjacency
 
 
 def loop_sum(items):
@@ -73,8 +73,8 @@ class SharedMotifsTests(unittest.TestCase):
         match = disassembly_match(loop_sum, loop_product)
         # Every motif reported as shared should be in both inputs.
         # Re-derive distributions to check.
-        from bytecode_genes import static_bytecode_tokens
-        from bytecode_gene_summary import motif_distribution, opname_sequence
+        from disass.bytecode_genes import static_bytecode_tokens
+        from disass.bytecode_gene_summary import motif_distribution, opname_sequence
         a = motif_distribution(opname_sequence(static_bytecode_tokens(loop_sum)))
         b = motif_distribution(opname_sequence(static_bytecode_tokens(loop_product)))
         for motif, score in match.shared:

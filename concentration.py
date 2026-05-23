@@ -26,7 +26,7 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import Iterable, Mapping, Sequence
 
-from streamable_genes import stream
+from disass.stream import stream
 
 
 @dataclass(frozen=True)

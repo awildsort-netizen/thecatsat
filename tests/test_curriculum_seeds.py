@@ -5,8 +5,8 @@ from __future__ import annotations
 import random
 import unittest
 
-import sat_curriculum
-import sat_furnace
+import sat.curriculum as sat_curriculum
+import sat.furnace as sat_furnace
 
 
 class CurriculumSeedTests(unittest.TestCase):

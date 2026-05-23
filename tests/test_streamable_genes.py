@@ -6,7 +6,7 @@ import unittest
 
 from composer import Composer, FieldOperator
 
-from streamable_genes import (
+from disass.stream import (
     StreamableGenome,
     iter_partial_states,
     pathway_hint,

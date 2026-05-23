@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-import benchmark_calorimeter
-import sat_furnace
+from calorie import benchmark as benchmark_calorimeter
+import sat.furnace as sat_furnace
 
 
 class BenchmarkMetricTests(unittest.TestCase):

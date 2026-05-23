@@ -8,8 +8,8 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import sat_field
-import streamable_genes
+import sat.field as sat_field
+import disass.stream as gene_stream
 from composer import discover_operator_candidates, rank_provider_candidates
 
 
@@ -30,7 +30,7 @@ class ReflectionDiscoveryTests(unittest.TestCase):
         self.assertIn("exact_output", fits[0].reasons)
 
     def test_stream_dataclass_return_explodes_into_named_outputs(self) -> None:
-        candidates = discover_operator_candidates(streamable_genes)
+        candidates = discover_operator_candidates(gene_stream)
         by_name = {c.name: c for c in candidates}
         stream_cand = by_name["stream"]
         # StreamState has multiple fields; we expect them all to surface

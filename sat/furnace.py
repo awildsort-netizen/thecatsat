@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
 
-import sat_field
+import sat.field as sat_field
 
 
 Literal = tuple[int, bool]
@@ -142,18 +142,49 @@ _EPOCH_TARGETS = (
     "samples", "spatial_samples", "operator_traces",
 )
 
-_STALE_EPOCH_KEYS = frozenset({
-    "pressures", "clause_frustrations", "unsatisfied", "influence_matrix",
-    "heat", "free_energy", "integration", "entropy",
-    "best_spins", "best_unsatisfied",
-    "samples", "spatial_samples", "operator_traces",
-    "lock_assignment", "cooling",
-    "adaptive_active", "adaptive_reason", "adaptive_gain", "control_state",
-    "memory_scale", "bridge_bias", "_loop_escape_bias", "memory_bias",
-    "operator_effects", "concentrations", "excitatory_field", "inhibitory_field",
-    "local_field", "field_strength", "spike_strength", "mixed_drive",
-    "next_spins", "next_velocity", "drive_values",
-})
+SAT_RENAME_MAP = {
+    "next_spins": "spins",
+    "next_velocity": "velocity",
+    "samples": "prev_samples",
+    "spatial_samples": "prev_spatial_samples",
+    "operator_traces": "prev_operator_traces",
+    "best_spins": "prev_best_spins",
+    "best_unsatisfied": "prev_best_unsatisfied",
+    "concentrations": "prev_concentrations",
+}
+SAT_PRESERVE = ("fiber_memory",)
+
+
+def sat_before_step(ctx, _index):
+    prev_samples = ctx.get("prev_samples") or []
+    if prev_samples:
+        ctx["previous_unsatisfied"] = prev_samples[-1].unsatisfied_clauses
+        ctx["previous_integration"] = prev_samples[-1].integration
+    else:
+        ctx["previous_unsatisfied"] = ctx.get("prev_best_unsatisfied", 0)
+        ctx["previous_integration"] = 0.0
+    return {}
+
+
+def restore_iteration_outputs(ctx: dict[str, object]) -> dict[str, object]:
+    restored = dict(ctx)
+    for src, dst in SAT_RENAME_MAP.items():
+        if dst in restored:
+            restored[src] = restored[dst]
+    return restored
+
+
+def run_solver_iteration(composer, ctx: dict[str, object], steps: int, collect=()):
+    return composer.iterate(
+        _EPOCH_TARGETS,
+        count=steps,
+        initial_context=ctx,
+        rename_map=SAT_RENAME_MAP,
+        preserve=SAT_PRESERVE,
+        step_key="t",
+        before_step=sat_before_step,
+        collect=collect,
+    )
 
 
 def _init_epoch_context(
@@ -226,9 +257,9 @@ def run_furnace(
     spike_threshold: float = 0.35,
     spike_slope: float = 8.0,
 ) -> FurnaceResult:
-    import sat_composer  # local import avoids module-level circular dependency
+    from sat.operators import build_solver_composer
 
-    composer = sat_composer.build_solver_composer()
+    composer = build_solver_composer()
     ctx = _init_epoch_context(
         formula=formula,
         variables=variables,
@@ -247,33 +278,9 @@ def run_furnace(
         spike_slope=spike_slope,
     )
 
-    for t in range(steps):
-        ctx["t"] = t
-        # Carry-forward prev_* keys consumed by accumulator operators.
-        ctx["prev_samples"] = ctx.get("samples", [])
-        ctx["prev_spatial_samples"] = ctx.get("spatial_samples", [])
-        ctx["prev_operator_traces"] = ctx.get("operator_traces", [])
-        ctx["prev_best_spins"] = ctx.get("best_spins", ctx["prev_best_spins"])
-        ctx["prev_best_unsatisfied"] = ctx.get("best_unsatisfied", ctx["prev_best_unsatisfied"])
-        ctx["prev_concentrations"] = ctx.get("concentrations", ctx["prev_concentrations"])
-        ctx["previous_unsatisfied"] = (
-            ctx["prev_samples"][-1].unsatisfied_clauses  # type: ignore[index]
-            if ctx["prev_samples"]
-            else ctx["prev_best_unsatisfied"]
-        )
-        ctx["previous_integration"] = (
-            ctx["prev_samples"][-1].integration  # type: ignore[index]
-            if ctx["prev_samples"]
-            else 0.0
-        )
-        for key in _STALE_EPOCH_KEYS:
-            ctx.pop(key, None)
-        out = composer.run(_EPOCH_TARGETS, ctx)
-        ctx.update(out)
-        ctx["spins"] = out["next_spins"]
-        ctx["velocity"] = out["next_velocity"]
-
-    out = composer.run(("final_assignment", "solved", "furnace_result"), ctx)
+    iteration = run_solver_iteration(composer, ctx, steps)
+    final_ctx = restore_iteration_outputs(iteration.context)
+    out = composer.run(("final_assignment", "solved", "furnace_result"), final_ctx)
     return out["furnace_result"]  # type: ignore[return-value]
 
 

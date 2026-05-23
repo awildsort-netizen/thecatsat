@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import unittest
 
-from bytecode_genes import (
+from disass.bytecode_genes import (
     CodeBoundary,
     pathway_diff,
     static_bytecode_tokens,

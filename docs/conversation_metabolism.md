@@ -37,7 +37,7 @@ Nothing here is new infrastructure — the pieces already exist:
 
 | Idea | Primitive |
 | --- | --- |
-| Streamable record of attention inheritance | `streamable_genes` (`L:`, `W:…R`, `D:i:…`, `M:i`, `A:`) |
+| Streamable record of attention inheritance | `disass.stream` (`L:`, `W:…R`, `D:i:…`, `M:i`, `A:`) |
 | Local concentration prior over operators | `concentration_from_gene_tokens` → field dict |
 | Closed-loop motif reinforcement | `run_rounds` (sample → harvest trace → warm next field → decay) |
 | Bias without veto | `sample_provider` (concentration biases, eligibility gates) |

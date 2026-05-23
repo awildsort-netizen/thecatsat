@@ -63,7 +63,7 @@ def reflected_eligible_for(target: str, nearby: tuple[str, ...]) -> tuple[str, .
     import importlib
 
     pool: list[OperatorCandidate] = []
-    for module_name in ("sat_field", "sat_composer", "streamable_genes", "attention_policies"):
+    for module_name in ("sat_field", "composer", "disass.stream", "attention_policies"):
         module = importlib.import_module(module_name)
         pool.extend(
             c for c in discover_operator_candidates(module) if not c.name.startswith("_")

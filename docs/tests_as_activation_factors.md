@@ -57,11 +57,11 @@ genes.
 
 | Idea | Primitive |
 | --- | --- |
-| Compressed motif | streamable gene tokens (`streamable_genes.py`) |
+| Compressed motif | streamable gene tokens (`disass/stream.py`) |
 | Activation factor | concentration field + climate window + eligibility set |
 | Decompression | `Composer.iterate` running over a warmed `FieldContext` |
 | "Did the unfolding stabilize?" | the test assertion + `OperatorTrace.active` |
-| Climate-driven activation | `_trace_append_operator` in `sat_composer.py` thresholds `ctx["concentrations"]` against the uniform-prior floor — any enriched channel decompresses the corresponding traces, regardless of policy name |
+| Climate-driven activation | `_trace_append_operator` in `composer.py` thresholds `ctx["concentrations"]` against the uniform-prior floor — any enriched channel decompresses the corresponding traces, regardless of policy name |
 | Species-by-suite | `experiments/sat_solver_metabolism.py` compares climates on the same instance: `gene_entropy` and `motif_reuse_count` already shift with the activation climate, not the policy label |
 
 ## Practical consequence

@@ -455,7 +455,7 @@ def clamp01(value: float) -> float:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Detect long-lived sprites in SAT furnace spatial fields.")
     parser.add_argument("spatial_csv", type=Path)
-    parser.add_argument("--graph", type=Path, help="Optional clause-variable adjacency CSV from sat_furnace.py --graph-out.")
+    parser.add_argument("--graph", type=Path, help="Optional clause-variable adjacency CSV from sat.furnace --graph-out.")
     parser.add_argument("--quantile", type=float, default=0.82)
     parser.add_argument("--runner-quantile", type=float, default=0.92)
     parser.add_argument("--min-lifetime", type=int, default=4)

@@ -71,10 +71,10 @@ def formula_graph_to_adjacency(graph: FormulaGraph) -> Adjacency:
 
 
 def spatial_rows_to_samples(spatial_rows: Sequence[dict[str, float | int | str]]):
-    import sprite_detector
+    import calorie.sprites as sprites
 
     return [
-        sprite_detector.SpatialSample(
+        sprites.SpatialSample(
             t=int(row["t"]),
             kind=str(row["kind"]),
             id=int(row["id"]),

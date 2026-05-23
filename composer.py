@@ -9,6 +9,7 @@ from dataclasses import dataclass, fields, is_dataclass
 from types import ModuleType
 from typing import Callable, Iterable, Mapping, get_type_hints
 
+
 FieldContext = dict[str, object]
 Validator = Callable[[Mapping[str, object]], None]
 
@@ -42,6 +43,41 @@ class FieldOperator:
     enabled: Callable[[FieldContext], bool] | None = None
     validate_inputs: Validator | None = None
     validate_outputs: Validator | None = None
+
+
+@dataclass(frozen=True)
+class IterationContract:
+    """Reusable counted-cycle contract for composer-driven state transitions."""
+
+    targets: tuple[str, ...]
+    rename_map: Mapping[str, str]
+    preserve: tuple[str, ...] = ()
+    step_key: str | None = None
+    before_step: Callable[[FieldContext, int], Mapping[str, object]] | None = None
+
+
+class OperatorRegistry:
+    """Collect operator factories by group at definition sites."""
+
+    def __init__(self, groups: Iterable[str]):
+        self._factories: dict[str, list[Callable[[], FieldOperator]]] = {
+            group: [] for group in groups
+        }
+
+    def register(self, group: str) -> Callable[[Callable[[], FieldOperator]], Callable[[], FieldOperator]]:
+        if group not in self._factories:
+            raise ValueError(f"unknown operator group: {group}")
+
+        def _register(factory: Callable[[], FieldOperator]) -> Callable[[], FieldOperator]:
+            self._factories[group].append(factory)
+            return factory
+
+        return _register
+
+    def operators_for(self, group: str) -> tuple[FieldOperator, ...]:
+        if group not in self._factories:
+            raise ValueError(f"unknown operator group: {group}")
+        return tuple(factory() for factory in self._factories[group])
 
 
 @dataclass(frozen=True)
@@ -271,6 +307,39 @@ class Composer:
         if operator.validate_outputs is not None:
             operator.validate_outputs(output_values)
 
+def run_iteration_contract(
+    composer: Composer,
+    contract: IterationContract,
+    count: int,
+    initial_context: Mapping[str, object] | None = None,
+    *,
+    collect: Iterable[str] = (),
+) -> IterationResult:
+    """Run a named iteration contract against a composer."""
+
+    return composer.iterate(
+        contract.targets,
+        count=count,
+        initial_context=initial_context,
+        rename_map=contract.rename_map,
+        preserve=contract.preserve,
+        step_key=contract.step_key,
+        before_step=contract.before_step,
+        collect=collect,
+    )
+
+
+def restore_renamed_outputs(
+    context: Mapping[str, object],
+    rename_map: Mapping[str, str],
+) -> dict[str, object]:
+    """Restore renamed source keys after an iteration for downstream targets."""
+
+    restored = dict(context)
+    for src, dst in rename_map.items():
+        if dst in restored:
+            restored[src] = restored[dst]
+    return restored
 
 
 def operator_candidate(function: Callable[..., object]) -> OperatorCandidate:
@@ -428,5 +497,4 @@ def require_keys(keys: Iterable[str]) -> Validator:
             raise KeyError(f"missing required keys: {details}")
 
     return _validate
-
 

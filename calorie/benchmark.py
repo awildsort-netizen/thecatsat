@@ -12,11 +12,16 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Mapping, Sequence
 
-import sat_composer
-import sat_furnace
-import spectral_calorimeter
-import sprite_detector
+import sat.furnace as sat_furnace
+import calorie.sprites as sprites
+from calorie import spectral
 from composer import Composer, FieldOperator
+from sat.operators import (
+    CURRICULUM_SEED_POLICY,
+    EXCITABLE_POLICY,
+    build_solver_composer,
+    build_trial_composer,
+)
 
 KINDS = ("sat", "unsat", "hard_sat")
 DEFAULT_TRACE_CHECKPOINTS = (0.01, 0.02, 0.05, 0.10, 0.20, 0.40, 0.60, 0.80, 1.00)
@@ -266,7 +271,7 @@ def run_trial(
         "walksat_flips": walksat_flips,
     }
     trial_targets = ["metrics_row", "furnace_result", "calorimeter_report"]
-    trial_out = sat_composer.build_trial_composer().run(trial_targets, trial_ctx)
+    trial_out = build_trial_composer().run(trial_targets, trial_ctx)
     row = trial_out["metrics_row"]
     selected_candidate = GeneMutationCandidate(
         gene=str(row.get("gene_border_selected_gene", "none")),
@@ -514,7 +519,7 @@ def normalized_trace_checkpoints(checkpoints: Sequence[float]) -> tuple[float, .
 def furnace_trace_rows(
     context: dict[str, Scalar],
     result: sat_furnace.FurnaceResult,
-    report: spectral_calorimeter.CalorimeterReport,
+    report: spectral.CalorimeterReport,
     checkpoints: Sequence[float],
 ) -> list[dict[str, Scalar]]:
     samples = result.samples
@@ -627,11 +632,11 @@ def prefix_traces(
 
 
 def spectral_slope(
-    windows: Sequence[spectral_calorimeter.WindowSpectrum], attribute: str
+    windows: Sequence[spectral.WindowSpectrum], attribute: str
 ) -> float:
     if len(windows) < 2:
         return 0.0
-    return spectral_calorimeter.slope(
+    return spectral.slope(
         [window.center_t for window in windows],
         [float(getattr(window, attribute)) for window in windows],
     )
@@ -670,7 +675,7 @@ def recent_slope(values: Sequence[int | float], index: int, window: int = 32) ->
     segment = [float(value) for value in values[start : index + 1]]
     if len(segment) < 2:
         return 0.0
-    return spectral_calorimeter.slope(list(range(len(segment))), segment)
+    return spectral.slope(list(range(len(segment))), segment)
 
 
 def recent_best_improvement_rate(
@@ -735,7 +740,7 @@ def composition_genome_for_targets(
 
 
 def solver_composition_genome() -> CompositionGenome:
-    composer = sat_composer.build_solver_composer()
+    composer = build_solver_composer()
     available = (
         "formula", "variables", "steps", "temperature", "learning_rate", "inertia",
         "noise", "adaptive", "policy", "spike_threshold", "spike_slope",
@@ -885,12 +890,12 @@ def mutation_controls_from_candidate(
 
     if candidate.mutation == "retune_gate":
         mutated_adaptive = True
-        mutated_policy = policy if policy != "baseline" else sat_composer.CURRICULUM_SEED_POLICY
+        mutated_policy = policy if policy != "baseline" else CURRICULUM_SEED_POLICY
         mutated_threshold = max(0.12, spike_threshold - 0.10 * strength)
         mutated_slope = min(14.0, spike_slope + 2.0 * strength)
     elif candidate.mutation == "lower_activation_border":
         mutated_adaptive = True
-        mutated_policy = policy if policy != "baseline" else sat_composer.EXCITABLE_POLICY
+        mutated_policy = policy if policy != "baseline" else EXCITABLE_POLICY
         mutated_threshold = max(0.10, spike_threshold - 0.16 * strength)
         noise_delta = 0.004 * strength
     elif candidate.mutation == "mutate_memory_decay":
@@ -898,7 +903,7 @@ def mutation_controls_from_candidate(
         mutated_decay = max(0.72, memory_decay - 0.10 * strength)
         mutated_drive = min(0.28, memory_drive + 0.08 * strength)
     elif candidate.mutation == "reweight_transform":
-        mutated_policy = policy if policy != "baseline" else sat_composer.EXCITABLE_POLICY
+        mutated_policy = policy if policy != "baseline" else EXCITABLE_POLICY
         mutated_threshold = max(0.14, spike_threshold - 0.07 * strength)
         learning_rate_scale = 1.0 + 0.12 * strength
     elif candidate.mutation == "inhibit_or_rescale":
@@ -907,19 +912,19 @@ def mutation_controls_from_candidate(
         noise_delta = -0.003 * strength
     elif candidate.mutation == "instrument_or_expose":
         mutated_adaptive = True
-        mutated_policy = policy if policy != "baseline" else sat_composer.CURRICULUM_SEED_POLICY
+        mutated_policy = policy if policy != "baseline" else CURRICULUM_SEED_POLICY
         mutated_drive = min(0.24, memory_drive + 0.04 * strength)
     elif candidate.mutation == "increase_resolution":
-        mutated_policy = policy if policy != "baseline" else sat_composer.CURRICULUM_SEED_POLICY
+        mutated_policy = policy if policy != "baseline" else CURRICULUM_SEED_POLICY
         mutated_slope = min(14.0, spike_slope + 1.5 * strength)
     elif candidate.mutation == "recombine_provider":
-        mutated_policy = sat_composer.CURRICULUM_SEED_POLICY
+        mutated_policy = CURRICULUM_SEED_POLICY
         mutated_threshold = max(0.16, spike_threshold - 0.05 * strength)
     elif candidate.mutation == "tighten_constraint":
         learning_rate_scale = 0.96
         noise_delta = -0.002 * strength
     else:
-        mutated_policy = policy if policy != "baseline" else sat_composer.EXCITABLE_POLICY
+        mutated_policy = policy if policy != "baseline" else EXCITABLE_POLICY
         mutated_threshold = max(0.15, spike_threshold - 0.05 * strength)
 
     return MutationControls(
@@ -1819,8 +1824,8 @@ def latest_traces_by_name(
 
 
 def choice_policy_metrics(
-    windows: Sequence[spectral_calorimeter.WindowSpectrum],
-    runners: Sequence[sprite_detector.GraphRunner],
+    windows: Sequence[spectral.WindowSpectrum],
+    runners: Sequence[sprites.GraphRunner],
 ) -> dict[str, float | str]:
     """Summarize choices implied by surplus/deficit imbalance."""
     if not windows:
@@ -1862,7 +1867,7 @@ def choice_policy_metrics(
         latest.collapse_index
         * max(
             0.0,
-            -spectral_calorimeter.slope(
+            -spectral.slope(
                 [window.center_t for window in recent],
                 [window.spectral_entropy for window in recent],
             ),
@@ -1948,7 +1953,7 @@ def empty_choice_policy_metrics() -> dict[str, float | str]:
 
 
 def slope_deficit(values: Sequence[float], wants_negative: bool) -> float:
-    trend = spectral_calorimeter.slope(list(range(len(values))), values)
+    trend = spectral.slope(list(range(len(values))), values)
     return trend if wants_negative else -trend
 
 
@@ -1957,9 +1962,9 @@ def clamp01(value: float) -> float:
 
 
 def coupling_metrics(
-    windows: Sequence[spectral_calorimeter.WindowSpectrum],
-    spatial_samples: Sequence[sprite_detector.SpatialSample],
-    runners: Sequence[sprite_detector.GraphRunner],
+    windows: Sequence[spectral.WindowSpectrum],
+    spatial_samples: Sequence[sprites.SpatialSample],
+    runners: Sequence[sprites.GraphRunner],
     window_size: int,
     step_size: int,
 ) -> dict[str, float]:
@@ -2055,7 +2060,7 @@ def empty_coupling_metrics() -> dict[str, float]:
 
 def phase_transition_metrics(
     local_windows: Sequence[dict[str, float]],
-    windows: Sequence[spectral_calorimeter.WindowSpectrum],
+    windows: Sequence[spectral.WindowSpectrum],
 ) -> dict[str, float]:
     novelty = [window["novelty"] for window in local_windows]
     redshift = signed_deltas(
@@ -2122,7 +2127,7 @@ def onset_index(values: Sequence[float], high: bool) -> int:
 
 
 def onset_time(
-    windows: Sequence[spectral_calorimeter.WindowSpectrum], index: int
+    windows: Sequence[spectral.WindowSpectrum], index: int
 ) -> float:
     if index < 0 or index >= len(windows):
         return -1.0
@@ -2162,13 +2167,13 @@ def robust_threshold(values: Sequence[float], high: bool) -> float:
 
 
 def local_window_series(
-    spatial_samples: Sequence[sprite_detector.SpatialSample],
-    runners: Sequence[sprite_detector.GraphRunner],
-    windows: Sequence[spectral_calorimeter.WindowSpectrum],
+    spatial_samples: Sequence[sprites.SpatialSample],
+    runners: Sequence[sprites.GraphRunner],
+    windows: Sequence[spectral.WindowSpectrum],
     window_size: int,
     step_size: int,
 ) -> list[dict[str, float]]:
-    samples_by_time: dict[int, list[sprite_detector.SpatialSample]] = {}
+    samples_by_time: dict[int, list[sprites.SpatialSample]] = {}
     for sample in spatial_samples:
         samples_by_time.setdefault(sample.t, []).append(sample)
     all_times = sorted(samples_by_time)
@@ -2201,7 +2206,7 @@ def local_window_series(
             novelty = mean(abs(sample.pressure) for sample in frame_samples)
             loop = mean(sample.entropy for sample in frame_samples)
             mass = mean(
-                sprite_detector.sprite_intensity(sample) for sample in frame_samples
+                sprites.sprite_intensity(sample) for sample in frame_samples
             )
         else:
             escape = novelty = loop = mass = 0.0

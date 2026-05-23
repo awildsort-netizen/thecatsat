@@ -17,7 +17,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from composer import Composer, FieldOperator
-from streamable_genes import (
+from disass.stream import (
     StreamableGenome,
     iter_partial_states,
     pathway_hint,

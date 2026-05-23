@@ -10,15 +10,15 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import sat_furnace
-from sat_benchmarks import (
+import sat.furnace as sat_furnace
+from sat.benchmarks import (
     SolveResult,
     brute_force_solve,
     build_sat_benchmark_composer,
     dpll_solve,
     furnace_solve_via_iterate,
 )
-from sat_furnace import clause_satisfied
+from sat.furnace import clause_satisfied
 
 
 def _planted(seed: int, variables: int, clauses: int):

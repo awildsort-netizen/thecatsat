@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import unittest
 
-from bytecode_gene_summary import (
+from disass.bytecode_gene_summary import (
     boundary_runs_from_records,
     boundary_summary_tokens,
     call_distribution,
@@ -21,8 +21,8 @@ from bytecode_gene_summary import (
     opname_of,
     opname_sequence,
 )
-from bytecode_genes import static_bytecode_tokens, trace_call
-from streamable_genes import stream
+from disass.bytecode_genes import static_bytecode_tokens, trace_call
+from disass.stream import stream
 
 
 def toy_loop(items):
@@ -65,7 +65,7 @@ class OpnameDistributionTests(unittest.TestCase):
 
     def test_distribution_keys_are_opname_set(self):
         tokens = static_bytecode_tokens(toy_loop)
-        from bytecode_genes import static_opnames
+        from disass.bytecode_genes import static_opnames
 
         expected = set(static_opnames(toy_loop))
         self.assertEqual(set(opname_distribution(tokens).keys()), expected)
@@ -171,7 +171,7 @@ class BoundaryRunTests(unittest.TestCase):
         for tok in tokens[:-1]:
             self.assertTrue(tok.startswith("L:"))
 
-    def test_boundary_summary_decodes_through_streamable_genes(self):
+    def test_boundary_summary_decodes_through_disass_stream(self):
         trace = trace_call(toy_loop, [1, 2, 3])
         tokens = boundary_summary_tokens(trace.records)
         state = stream(tokens)

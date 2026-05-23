@@ -144,7 +144,7 @@ def operator_trace_gene_tokens(
     actually licensed. Traces are visited in their input order — callers
     typically pass them already sorted by ``t``. A terminating ``E`` is
     appended when ``end=True`` so the result is directly consumable by
-    ``streamable_genes.stream``.
+    ``disass.stream.stream``.
     """
     tokens: list[str] = [f"L:{tr.operator}" for tr in traces if bool(tr.active)]
     if end:

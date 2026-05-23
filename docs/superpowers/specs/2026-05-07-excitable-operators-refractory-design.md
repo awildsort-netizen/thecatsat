@@ -265,4 +265,4 @@ Initial tests should cover:
 
 ## Implementation Planning Boundary
 
-After this design is accepted, write an implementation plan that plugs into the existing `sat_composer.py`, `sat_curriculum.py`, and `benchmark_calorimeter.py` paths. The implementation should reuse the current policy comparison and `unittest` style rather than creating a parallel runtime.
+After this design is accepted, write an implementation plan that plugs into the existing `composer.py`, `sat_curriculum.py`, and `calorie/benchmark.py` paths. The implementation should reuse the current policy comparison and `unittest` style rather than creating a parallel runtime.

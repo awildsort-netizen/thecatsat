@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Summarize raw bytecode token streams into readable gene-string forms.
 
-The ``bytecode_genes`` lens emits a fine-grained stream:
+The ``disass.bytecode_genes`` lens emits a fine-grained stream:
 
     B:<OPNAME>@<offset>
     CALL:<qualname>
@@ -9,7 +9,7 @@ The ``bytecode_genes`` lens emits a fine-grained stream:
     RET:<qualname>
 
 That stream is body-level metabolism — useful for tracing, but offset-
-specific and noisy. The streamable gene grammar (``streamable_genes``)
+specific and noisy. The streamable gene grammar (``disass.stream``)
 already speaks in:
 
     L:<name>          literal composition event
@@ -21,7 +21,7 @@ offsets in favour of structure:
 
   * ``boundary_summary``: collapse a token stream into one ``L:<qualname>``
     per code-boundary contiguous run. The result is composer-grade — what
-    streamable_genes consumes natively.
+    disass.stream consumes natively.
 
   * ``motif_dictionary``: find repeated length-N opname n-grams and emit
     a streamable ``D:<id>:body`` / ``M:<id>`` rewrite. The compressed
@@ -150,7 +150,7 @@ def boundary_summary_tokens(records: Iterable) -> tuple[str, ...]:
 
     This is the readable, composer-grade form: every contiguous run of
     activity inside one code boundary becomes a single literal token.
-    The result is directly consumable by ``streamable_genes.stream``.
+    The result is directly consumable by ``disass.stream.stream``.
     """
 
     runs = boundary_runs_from_records(records)

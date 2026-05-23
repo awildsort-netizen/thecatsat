@@ -210,7 +210,7 @@ def trace_call(
     # If something else already owns this tool slot, fall back to DEBUGGER_ID.
     for candidate in (mon.PROFILER_ID, mon.DEBUGGER_ID, mon.OPTIMIZER_ID):
         try:
-            mon.use_tool_id(candidate, "bytecode_genes")
+            mon.use_tool_id(candidate, "disass.bytecode_genes")
             tool_id = candidate
             break
         except ValueError:

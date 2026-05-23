@@ -15,7 +15,7 @@ substrate; opcode names and offsets are stable within this minor version
 only. Tests assert structural properties (token shapes, set relationships),
 not exact opcode strings.
 
-Run with: ``python experiments/python_bytecode_genes.py``
+Run with: ``python disass/python_bytecode_genes.py``
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from bytecode_genes import (
+from disass.bytecode_genes import (
     CodeBoundary,
     pathway_diff,
     static_bytecode_tokens,
@@ -34,7 +34,7 @@ from bytecode_genes import (
     static_opnames,
     trace_call,
 )
-from sat_field import (
+from sat.field import (
     formula_graph,
     formula_graph_to_adjacency,
 )
@@ -158,7 +158,7 @@ def experiment_bytecode_gene_stream() -> None:
     print(f"  first 16 tokens           : {fmt_tokens(flat_stream, 16)}")
 
     print()
-    print("  Compared with L:<operator> tokens from streamable_genes.py, this")
+    print("  Compared with L:<operator> tokens from disass.stream, this")
     print("  stream carries strictly more structure:")
     print("   - L:<op>   says \"operator named X was composed\".")
     print("   - B:<OPNAME>@<offset> says \"this byte of X's body fired\".")

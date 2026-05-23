@@ -22,7 +22,7 @@ quietly erases the rest. Meaning is what is left.
 
 ## Bytecode as instruction potential
 
-The token stream (`streamable_genes.py`, `bytecode_genes.py`) is a
+The token stream (`disass/stream.py`, `disass/bytecode_genes.py`) is a
 compression artifact, not a script:
 
 - `L:<operator>` — early header opcodes; the gene declares which
@@ -158,13 +158,13 @@ executes turn by turn. But:
 
 | Idea | Primitive |
 | --- | --- |
-| Compressed instruction potential | `streamable_genes.py`, `bytecode_genes.py` token streams |
+| Compressed instruction potential | `disass/stream.py`, `disass/bytecode_genes.py` token streams |
 | Early opcodes | `L:` header tokens |
 | Body-level opcodes | `B:<OP>@<offset>` tokens |
 | Fused local opcodes | motif markers (`M:i`) that recur enough to compress into a `B…` slot |
 | Sieve | climate + eligibility + concentrations applied during `Composer.iterate` |
 | Survival pressure | tests as AFs + solver metabolism distance accounting |
-| Tendencies | operators registered in `sat_composer.py`, gated by `_trace_append_operator` against the uniform-prior floor |
+| Tendencies | operators registered in `composer.py`, gated by `_trace_append_operator` against the uniform-prior floor |
 | Type windows | concentration channels held open or collapsed within a window |
 | Distance computation | `sat_metabolism.py` metrics over composed runs |
 | Microscope | `dis` / CPython bytecode inspection of composed operator bodies (read-only diagnostic) |

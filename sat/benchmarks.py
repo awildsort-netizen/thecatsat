@@ -29,10 +29,16 @@ from dataclasses import dataclass, field
 from typing import Any, Mapping
 
 from composer import Composer, FieldOperator
-import sat_composer
-import sat_furnace
-import sat_metabolism as sm
-from sat_furnace import _EPOCH_TARGETS, _init_epoch_context, clause_satisfied
+import sat.furnace as sat_furnace
+import sat.metabolism as sm
+from sat.furnace import (
+    _EPOCH_TARGETS,
+    _init_epoch_context,
+    clause_satisfied,
+    restore_iteration_outputs,
+    run_solver_iteration,
+)
+from sat.operators import build_solver_composer
 
 
 @dataclass(frozen=True)
@@ -169,33 +175,6 @@ def dpll_solve(formula, variables: int) -> SolveResult:
     )
 
 
-# ---------------------------------------------------------------------------
-# Furnace via Composer.iterate.
-# ---------------------------------------------------------------------------
-_SAT_RENAME_MAP = {
-    "next_spins": "spins",
-    "next_velocity": "velocity",
-    "samples": "prev_samples",
-    "spatial_samples": "prev_spatial_samples",
-    "operator_traces": "prev_operator_traces",
-    "best_spins": "prev_best_spins",
-    "best_unsatisfied": "prev_best_unsatisfied",
-    "concentrations": "prev_concentrations",
-}
-_SAT_PRESERVE = ("fiber_memory",)
-
-
-def _sat_before_step(ctx, _index):
-    prev_samples = ctx.get("prev_samples") or []
-    if prev_samples:
-        ctx["previous_unsatisfied"] = prev_samples[-1].unsatisfied_clauses
-        ctx["previous_integration"] = prev_samples[-1].integration
-    else:
-        ctx["previous_unsatisfied"] = ctx.get("prev_best_unsatisfied", 0)
-        ctx["previous_integration"] = 0.0
-    return {}
-
-
 def furnace_solve_via_iterate(
     formula,
     variables: int,
@@ -203,7 +182,7 @@ def furnace_solve_via_iterate(
     steps: int = 30,
     seed: int = 0,
 ) -> SolveResult:
-    composer = sat_composer.build_solver_composer()
+    composer = build_solver_composer()
     rng = random.Random(seed)
     ctx = _init_epoch_context(
         formula=formula,
@@ -225,20 +204,8 @@ def furnace_solve_via_iterate(
     initial_assignment = sm.spins_to_assignment(ctx["spins"])
 
     start = time.perf_counter()
-    iteration = composer.iterate(
-        _EPOCH_TARGETS,
-        count=steps,
-        initial_context=ctx,
-        rename_map=_SAT_RENAME_MAP,
-        preserve=_SAT_PRESERVE,
-        step_key="t",
-        before_step=_sat_before_step,
-        collect=("next_spins",),
-    )
-    final_ctx = dict(iteration.context)
-    for src, dst in _SAT_RENAME_MAP.items():
-        if dst in final_ctx:
-            final_ctx[src] = final_ctx[dst]
+    iteration = run_solver_iteration(composer, ctx, steps, collect=("next_spins",))
+    final_ctx = restore_iteration_outputs(iteration.context)
     final = composer.run(
         ("final_assignment", "solved", "furnace_result"), final_ctx,
     )

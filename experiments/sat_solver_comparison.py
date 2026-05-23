@@ -21,8 +21,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import sat_furnace
-from sat_benchmarks import build_sat_benchmark_composer
+import sat.furnace as sat_furnace
+from sat.benchmarks import build_sat_benchmark_composer
 
 
 def planted_instance(seed: int, variables: int, clauses: int, k: int = 3):

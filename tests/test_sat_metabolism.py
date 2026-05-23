@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import sat_metabolism as sm
+import sat.metabolism as sm
 
 
 class HelperTests(unittest.TestCase):
@@ -129,7 +129,7 @@ class OperatorTraceGeneTokenTests(unittest.TestCase):
 
     Inactive traces must not emit literals (climate didn't license them),
     active traces must, and the resulting stream must round-trip through
-    ``streamable_genes.stream`` so downstream metrics share one vocabulary.
+    ``disass.stream.stream`` so downstream metrics share one vocabulary.
     """
 
     class _FakeTrace:
@@ -158,8 +158,8 @@ class OperatorTraceGeneTokenTests(unittest.TestCase):
             ("L:alpha", "L:gamma", "E"),
         )
 
-    def test_tokens_consumable_by_streamable_genes(self) -> None:
-        import streamable_genes
+    def test_tokens_consumable_by_disass_stream(self) -> None:
+        import disass.stream as gene_stream
 
         traces = [
             self._FakeTrace(0, "alpha", True),
@@ -168,7 +168,7 @@ class OperatorTraceGeneTokenTests(unittest.TestCase):
             self._FakeTrace(2, "alpha", True),
         ]
         tokens = sm.operator_trace_gene_tokens(traces)
-        state = streamable_genes.stream(tokens)
+        state = gene_stream.stream(tokens)
         self.assertTrue(state.ended)
         self.assertEqual(
             [token.name for token in state.emitted],
@@ -201,7 +201,7 @@ class ConcentrationClimateActivationTests(unittest.TestCase):
 
     Under the baseline policy, the excitable_* operators used to be
     flat-off because the policy name didn't license them. With the
-    activation-factor change in sat_composer, an enriched concentration
+    activation-factor change in composer, an enriched concentration
     channel (any channel above the uniform-prior floor) decompresses
     those traces into the `active` state even on the baseline policy.
     """
@@ -209,7 +209,7 @@ class ConcentrationClimateActivationTests(unittest.TestCase):
     def test_baseline_policy_activates_under_concentration_climate(self) -> None:
         import random
 
-        import sat_furnace
+        import sat.furnace as sat_furnace
 
         rng = random.Random(11)
         formula, planted = sat_furnace.generate_formula(

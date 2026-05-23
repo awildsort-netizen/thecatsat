@@ -2,7 +2,7 @@
 """Bridge raw bytecode token streams to readable gene-string summaries.
 
 The B:<OPNAME>@<offset> / CALL:<qualname> / LINE:<n> stream from
-``bytecode_genes`` is fine-grained: it tells you which byte fired. That
+``disass.bytecode_genes`` is fine-grained: it tells you which byte fired. That
 is body-level metabolism — exactly the right resolution for tracing,
 but offset-noisy and unreadable as a composition record.
 
@@ -21,13 +21,13 @@ project through both lenses side-by-side. For each function we show:
      ``L:<qualname>`` token per code-boundary run (composer-grade form).
   3. MOTIF DICTIONARY — find repeated length-3 opname n-grams and rewrite
      the stream into ``D:<id>:body`` / ``M:<id>`` form. Decode-streamable;
-     round-trips through ``streamable_genes.stream``.
+     round-trips through ``disass.stream.stream``.
 
 The point is not "look how much compression" — the point is to
 demonstrate the *interpretation sieve*: raw → distribution → motif
 gene string, three increasingly readable summaries of the same activity.
 
-Run with: ``python experiments/bytecode_to_gene_distribution.py``
+Run with: ``python disass/bytecode_to_gene_distribution.py``
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from bytecode_gene_summary import (
+from disass.bytecode_gene_summary import (
     boundary_runs_from_records,
     boundary_summary_tokens,
     call_distribution,
@@ -46,14 +46,14 @@ from bytecode_gene_summary import (
     opname_distribution,
     opname_sequence,
 )
-from bytecode_genes import (
+from disass.bytecode_genes import (
     static_bytecode_tokens,
     static_call_targets,
     trace_call,
 )
-from sat_field import formula_graph, formula_graph_to_adjacency
-from sat_furnace import _clause_pressures
-from streamable_genes import stream
+from sat.field import formula_graph, formula_graph_to_adjacency
+from sat.furnace import _clause_pressures
+from disass.stream import stream
 
 
 def banner(title: str) -> None:
@@ -218,7 +218,7 @@ def main() -> None:
     print()
     print("Notes")
     print("  * The boundary summary is composer-grade: it is exactly the")
-    print("    grammar streamable_genes already consumes (L:<name>). It")
+    print("    grammar disass.stream already consumes (L:<name>). It")
     print("    drops byte-level resolution in favour of compartment-level")
     print("    composition events.")
     print("  * The motif dictionary is decode-streamable: D:<id>:body must")

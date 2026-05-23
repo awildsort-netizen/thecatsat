@@ -6,11 +6,11 @@ import csv
 from pathlib import Path
 import unittest
 
-import sat_curriculum
+import sat.curriculum as sat_curriculum
 
 
 ROOT = Path(__file__).resolve().parents[1]
-POLICIES_ROOT = ROOT / "policies"
+POLICIES_ROOT = ROOT / "tests" / "fixtures" / "policies"
 
 
 class PolicyModuleTests(unittest.TestCase):

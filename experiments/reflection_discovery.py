@@ -5,7 +5,7 @@ Hypothesis: the composer already does the right thing structurally — name,
 signature, return annotation, and module locality are enough to surface
 function-shaped operator candidates without verbose metadata. This script
 asks the question concretely: if we reflect over ``sat_field``,
-``sat_composer``, and ``streamable_genes``, which of their public
+``composer``, and ``disass.stream``, which of their public
 functions are picked up as operator candidates, and which sample targets
 do they provider-fit for?
 
@@ -33,6 +33,7 @@ from composer import (
     discover_operator_candidates,
     rank_provider_candidates,
 )
+from sat.operators import build_solver_composer
 
 
 def banner(title: str) -> None:
@@ -149,9 +150,7 @@ def experiment_safety_audit(discovered: dict[str, tuple[OperatorCandidate, ...]]
 
 def experiment_coverage_against_registered(discovered: dict[str, tuple[OperatorCandidate, ...]]) -> None:
     banner("4. Coverage: what would reflection auto-register that the solver already has?")
-    import sat_composer  # local import
-
-    solver = sat_composer.build_solver_composer()
+    solver = build_solver_composer()
     registered = set(solver._operators.keys())
     # Strip 'solver.' prefix to compare bare function names.
     registered_bare = {name.split(".", 1)[-1] for name in registered}
@@ -190,7 +189,7 @@ def experiment_coverage_against_registered(discovered: dict[str, tuple[OperatorC
 
 
 def main() -> None:
-    modules = ("sat_field", "sat_composer", "streamable_genes", "attention_policies")
+    modules = ("sat_field", "composer", "disass.stream", "attention_policies")
     discovered = experiment_module_surface(modules)
     experiment_provider_fit(discovered)
     experiment_safety_audit(discovered)

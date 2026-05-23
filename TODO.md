@@ -13,7 +13,7 @@ Status as of 2026-05-01: all planned operator-first refactor phases are complete
 
 ## Current Architecture
 
-- composer.py: generic DAG executor.
+- composer.py: core DAG executor plus solver/graph/trial operator registrations and operator logic.
 - sat_furnace.py: domain types, private math primitives, thin run_furnace driver.
-- sat_composer.py: solver/graph/trial operator registrations and operator logic.
-- benchmark_calorimeter.py: trial orchestration and metrics over composed outputs.
+- calorie/benchmark.py: trial orchestration and metrics over composed outputs.
+- calorie/spectral.py: sliding-window spectral calorimeter diagnostics.

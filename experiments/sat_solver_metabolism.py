@@ -10,7 +10,7 @@ what cost?".
 
 We run the existing furnace via ``composer.iterate`` so we can collect
 per-step ``next_spins``, then thread the resulting per-step assignments
-through the tiny helpers in ``sat_metabolism.py`` to emit:
+through the tiny helpers in ``sat.metabolism`` to emit:
 
   - distance_delta_per_step
   - assignment_hamming_movement
@@ -23,7 +23,7 @@ through the tiny helpers in ``sat_metabolism.py`` to emit:
 The "gene" record is built by adapting climate-active ``OperatorTrace``
 entries into streamable gene tokens via
 ``sat_metabolism.operator_trace_gene_tokens`` and decoding them through
-``streamable_genes.stream``. Entropy and motif reuse then run over the
+``disass.stream.stream``. Entropy and motif reuse then run over the
 real ``L:<op>`` token stream, not over bare operator names.
 
 Two climates are compared at the same seed/instance: ``baseline`` and
@@ -43,11 +43,11 @@ from dataclasses import dataclass
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import sat_composer
-import sat_furnace
-import sat_metabolism as sm
-import streamable_genes
-from sat_furnace import _EPOCH_TARGETS, _init_epoch_context
+import sat.furnace as sat_furnace
+import sat.metabolism as sm
+import disass.stream as gene_stream
+from sat.furnace import _EPOCH_TARGETS, _init_epoch_context
+from sat.operators import EXCITABLE_POLICY, build_solver_composer
 
 
 # Same rename contract used by experiments/sat_as_composer.py — keeps the
@@ -114,7 +114,7 @@ def run_metabolism(
     seed: int,
     policy: str,
 ) -> MetabolismTrace:
-    composer = sat_composer.build_solver_composer()
+    composer = build_solver_composer()
     rng = random.Random(seed)
     ctx = _init_epoch_context(
         formula=formula,
@@ -181,9 +181,9 @@ def run_metabolism(
         result.operator_traces, key=lambda tr: (int(tr.t), tr.operator)
     )
     gene_tokens = sm.operator_trace_gene_tokens(sorted_traces)
-    # Round-trip through the streamable_genes decoder so the experiment
+    # Round-trip through the disass.stream decoder so the experiment
     # consumes the same vocabulary downstream consumers do.
-    gene_state = streamable_genes.stream(gene_tokens)
+    gene_state = gene_stream.stream(gene_tokens)
     decoded_names = tuple(token.name for token in gene_state.emitted)
     # Compute entropy/motif reuse over the L:<op> token forms so the
     # vocabulary is the gene-stream vocabulary, not bare operator names.
@@ -298,7 +298,7 @@ def main() -> None:
 
     climates = [
         ("baseline", "baseline"),
-        ("excitable_fiber", sat_composer.EXCITABLE_POLICY),
+        ("excitable_fiber", EXCITABLE_POLICY),
     ]
     traces: list[MetabolismTrace] = []
     for climate_name, policy in climates:
@@ -325,7 +325,7 @@ def main() -> None:
     print("Notes")
     print("  * 'gene' here is a real streamable gene-token stream: each")
     print("    climate-active OperatorTrace is adapted into an L:<op>")
-    print("    literal and round-tripped through streamable_genes.stream.")
+    print("    literal and round-tripped through disass.stream.stream.")
     print("    Entropy and motif reuse run over the resulting L: tokens.")
     print("  * distance_paid_per_incompatibility_resolved = total Hamming")
     print("    movement / net unsat resolved. Lower = the climate paid less")

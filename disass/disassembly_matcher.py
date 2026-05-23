@@ -42,12 +42,12 @@ from collections import Counter
 from dataclasses import dataclass
 from typing import Any, Callable, Mapping, Sequence
 
-from bytecode_genes import (
+from disass.bytecode_genes import (
     CodeBoundary,
     static_bytecode_tokens,
     static_call_targets,
 )
-from bytecode_gene_summary import (
+from disass.bytecode_gene_summary import (
     motif_distribution,
     opname_sequence,
 )
