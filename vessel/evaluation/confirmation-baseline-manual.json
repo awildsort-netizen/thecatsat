@@ -1,0 +1,178 @@
+{
+  "rubric_sha256": "51fea4f8f6f6fbe8df1cd13ee31b29afd67eb67d26c613e6c069e6109305919f",
+  "counts": {
+    "pass": 10,
+    "partial": 2,
+    "fail": 12
+  },
+  "turns": [
+    {
+      "conversation": "confirm_wellbeing",
+      "turn": 0,
+      "manual_verdict": "partial",
+      "note": "Answers wellbeing but concatenates a second inconsistent greeting and duplicate questions.",
+      "regex_passed": true
+    },
+    {
+      "conversation": "confirm_wellbeing",
+      "turn": 1,
+      "manual_verdict": "partial",
+      "note": "Acknowledges socially but assumes the user said they were doing well.",
+      "regex_passed": true
+    },
+    {
+      "conversation": "confirm_acknowledgments",
+      "turn": 0,
+      "manual_verdict": "fail",
+      "note": "Unrelated factual reply to acknowledgment.",
+      "regex_passed": false
+    },
+    {
+      "conversation": "confirm_acknowledgments",
+      "turn": 1,
+      "manual_verdict": "fail",
+      "note": "Unrelated factual reply to appreciation.",
+      "regex_passed": false
+    },
+    {
+      "conversation": "confirm_plant_comparison",
+      "turn": 0,
+      "manual_verdict": "pass",
+      "note": "Correct growing preferences.",
+      "regex_passed": true
+    },
+    {
+      "conversation": "confirm_plant_comparison",
+      "turn": 1,
+      "manual_verdict": "pass",
+      "note": "Correctly switches plants.",
+      "regex_passed": true
+    },
+    {
+      "conversation": "confirm_plant_comparison",
+      "turn": 2,
+      "manual_verdict": "fail",
+      "note": "No comparison of the requested plants.",
+      "regex_passed": false
+    },
+    {
+      "conversation": "confirm_observatory",
+      "turn": 0,
+      "manual_verdict": "pass",
+      "note": "Correct opening time.",
+      "regex_passed": true
+    },
+    {
+      "conversation": "confirm_observatory",
+      "turn": 1,
+      "manual_verdict": "fail",
+      "note": "Wrong subject on the factual follow-up.",
+      "regex_passed": false
+    },
+    {
+      "conversation": "confirm_hobby_context",
+      "turn": 0,
+      "manual_verdict": "pass",
+      "note": "Correct novel activity bound into a relevant question.",
+      "regex_passed": true
+    },
+    {
+      "conversation": "confirm_hobby_context",
+      "turn": 1,
+      "manual_verdict": "fail",
+      "note": "Hallucinates other taught activities.",
+      "regex_passed": false
+    },
+    {
+      "conversation": "confirm_hobby_context",
+      "turn": 2,
+      "manual_verdict": "fail",
+      "note": "Does not recall the stated activity.",
+      "regex_passed": false
+    },
+    {
+      "conversation": "confirm_project",
+      "turn": 0,
+      "manual_verdict": "pass",
+      "note": "Correct novel entity bound into a relevant project question.",
+      "regex_passed": true
+    },
+    {
+      "conversation": "confirm_project",
+      "turn": 1,
+      "manual_verdict": "pass",
+      "note": "Relevant small-test advice, although verbose and somewhat duplicative.",
+      "regex_passed": true
+    },
+    {
+      "conversation": "confirm_entity_location",
+      "turn": 0,
+      "manual_verdict": "pass",
+      "note": "Correct novel found object bound into a relevant question.",
+      "regex_passed": true
+    },
+    {
+      "conversation": "confirm_entity_location",
+      "turn": 1,
+      "manual_verdict": "fail",
+      "note": "Replaces the actual object with two unrelated taught objects.",
+      "regex_passed": true
+    },
+    {
+      "conversation": "confirm_entity_location",
+      "turn": 2,
+      "manual_verdict": "fail",
+      "note": "Wrong object and no supplied location.",
+      "regex_passed": false
+    },
+    {
+      "conversation": "confirm_uncertainty_recovery",
+      "turn": 0,
+      "manual_verdict": "fail",
+      "note": "Mixes a container-contents disclaimer with an unrelated taught possession.",
+      "regex_passed": true
+    },
+    {
+      "conversation": "confirm_uncertainty_recovery",
+      "turn": 1,
+      "manual_verdict": "fail",
+      "note": "No appropriate acknowledgment of the knowledge limit.",
+      "regex_passed": false
+    },
+    {
+      "conversation": "confirm_uncertainty_recovery",
+      "turn": 2,
+      "manual_verdict": "fail",
+      "note": "Fails explicit recovery to the factual topic.",
+      "regex_passed": false
+    },
+    {
+      "conversation": "confirm_learning_acknowledgment",
+      "turn": 0,
+      "manual_verdict": "pass",
+      "note": "Relevant smaller-example advice.",
+      "regex_passed": true
+    },
+    {
+      "conversation": "confirm_learning_acknowledgment",
+      "turn": 1,
+      "manual_verdict": "pass",
+      "note": "Appropriate acknowledgment.",
+      "regex_passed": true
+    },
+    {
+      "conversation": "confirm_normalization_switch",
+      "turn": 0,
+      "manual_verdict": "pass",
+      "note": "Coherent friendly greeting response.",
+      "regex_passed": true
+    },
+    {
+      "conversation": "confirm_normalization_switch",
+      "turn": 1,
+      "manual_verdict": "fail",
+      "note": "Wrong fact for watering time.",
+      "regex_passed": false
+    }
+  ]
+}

@@ -1,0 +1,410 @@
+{
+  "scope": "Visible development diagnostic only",
+  "elapsed_seconds": 2.3064261249965057,
+  "native_nodes": [
+    {
+      "object": 1662,
+      "value": {
+        "harbor": {
+          "signal": "magenta",
+          "level": 29
+        },
+        "open": true
+      },
+      "active": true
+    },
+    {
+      "object": 1665,
+      "value": {
+        "harbor": {
+          "signal": "magenta",
+          "level": 29
+        },
+        "open": true
+      },
+      "active": true
+    }
+  ],
+  "grammar_nodes": 1,
+  "winner": "{\"harbor\":{\"signal\":\"magenta\",\"level\":29},\"open\":true} Water the garden in the morning.",
+  "complete": false,
+  "budget_events": [],
+  "candidates": [
+    {
+      "text": "{\"harbor\":{\"signal\":\"magenta\",\"level\":29},\"open\":true} Water the garden in the morning.",
+      "score": 8.385386827145508,
+      "route": [
+        "vessel.flow.situate",
+        "vessel.flow.world",
+        "vessel.world.enter",
+        "vessel.world.browse",
+        "vessel.world.recognizer",
+        "vessel.world.document",
+        "vessel.flow.split",
+        "vessel.flow.combine",
+        "vessel.flow.respond"
+      ],
+      "evidence": [
+        "type:+1",
+        "locality:+0.1",
+        "body-uses-text:+0.1",
+        "learned preference [current=+0.077, relation=+6.078]; source_unfamiliar_binding:+2.968; source_query_binding:+1.058; conditional:-0.832; source_compatibility:+0.727; length:+0.634; units '{\"harbor\":{\"signal\":\"magenta\",\"l'=-1.42:+6.15521",
+        "not a filesystem region:+0",
+        "not a decoded object region:+0",
+        "inherited-proximity:+0.73587",
+        "examples:+0.434311",
+        "result:+0"
+      ]
+    },
+    {
+      "text": "{\"harbor\":{\"signal\":\"magenta\",\"level\":29},\"open\":true}",
+      "score": 8.318898390991897,
+      "route": [
+        "vessel.flow.situate",
+        "vessel.flow.world",
+        "vessel.world.enter",
+        "vessel.world.browse",
+        "vessel.world.child_file",
+        "vessel.world.recognizer",
+        "vessel.world.document",
+        "vessel.flow.quote",
+        "vessel.flow.respond"
+      ],
+      "evidence": [
+        "type:+1",
+        "locality:+0.1",
+        "body-uses-text:+0.1",
+        "learned preference [current=+0.000, relation=+5.583]; source_unfamiliar_binding:+2.968; source_compatibility:+1.186; conditional:-1.139; source_query_binding:+1.058; unit_min_conditional:-0.820; units '{\"harbor\":{\"signal\":\"magenta\",\"l'=-2.31:+5.5831",
+        "not a filesystem region:+0",
+        "not a decoded object region:+0",
+        "inherited-proximity:+1.26149",
+        "examples:+0.434311",
+        "result:+0"
+      ]
+    },
+    {
+      "text": "harbor.signal: magenta",
+      "score": 7.443331134955844,
+      "route": [
+        "vessel.flow.situate",
+        "vessel.flow.world",
+        "vessel.world.enter",
+        "vessel.world.browse",
+        "vessel.world.recognizer",
+        "vessel.world.document",
+        "vessel.formatfile.state",
+        "vessel.formatflow.mapping_open",
+        "vessel.formatflow.string_open",
+        "vessel.formatflow.string_character",
+        "vessel.formatflow.string_key",
+        "vessel.formatflow.key_separator",
+        "vessel.formatflow.string_end",
+        "vessel.formatflow.mapping_item",
+        "vessel.formatflow.mapping_separator",
+        "vessel.formatflow.integer",
+        "vessel.formatflow.mapping_close",
+        "vessel.formatflow.literal",
+        "vessel.formatflow.root_value",
+        "vessel.formatflow.finish",
+        "vessel.structured.root",
+        "vessel.structured.members",
+        "vessel.structured.describe",
+        "vessel.flow.respond"
+      ],
+      "evidence": [
+        "type:+1",
+        "body-uses-text:+0.1",
+        "learned preference [current=+0.000, relation=+6.179]; source_unfamiliar_binding:+2.968; source_compatibility:+1.186; source_query_binding:+1.058; conditional:-0.784; information_gain:+0.777; units 'harbor.signal: magenta'=-0.11:+6.17863",
+        "not a filesystem region:+0",
+        "not a decoded object region:+0",
+        "inherited-proximity:+1.07039",
+        "examples:+0.434311",
+        "result:+0"
+      ]
+    },
+    {
+      "text": "harbor.signal: magenta",
+      "score": 7.4198026180994106,
+      "route": [
+        "vessel.flow.situate",
+        "vessel.flow.world",
+        "vessel.world.enter",
+        "vessel.world.browse",
+        "vessel.world.child_file",
+        "vessel.world.recognizer",
+        "vessel.world.document",
+        "vessel.formatfile.state",
+        "vessel.formatflow.mapping_open",
+        "vessel.formatflow.string_open",
+        "vessel.formatflow.string_character",
+        "vessel.formatflow.string_key",
+        "vessel.formatflow.key_separator",
+        "vessel.formatflow.string_end",
+        "vessel.formatflow.mapping_item",
+        "vessel.formatflow.mapping_separator",
+        "vessel.formatflow.integer",
+        "vessel.formatflow.mapping_close",
+        "vessel.formatflow.literal",
+        "vessel.formatflow.root_value",
+        "vessel.formatflow.finish",
+        "vessel.structured.root",
+        "vessel.structured.members",
+        "vessel.structured.describe",
+        "vessel.flow.respond"
+      ],
+      "evidence": [
+        "type:+1",
+        "body-uses-text:+0.1",
+        "learned preference [current=+0.000, relation=+6.179]; source_unfamiliar_binding:+2.968; source_compatibility:+1.186; source_query_binding:+1.058; conditional:-0.784; information_gain:+0.777; units 'harbor.signal: magenta'=-0.11:+6.17863",
+        "not a filesystem region:+0",
+        "not a decoded object region:+0",
+        "inherited-proximity:+1.06686",
+        "examples:+0.434311",
+        "result:+0"
+      ]
+    },
+    {
+      "text": "{'harbor': {'signal': 'magenta', 'level': 29}, 'open': True}",
+      "score": 6.637100735730099,
+      "route": [
+        "vessel.flow.situate",
+        "vessel.flow.world",
+        "vessel.world.enter",
+        "vessel.world.browse",
+        "vessel.world.child_file",
+        "vessel.world.recognizer",
+        "vessel.world.document",
+        "vessel.formatfile.state",
+        "vessel.formatflow.mapping_open",
+        "vessel.formatflow.string_open",
+        "vessel.formatflow.string_character",
+        "vessel.formatflow.string_key",
+        "vessel.formatflow.key_separator",
+        "vessel.formatflow.string_end",
+        "vessel.formatflow.mapping_item",
+        "vessel.formatflow.mapping_separator",
+        "vessel.formatflow.integer",
+        "vessel.formatflow.mapping_close",
+        "vessel.formatflow.literal",
+        "vessel.formatflow.root_value",
+        "vessel.formatflow.finish",
+        "vessel.structured.root",
+        "vessel.structured.describe",
+        "vessel.flow.respond"
+      ],
+      "evidence": [
+        "type:+1",
+        "body-uses-text:+0.1",
+        "learned preference [current=+0.000, relation=+5.583]; source_unfamiliar_binding:+2.968; source_compatibility:+1.186; conditional:-1.139; source_query_binding:+1.058; unit_min_conditional:-0.820; units \"{'harbor': {'signal': 'magenta',\"=-2.31:+5.5831",
+        "not a filesystem region:+0",
+        "not a decoded object region:+0",
+        "inherited-proximity:+0.839693",
+        "examples:+0.434311",
+        "result:+0"
+      ]
+    },
+    {
+      "text": "harbor: {'signal': 'magenta', 'level': 29}",
+      "score": 6.580072119954117,
+      "route": [
+        "vessel.flow.situate",
+        "vessel.flow.world",
+        "vessel.world.enter",
+        "vessel.world.browse",
+        "vessel.world.child_file",
+        "vessel.world.recognizer",
+        "vessel.world.document",
+        "vessel.formatfile.state",
+        "vessel.formatflow.mapping_open",
+        "vessel.formatflow.string_open",
+        "vessel.formatflow.string_character",
+        "vessel.formatflow.string_key",
+        "vessel.formatflow.key_separator",
+        "vessel.formatflow.string_end",
+        "vessel.formatflow.mapping_item",
+        "vessel.formatflow.mapping_separator",
+        "vessel.formatflow.integer",
+        "vessel.formatflow.mapping_close",
+        "vessel.formatflow.literal",
+        "vessel.formatflow.root_value",
+        "vessel.formatflow.finish",
+        "vessel.structured.root",
+        "vessel.structured.members",
+        "vessel.structured.describe",
+        "vessel.flow.respond"
+      ],
+      "evidence": [
+        "type:+1",
+        "body-uses-text:+0.1",
+        "learned preference [current=+0.000, relation=+5.442]; source_unfamiliar_binding:+2.968; source_compatibility:+1.186; conditional:-1.151; source_query_binding:+1.058; unit_min_conditional:-0.829; units \"harbor: {'signal': 'magenta', 'l\"=-2.26:+5.44201",
+        "not a filesystem region:+0",
+        "not a decoded object region:+0",
+        "inherited-proximity:+0.943755",
+        "examples:+0.434311",
+        "result:+0"
+      ]
+    },
+    {
+      "text": "I don't know what is inside it. I would need more information.",
+      "score": 3.740339581302515,
+      "route": [
+        "vessel.flow.quote",
+        "vessel.flow.respond"
+      ],
+      "evidence": [
+        "type:+1",
+        "locality:+0.1",
+        "body-uses-text:+0.1",
+        "learned preference [current=+0.386, missing=+0.160, missing_current=+0.084, relation=+0.889]; length:+0.616; input_overlap:+0.449; length_squared:+0.377; missing_evidence:-0.357; knowledge_coverage:+0.258; units 'I would need more information.'=-0.28, \"I don't know what is inside it.\"=+0.38:+1.51967",
+        "not a filesystem region:+0",
+        "not a decoded object region:+0",
+        "inherited-proximity:+0.626358",
+        "examples:+0.434311",
+        "result:+0"
+      ]
+    },
+    {
+      "text": "What is the next step for your paper lantern?",
+      "score": 3.2405448465887337,
+      "route": [
+        "vessel.flow.quote",
+        "vessel.flow.respond"
+      ],
+      "evidence": [
+        "type:+1",
+        "locality:+0.1",
+        "body-uses-text:+0.1",
+        "learned preference [current=-0.061, missing=-0.192, missing_current=-0.018, relation=+1.355]; input_overlap:+0.736; length:+0.553; missing_evidence:-0.357; length_squared:+0.303; supported_overlap:+0.292; units 'What is the next step for your p'=-0.10:+1.08507",
+        "not a filesystem region:+0",
+        "not a decoded object region:+0",
+        "inherited-proximity:+0.561167",
+        "examples:+0.434311",
+        "result:+0"
+      ]
+    },
+    {
+      "text": "The observatory opens at dusk. Its telescope tracks distant stars. I'm here and ready to talk. How are things with you?",
+      "score": 3.222184220416584,
+      "route": [
+        "vessel.flow.combine",
+        "vessel.flow.respond"
+      ],
+      "evidence": [
+        "type:+1",
+        "locality:+0.1",
+        "body-uses-text:+0.1",
+        "learned preference [current=+0.341, missing=+0.459, missing_current=+0.068, relation=+0.443]; length:+0.742; length_squared:+0.547; missing_evidence:-0.357; knowledge_coverage:+0.258; conditional:-0.257; units 'How are things with you?'=-1.23, 'Its telescope tracks distant sta'=-1.03:+1.31072",
+        "not a filesystem region:+0",
+        "not a decoded object region:+0",
+        "inherited-proximity:+0.317155",
+        "examples:+0.434311",
+        "result:+0"
+      ]
+    },
+    {
+      "text": "The observatory opens at dusk. Its telescope tracks distant stars.",
+      "score": 2.9436589259965094,
+      "route": [
+        "vessel.flow.quote",
+        "vessel.flow.respond"
+      ],
+      "evidence": [
+        "type:+1",
+        "locality:+0.1",
+        "body-uses-text:+0.1",
+        "learned preference [current=+0.186, missing=+0.126, missing_current=+0.012, relation=+0.503]; length:+0.576; missing_evidence:-0.357; length_squared:+0.329; knowledge_coverage:+0.258; unit_min_conditional:-0.229; units 'Its telescope tracks distant sta'=-1.03, 'The observatory opens at dusk.'=-0.74:+0.826905",
+        "not a filesystem region:+0",
+        "not a decoded object region:+0",
+        "inherited-proximity:+0.522443",
+        "examples:+0.434311",
+        "result:+0"
+      ]
+    },
+    {
+      "text": "I'm here and ready to talk. The observatory opens at dusk.",
+      "score": 2.905460838561606,
+      "route": [
+        "vessel.flow.split",
+        "vessel.flow.combine",
+        "vessel.flow.respond"
+      ],
+      "evidence": [
+        "type:+1",
+        "locality:+0.1",
+        "body-uses-text:+0.1",
+        "learned preference [current=+0.175, missing=+0.182, missing_current=+0.042, relation=+0.578]; length:+0.597; missing_evidence:-0.357; length_squared:+0.353; conditional:-0.280; knowledge_coverage:+0.258; units 'The observatory opens at dusk.'=-0.74, \"I'm here and ready to talk.\"=-0.60:+0.976882",
+        "not a filesystem region:+0",
+        "not a decoded object region:+0",
+        "inherited-proximity:+0.354268",
+        "examples:+0.434311",
+        "result:+0"
+      ]
+    },
+    {
+      "text": "What is the next step for your day.",
+      "score": 2.7782567525930326,
+      "route": [
+        "vessel.flow.situate",
+        "vessel.flow.begin",
+        "vessel.flow.extend",
+        "vessel.flow.finish",
+        "vessel.flow.respond"
+      ],
+      "evidence": [
+        "type:+1",
+        "locality:+0.1",
+        "body-uses-text:+0.1",
+        "learned preference [current=-0.056, missing=-0.240, missing_current=-0.022, relation=+1.540]; input_overlap:+0.824; length:+0.528; missing_evidence:-0.357; supported_overlap:+0.327; length_squared:+0.276; units 'What is the next step for your d'=+0.45:+1.22239",
+        "not a filesystem region:+0",
+        "not a decoded object region:+0",
+        "inherited-proximity:+0.201558",
+        "examples:+0.434311",
+        "result:+0"
+      ]
+    },
+    {
+      "text": "What is the next step for your day.",
+      "score": 2.7547928350672595,
+      "route": [
+        "vessel.flow.situate",
+        "vessel.flow.begin",
+        "vessel.flow.extend",
+        "vessel.flow.finish",
+        "vessel.flow.respond"
+      ],
+      "evidence": [
+        "type:+1",
+        "locality:+0.1",
+        "body-uses-text:+0.1",
+        "learned preference [current=-0.056, missing=-0.240, missing_current=-0.022, relation=+1.540]; input_overlap:+0.824; length:+0.528; missing_evidence:-0.357; supported_overlap:+0.327; length_squared:+0.276; units 'What is the next step for your d'=+0.45:+1.22239",
+        "not a filesystem region:+0",
+        "not a decoded object region:+0",
+        "inherited-proximity:+0.198095",
+        "examples:+0.434311",
+        "result:+0"
+      ]
+    },
+    {
+      "text": "Try we the how I dusk signal the lantern.",
+      "score": 1.9464327177132454,
+      "route": [
+        "vessel.flow.situate",
+        "vessel.flow.sample",
+        "vessel.flow.extend",
+        "vessel.flow.finish",
+        "vessel.flow.respond"
+      ],
+      "evidence": [
+        "type:+1",
+        "locality:+0.1",
+        "body-uses-text:+0.1",
+        "learned preference [current=-0.016, missing=-0.042, missing_current=-0.011, relation=+0.506]; length:+0.553; conditional:-0.500; unit_min_conditional:-0.360; missing_evidence:-0.357; unit_mean_conditional:-0.352; units 'Try we the how I dusk signal the'=-0.84:+0.437491",
+        "not a filesystem region:+0",
+        "not a decoded object region:+0",
+        "inherited-proximity:+0.194631",
+        "examples:+0.434311",
+        "result:+0"
+      ]
+    }
+  ]
+}

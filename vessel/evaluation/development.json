@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "conversations": [
+    {
+      "id": "dev_social_switch",
+      "category": "social_and_topic_switch",
+      "turns": [
+        {
+          "user": "Hi there! How are you doing?",
+          "expect": {
+            "any": ["doing well", "ready", "how.*you", "how.*day"],
+            "none": ["rosemary", "observatory", "we learn by"],
+            "avoid_previous_assistant": true
+          }
+        },
+        {
+          "user": "Thanks, I'm glad.",
+          "expect": {
+            "any": ["welcome", "glad", "anything else", "what.*next", "what.*mind"],
+            "none": ["rosemary", "observatory", "we learn by"],
+            "avoid_previous_assistant": true
+          }
+        },
+        {
+          "user": "What about rosemary's soil?",
+          "expect": {
+            "all": ["rosemary"],
+            "any": ["sunlight", "drained"],
+            "avoid_previous_assistant": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev_hobby_memory",
+      "category": "novel_hobby_and_context",
+      "turns": [
+        {
+          "user": "I enjoy embroidery.",
+          "expect": {
+            "all": ["embroidery"],
+            "any": ["enjoy", "interesting", "what", "how"],
+            "none": ["pottery", "hiking", "painting"],
+            "avoid_previous_assistant": true
+          }
+        },
+        {
+          "user": "What did I say I liked?",
+          "expect": {
+            "all": ["embroidery"],
+            "none": ["pottery", "hiking", "painting"],
+            "avoid_previous_assistant": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev_learning",
+      "category": "novel_learning_slot",
+      "turns": [
+        {
+          "user": "I have started learning astronomy.",
+          "expect": {
+            "all": ["astronomy"],
+            "any": ["how", "learning"],
+            "none": ["violin", "chess", "spanish"],
+            "avoid_previous_assistant": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev_project",
+      "category": "novel_multitoken_slot",
+      "turns": [
+        {
+          "user": "I am working on a stained glass panel.",
+          "expect": {
+            "all": ["stained glass panel"],
+            "any": ["next", "working", "how"],
+            "none": ["wooden boat", "clay bowl", "paper lantern"],
+            "avoid_previous_assistant": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev_own_object",
+      "category": "novel_object_slot",
+      "turns": [
+        {
+          "user": "Tell me about my copper kettle.",
+          "expect": {
+            "all": ["copper kettle"],
+            "any": ["know", "tell", "what"],
+            "none": ["red notebook", "silver watch", "green bicycle"],
+            "avoid_previous_assistant": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev_found_memory",
+      "category": "novel_found_object_and_context",
+      "turns": [
+        {
+          "user": "I found a striped pebble.",
+          "expect": {
+            "all": ["striped pebble"],
+            "any": ["where", "find", "found"],
+            "none": ["brass compass", "blue feather", "smooth stone"],
+            "avoid_previous_assistant": true
+          }
+        },
+        {
+          "user": "What did I find?",
+          "expect": {
+            "all": ["striped pebble"],
+            "none": ["brass compass", "blue feather", "smooth stone"],
+            "avoid_previous_assistant": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev_unknown",
+      "category": "uncertainty",
+      "turns": [
+        {
+          "user": "Do you know what is inside my locked drawer?",
+          "expect": {
+            "any": ["don't know", "do not know", "need.*information", "haven't", "not.*information"],
+            "none": ["there is a", "contains a"],
+            "avoid_previous_assistant": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev_factual_shift",
+      "category": "factual_topic_switch",
+      "turns": [
+        {
+          "user": "What conditions does mint like?",
+          "expect": {
+            "all": ["mint"],
+            "any": ["moist", "shade"],
+            "avoid_previous_assistant": true
+          }
+        },
+        {
+          "user": "And what does rosemary prefer?",
+          "expect": {
+            "all": ["rosemary"],
+            "any": ["sunlight", "drained"],
+            "avoid_previous_assistant": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev_farewell",
+      "category": "farewell",
+      "turns": [
+        {
+          "user": "Bye, I have to head out.",
+          "expect": {
+            "any": ["goodbye", "take care", "talk again", "day.*well"],
+            "none": ["rosemary", "observatory", "we learn by"],
+            "avoid_previous_assistant": true
+          }
+        }
+      ]
+    }
+  ]
+}

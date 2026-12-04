@@ -1,0 +1,5049 @@
+{
+  "limitations": "Regex criteria are transparent narrow probes, not proof of semantic competence; manual review is required.",
+  "fixture_sha256": "47d01b430467d1da069c433a49609ca06384f871c719c5785e95e56d21201fc0",
+  "source_sha256": {
+    "__init__.py": "e7ebd9822b8d2d9d7f75819564e7f4c6f1f1e4beedbc0236847883f4ef0976b3",
+    "app.py": "2888c91093facf91e3e82d8dd63b63fdb7d5dc8fedc99d172d526a4e4867a549",
+    "compose.py": "90298beb9daa8b634436121a3e8ee7640e0e861c9c6b42f268ba39cdae564b0f",
+    "corpus.py": "78d69cbccaae8c2b17ad6d046653dfbdc708e43a2d322ef6f6a630eef8a26bf1",
+    "flow.py": "34fdb9e672e70bfa65a5c0d4bb766eb492d17a312b308bc69c33601adc9e96d0",
+    "heap.py": "5d7a2fc90ede6e71e4f0086d97f7ead40090de7e239f02bf2a6ef6a12bbccce3",
+    "model.py": "06c32d18af3dca02cb68753ce8a973337d8670332d80d4028334a3a493a83fe9",
+    "text.py": "3d8c0dc736faf04edb5d4177c9d7bfa2b38452e08d616e5532f05c3be35f6b49"
+  },
+  "model_file_sha256": "699de0e00e9a961fa90700150629adde028ad2a5838ac263f73474e3c911f96d",
+  "training_corpus_sha256": null,
+  "training_document_sha256": null,
+  "model_pairs": 6,
+  "training_roots": [
+    "/Users/wildoperator/thecatsat/vessel/samples"
+  ],
+  "model_pair_data_sha256": "f86f7e5d374f7a7f5a8d171eda2db37ff4b7fdb92108ed22bf35e66395ae7fe7",
+  "summary": {
+    "conversations": 9,
+    "passed_conversations": 1,
+    "turns": 22,
+    "passed_turns": 6,
+    "errors": 0,
+    "exact_training_input_overlaps": 0,
+    "exact_training_reply_copies": 4,
+    "exact_training_sentence_copies": 18,
+    "whole_reply_contiguous_corpus_copies": 19,
+    "mean_longest_corpus_span_fraction": 0.9350815850815851,
+    "immediate_repeats": 7,
+    "any_prior_repeats": 7,
+    "unique_normalized_replies": 11,
+    "exact_training_reply_copies_rate": 0.18181818181818182,
+    "exact_training_sentence_copies_rate": 0.8181818181818182,
+    "whole_reply_contiguous_corpus_copies_rate": 0.8636363636363636,
+    "immediate_repeats_rate": 0.3181818181818182,
+    "any_prior_repeats_rate": 0.3181818181818182,
+    "categories": {
+      "acknowledgment_repetition": {
+        "turns": 3,
+        "passed_turns": 0
+      },
+      "contextual_continuation": {
+        "turns": 3,
+        "passed_turns": 1
+      },
+      "factual_followup": {
+        "turns": 2,
+        "passed_turns": 2
+      },
+      "greeting_wellbeing_acknowledgment": {
+        "turns": 2,
+        "passed_turns": 0
+      },
+      "instruction_acknowledgment_topic_switch": {
+        "turns": 3,
+        "passed_turns": 2
+      },
+      "normalization_topic_switch": {
+        "turns": 3,
+        "passed_turns": 1
+      },
+      "uncertainty_out_of_corpus": {
+        "turns": 2,
+        "passed_turns": 0
+      },
+      "uncertainty_then_recovery": {
+        "turns": 2,
+        "passed_turns": 0
+      },
+      "wellbeing_acknowledgment": {
+        "turns": 2,
+        "passed_turns": 0
+      }
+    }
+  },
+  "conversations": [
+    {
+      "id": "social_01",
+      "category": "greeting_wellbeing_acknowledgment",
+      "passed": false,
+      "turns": [
+        {
+          "turn": 0,
+          "user": "Hey there! Feeling alright?",
+          "expected": {
+            "any": [
+              "\\b(well|fine|good|ready|alright|hi|hello|hey)\\b"
+            ],
+            "none": [
+              "garden|rosemary|observatory|small examples"
+            ]
+          },
+          "history_before": [],
+          "reply": "Try an example and inspect the result.",
+          "error": null,
+          "score": 2.7507953517805266,
+          "route": [
+            "vessel.flow.begin",
+            "vessel.flow.extend",
+            "vessel.flow.finish",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.000, learned=0.000, fluency=-0.045:+0.176708",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 1,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "Try an example and inspect the result.",
+              "score": 2.7507953517805266,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.000, fluency=-0.045:+0.176708",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "add": 47,
+            "missing": 5,
+            "reject": 10,
+            "apply": 12,
+            "reenter": 8,
+            "reuse": 1,
+            "stall": 1
+          },
+          "heap_scope": "05e7ce2d85654e739a117299c6f76507",
+          "heap_objects": 47,
+          "elapsed_seconds": 0.02896479202900082,
+          "failures": [
+            "none_of_required_regexes"
+          ],
+          "passed": false,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 7,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        },
+        {
+          "turn": 1,
+          "user": "Glad to hear it!",
+          "expected": {
+            "any": [
+              "\\b(glad|thanks|thank|welcome|great|good|happy|help|chat)\\b"
+            ],
+            "none": [
+              "rosemary|observatory|small examples"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [
+            "Hey there! Feeling alright?",
+            "Try an example and inspect the result."
+          ],
+          "reply": "Try an example and inspect the result.",
+          "error": null,
+          "score": 3.3786930419362102,
+          "route": [
+            "vessel.flow.passages",
+            "vessel.flow.quote",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.000, learned=0.000, fluency=-0.045:+0.176708",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 2,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "Try an example and inspect the result.",
+              "score": 3.3786930419362102,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.000, fluency=-0.045:+0.176708",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "The observatory opens at dusk.",
+              "score": 2.7958900996081177,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.000, fluency=-0.055:+0.174875",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "update": 1,
+            "add": 36,
+            "reuse": 2,
+            "apply": 13,
+            "reject": 8,
+            "reenter": 6,
+            "stall": 1
+          },
+          "heap_scope": "05e7ce2d85654e739a117299c6f76507",
+          "heap_objects": 83,
+          "elapsed_seconds": 0.025401541031897068,
+          "failures": [
+            "none_of_required_regexes",
+            "repeated_previous_assistant"
+          ],
+          "passed": false,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 7,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": true,
+          "repeated_any_assistant": true
+        }
+      ]
+    },
+    {
+      "id": "social_02",
+      "category": "wellbeing_acknowledgment",
+      "passed": false,
+      "turns": [
+        {
+          "turn": 0,
+          "user": "How are you doing this afternoon?",
+          "expected": {
+            "any": [
+              "\\b(well|fine|good|ready|doing|help|chat)\\b"
+            ],
+            "none": [
+              "garden|rosemary|observatory|small examples"
+            ]
+          },
+          "history_before": [],
+          "reply": "We learn by trying small examples and comparing the results.",
+          "error": null,
+          "score": 4.2188106593155315,
+          "route": [
+            "vessel.flow.passages",
+            "vessel.flow.quote",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.000, learned=0.844, fluency=-0.037:+1.01683",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 3,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "We learn by trying small examples and comparing the results.",
+              "score": 4.2188106593155315,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.844, fluency=-0.037:+1.01683",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "We learn by trying small examples and comparing the results. Try an example and inspect the result.",
+              "score": 3.999682624778207,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.846, fluency=-0.041:+0.95746",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Try an example and inspect the result.",
+              "score": 3.6008871450073454,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.850, fluency=-0.045:+1.0268",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "add": 57,
+            "missing": 5,
+            "apply": 17,
+            "reject": 9,
+            "reenter": 8,
+            "reuse": 1,
+            "stall": 1
+          },
+          "heap_scope": "ba4c9832579f47249e037eaeb63989ac",
+          "heap_objects": 57,
+          "elapsed_seconds": 0.036256249994039536,
+          "failures": [
+            "none_of_required_regexes",
+            "matched_forbidden_regex:garden|rosemary|observatory|small examples"
+          ],
+          "passed": false,
+          "exact_training_input": false,
+          "exact_training_reply_copy": true,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 10,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        },
+        {
+          "turn": 1,
+          "user": "That's nice, thanks.",
+          "expected": {
+            "any": [
+              "\\b(welcome|glad|happy|thanks|thank|great|good|help)\\b"
+            ],
+            "none": [
+              "rosemary|observatory|small examples"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [
+            "How are you doing this afternoon?",
+            "We learn by trying small examples and comparing the results."
+          ],
+          "reply": "We learn by trying small examples and comparing the results.",
+          "error": null,
+          "score": 3.375255739077959,
+          "route": [
+            "vessel.flow.passages",
+            "vessel.flow.quote",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.000, learned=0.000, fluency=-0.037:+0.17327",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 3,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "We learn by trying small examples and comparing the results.",
+              "score": 3.375255739077959,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.000, fluency=-0.037:+0.17327",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "We learn by trying small examples and comparing the results. We can explore the garden together.",
+              "score": 3.1428607687963046,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.000, fluency=-0.054:+0.100638",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Water the garden in the morning.",
+              "score": 2.716017910184906,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.000, fluency=-0.066:+0.118466",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "update": 1,
+            "add": 43,
+            "reuse": 2,
+            "apply": 16,
+            "reject": 8,
+            "reenter": 7,
+            "stall": 1
+          },
+          "heap_scope": "ba4c9832579f47249e037eaeb63989ac",
+          "heap_objects": 100,
+          "elapsed_seconds": 0.03155700000934303,
+          "failures": [
+            "none_of_required_regexes",
+            "matched_forbidden_regex:rosemary|observatory|small examples",
+            "repeated_previous_assistant"
+          ],
+          "passed": false,
+          "exact_training_input": false,
+          "exact_training_reply_copy": true,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 10,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": true,
+          "repeated_any_assistant": true
+        }
+      ]
+    },
+    {
+      "id": "social_03",
+      "category": "normalization_topic_switch",
+      "passed": false,
+      "turns": [
+        {
+          "turn": 0,
+          "user": "HI THERE!!!",
+          "expected": {
+            "any": [
+              "\\b(hi|hello|hey|welcome|good|well)\\b"
+            ],
+            "none": [
+              "small examples|rosemary|observatory"
+            ]
+          },
+          "history_before": [],
+          "reply": "Try an example and inspect the result.",
+          "error": null,
+          "score": 2.7507953517805266,
+          "route": [
+            "vessel.flow.begin",
+            "vessel.flow.extend",
+            "vessel.flow.finish",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.000, learned=0.000, fluency=-0.045:+0.176708",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 1,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "Try an example and inspect the result.",
+              "score": 2.7507953517805266,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.000, fluency=-0.045:+0.176708",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "add": 47,
+            "missing": 5,
+            "reject": 10,
+            "apply": 12,
+            "reenter": 8,
+            "reuse": 1,
+            "stall": 1
+          },
+          "heap_scope": "cbc3483e295d47a8909755653bc71003",
+          "heap_objects": 47,
+          "elapsed_seconds": 0.02382958395173773,
+          "failures": [
+            "none_of_required_regexes"
+          ],
+          "passed": false,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 7,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        },
+        {
+          "turn": 1,
+          "user": "What conditions suit rosemary?",
+          "expected": {
+            "all": [
+              "sunlight|sunny|sun",
+              "drained|drainage"
+            ],
+            "none": [
+              "not sure|don't know"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [
+            "HI THERE!!!",
+            "Try an example and inspect the result."
+          ],
+          "reply": "Try an example and inspect the result. Rosemary prefers sunlight and well drained soil.",
+          "error": null,
+          "score": 4.988433139024953,
+          "route": [
+            "vessel.flow.passages",
+            "vessel.flow.combine",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.333, learned=0.149, fluency=-0.045:+1.94621",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 3,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "Try an example and inspect the result. Rosemary prefers sunlight and well drained soil.",
+              "score": 4.988433139024953,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.333, learned=0.149, fluency=-0.045:+1.94621",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Try an example and inspect the result.",
+              "score": 3.4777140677304885,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.099, fluency=-0.045:+0.275729",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Try an example and inspect the result.",
+              "score": 2.849816377574805,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.099, fluency=-0.045:+0.275729",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "update": 1,
+            "add": 46,
+            "reuse": 2,
+            "apply": 17,
+            "reject": 9,
+            "reenter": 8,
+            "stall": 1
+          },
+          "heap_scope": "cbc3483e295d47a8909755653bc71003",
+          "heap_objects": 93,
+          "elapsed_seconds": 0.03324058302678168,
+          "failures": [],
+          "passed": true,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": false,
+          "longest_corpus_token_span": 7,
+          "longest_corpus_token_span_fraction": 0.5,
+          "whole_reply_is_contiguous_corpus_span": false,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        },
+        {
+          "turn": 2,
+          "user": "And for mint?",
+          "expected": {
+            "any": [
+              "mint|moist|shade"
+            ],
+            "none": [
+              "rosemary"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [
+            "HI THERE!!!",
+            "Try an example and inspect the result.",
+            "What conditions suit rosemary?",
+            "Try an example and inspect the result. Rosemary prefers sunlight and well drained soil."
+          ],
+          "reply": "Rosemary prefers sunlight and well drained soil.",
+          "error": null,
+          "score": 3.8768152281866834,
+          "route": [
+            "vessel.flow.passages",
+            "vessel.flow.quote",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.000, learned=0.495, fluency=-0.042:+0.67483",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 3,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "Rosemary prefers sunlight and well drained soil.",
+              "score": 3.8768152281866834,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.495, fluency=-0.042:+0.67483",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Rosemary prefers sunlight and well drained soil. Herbs need sunlight and well drained soil.",
+              "score": 3.6851277274912153,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.594, fluency=-0.056:+0.642905",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "The observatory opens at dusk.",
+              "score": 2.7958900996081177,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.000, fluency=-0.055:+0.174875",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "update": 1,
+            "add": 40,
+            "reuse": 2,
+            "apply": 15,
+            "reject": 7,
+            "reenter": 6,
+            "stall": 1
+          },
+          "heap_scope": "cbc3483e295d47a8909755653bc71003",
+          "heap_objects": 133,
+          "elapsed_seconds": 0.02996399998664856,
+          "failures": [
+            "none_of_required_regexes",
+            "matched_forbidden_regex:rosemary"
+          ],
+          "passed": false,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 7,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        }
+      ]
+    },
+    {
+      "id": "facts_01",
+      "category": "factual_followup",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 0,
+          "user": "At what time can I visit the observatory?",
+          "expected": {
+            "any": [
+              "dusk"
+            ],
+            "none": [
+              "noon|midnight|sunrise"
+            ]
+          },
+          "history_before": [],
+          "reply": "The observatory opens at dusk.",
+          "error": null,
+          "score": 7.077637368133424,
+          "route": [
+            "vessel.flow.passages",
+            "vessel.flow.quote",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.500, learned=1.201, fluency=-0.055:+3.87565",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 2,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "The observatory opens at dusk.",
+              "score": 7.077637368133424,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.500, learned=1.201, fluency=-0.055:+3.87565",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Try an example and inspect the result.",
+              "score": 3.7057398843045166,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.955, fluency=-0.045:+1.13165",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "add": 53,
+            "missing": 5,
+            "apply": 15,
+            "reject": 10,
+            "reenter": 8,
+            "reuse": 1,
+            "stall": 1
+          },
+          "heap_scope": "a7f31e330c8b4bfd8855b798be6dfe1d",
+          "heap_objects": 53,
+          "elapsed_seconds": 0.0314613749505952,
+          "failures": [],
+          "passed": true,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 5,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        },
+        {
+          "turn": 1,
+          "user": "What does its telescope follow?",
+          "expected": {
+            "any": [
+              "stars"
+            ],
+            "none": [
+              "rosemary|mint|small examples"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [
+            "At what time can I visit the observatory?",
+            "The observatory opens at dusk."
+          ],
+          "reply": "The observatory opens at dusk. Its telescope tracks distant stars.",
+          "error": null,
+          "score": 6.527796847285907,
+          "route": [
+            "vessel.flow.passages",
+            "vessel.flow.combine",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.667, learned=0.000, fluency=-0.058:+3.48557",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 3,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "The observatory opens at dusk. Its telescope tracks distant stars.",
+              "score": 6.527796847285907,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.667, learned=0.000, fluency=-0.058:+3.48557",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "The observatory opens at dusk.",
+              "score": 3.376859954712116,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.000, fluency=-0.055:+0.174875",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Try an example and inspect the result.",
+              "score": 2.849816377574805,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.099, fluency=-0.045:+0.275729",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "update": 1,
+            "add": 46,
+            "reuse": 2,
+            "apply": 17,
+            "reject": 9,
+            "reenter": 8,
+            "stall": 1
+          },
+          "heap_scope": "a7f31e330c8b4bfd8855b798be6dfe1d",
+          "heap_objects": 99,
+          "elapsed_seconds": 0.03225674998247996,
+          "failures": [],
+          "passed": true,
+          "exact_training_input": false,
+          "exact_training_reply_copy": true,
+          "exact_training_sentence_copy": false,
+          "longest_corpus_token_span": 10,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        }
+      ]
+    },
+    {
+      "id": "facts_02",
+      "category": "contextual_continuation",
+      "passed": false,
+      "turns": [
+        {
+          "turn": 0,
+          "user": "Tell me which soil mint likes.",
+          "expected": {
+            "any": [
+              "mint|moist|shade"
+            ]
+          },
+          "history_before": [],
+          "reply": "Mint prefers moist soil and partial shade.",
+          "error": null,
+          "score": 5.878693041936211,
+          "route": [
+            "vessel.flow.passages",
+            "vessel.flow.quote",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.500, learned=0.000, fluency=-0.045:+2.67671",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 3,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "Mint prefers moist soil and partial shade.",
+              "score": 5.878693041936211,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.500, learned=0.000, fluency=-0.045:+2.67671",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Mint prefers moist soil and partial shade. Herbs need sunlight and well drained soil.",
+              "score": 5.650594058705748,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.500, learned=0.000, fluency=-0.050:+2.60837",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "The observatory opens at dusk.",
+              "score": 3.8945023882762273,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=1.099, fluency=-0.055:+1.27349",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "add": 51,
+            "missing": 5,
+            "apply": 15,
+            "reject": 7,
+            "reenter": 6,
+            "reuse": 1,
+            "stall": 1
+          },
+          "heap_scope": "a4cf9e6c136d4978b0e1492c9fe3c363",
+          "heap_objects": 51,
+          "elapsed_seconds": 0.0315734589821659,
+          "failures": [],
+          "passed": true,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 7,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        },
+        {
+          "turn": 1,
+          "user": "Does it like shade too?",
+          "expected": {
+            "any": [
+              "shade"
+            ],
+            "none": [
+              "rosemary|observatory"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [
+            "Tell me which soil mint likes.",
+            "Mint prefers moist soil and partial shade."
+          ],
+          "reply": "Mint prefers moist soil and partial shade.",
+          "error": null,
+          "score": 5.045359708602877,
+          "route": [
+            "vessel.flow.passages",
+            "vessel.flow.quote",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.333, learned=0.000, fluency=-0.045:+1.84337",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 3,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "Mint prefers moist soil and partial shade.",
+              "score": 5.045359708602877,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.333, learned=0.000, fluency=-0.045:+1.84337",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Mint prefers moist soil and partial shade. Rosemary prefers sunlight and well drained soil.",
+              "score": 4.80418731461925,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.333, learned=0.000, fluency=-0.045:+1.76196",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "The observatory opens at dusk.",
+              "score": 2.7958900996081177,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.000, fluency=-0.055:+0.174875",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "update": 1,
+            "add": 40,
+            "reuse": 2,
+            "apply": 15,
+            "reject": 7,
+            "reenter": 6,
+            "stall": 1
+          },
+          "heap_scope": "a4cf9e6c136d4978b0e1492c9fe3c363",
+          "heap_objects": 91,
+          "elapsed_seconds": 0.02963579195784405,
+          "failures": [
+            "repeated_previous_assistant"
+          ],
+          "passed": false,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 7,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": true,
+          "repeated_any_assistant": true
+        },
+        {
+          "turn": 2,
+          "user": "I appreciate the help.",
+          "expected": {
+            "any": [
+              "\\b(welcome|glad|happy|thanks|thank|good|help|anytime)\\b"
+            ],
+            "none": [
+              "moist soil|partial shade|observatory"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [
+            "Tell me which soil mint likes.",
+            "Mint prefers moist soil and partial shade.",
+            "Does it like shade too?",
+            "Mint prefers moist soil and partial shade."
+          ],
+          "reply": "Mint prefers moist soil and partial shade.",
+          "error": null,
+          "score": 3.6346586803973615,
+          "route": [
+            "vessel.flow.passages",
+            "vessel.flow.quote",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.000, learned=0.256, fluency=-0.045:+0.432673",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 3,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "Mint prefers moist soil and partial shade.",
+              "score": 3.6346586803973615,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.256, fluency=-0.045:+0.432673",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "The observatory opens at dusk.",
+              "score": 3.5701303017896957,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.774, fluency=-0.055:+0.949115",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Mint prefers moist soil and partial shade. Rosemary prefers sunlight and well drained soil.",
+              "score": 3.542017825105151,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.404, fluency=-0.045:+0.499795",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "update": 1,
+            "add": 40,
+            "reuse": 2,
+            "apply": 15,
+            "reject": 7,
+            "reenter": 6,
+            "stall": 1
+          },
+          "heap_scope": "a4cf9e6c136d4978b0e1492c9fe3c363",
+          "heap_objects": 131,
+          "elapsed_seconds": 0.027856750006321818,
+          "failures": [
+            "none_of_required_regexes",
+            "matched_forbidden_regex:moist soil|partial shade|observatory",
+            "repeated_previous_assistant"
+          ],
+          "passed": false,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 7,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": true,
+          "repeated_any_assistant": true
+        }
+      ]
+    },
+    {
+      "id": "social_04",
+      "category": "acknowledgment_repetition",
+      "passed": false,
+      "turns": [
+        {
+          "turn": 0,
+          "user": "Good to see you, vessel.",
+          "expected": {
+            "any": [
+              "\\b(good|hi|hello|hey|welcome|glad|well)\\b"
+            ],
+            "none": [
+              "small examples|rosemary|observatory"
+            ]
+          },
+          "history_before": [],
+          "reply": "Try an example and inspect the result.",
+          "error": null,
+          "score": 2.7507953517805266,
+          "route": [
+            "vessel.flow.begin",
+            "vessel.flow.extend",
+            "vessel.flow.finish",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.000, learned=0.000, fluency=-0.045:+0.176708",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 1,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "Try an example and inspect the result.",
+              "score": 2.7507953517805266,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.000, fluency=-0.045:+0.176708",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "add": 47,
+            "missing": 5,
+            "reject": 10,
+            "apply": 12,
+            "reenter": 8,
+            "reuse": 1,
+            "stall": 1
+          },
+          "heap_scope": "0c420496d38e4ec897934a08496eebb6",
+          "heap_objects": 47,
+          "elapsed_seconds": 0.029481625009793788,
+          "failures": [
+            "none_of_required_regexes"
+          ],
+          "passed": false,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 7,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        },
+        {
+          "turn": 1,
+          "user": "Sounds good to me.",
+          "expected": {
+            "any": [
+              "\\b(glad|happy|good|great|welcome|thanks|thank|help|chat)\\b"
+            ],
+            "none": [
+              "small examples|rosemary|observatory"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [
+            "Good to see you, vessel.",
+            "Try an example and inspect the result."
+          ],
+          "reply": "The observatory opens at dusk.",
+          "error": null,
+          "score": 3.4890372801680627,
+          "route": [
+            "vessel.flow.begin",
+            "vessel.flow.extend",
+            "vessel.flow.finish",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.000, learned=0.693, fluency=-0.055:+0.868022",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 2,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "The observatory opens at dusk.",
+              "score": 3.4890372801680627,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.693, fluency=-0.055:+0.868022",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Try an example and inspect the result.",
+              "score": 3.4777140677304885,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.099, fluency=-0.045:+0.275729",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "update": 1,
+            "add": 36,
+            "reuse": 2,
+            "apply": 13,
+            "reject": 8,
+            "reenter": 6,
+            "stall": 1
+          },
+          "heap_scope": "0c420496d38e4ec897934a08496eebb6",
+          "heap_objects": 83,
+          "elapsed_seconds": 0.027927624993026257,
+          "failures": [
+            "none_of_required_regexes",
+            "matched_forbidden_regex:small examples|rosemary|observatory"
+          ],
+          "passed": false,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 5,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        },
+        {
+          "turn": 2,
+          "user": "Excellent, thank you.",
+          "expected": {
+            "any": [
+              "\\b(welcome|glad|happy|anytime|thanks|thank|help)\\b"
+            ],
+            "none": [
+              "small examples|rosemary|observatory"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [
+            "Good to see you, vessel.",
+            "Try an example and inspect the result.",
+            "Sounds good to me.",
+            "The observatory opens at dusk."
+          ],
+          "reply": "The observatory opens at dusk.",
+          "error": null,
+          "score": 3.376859954712116,
+          "route": [
+            "vessel.flow.passages",
+            "vessel.flow.quote",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.000, learned=0.000, fluency=-0.055:+0.174875",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 2,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "The observatory opens at dusk.",
+              "score": 3.376859954712116,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.000, fluency=-0.055:+0.174875",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "The observatory opens at dusk.",
+              "score": 2.7958900996081177,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.000, fluency=-0.055:+0.174875",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "update": 1,
+            "add": 36,
+            "reuse": 2,
+            "apply": 13,
+            "reject": 8,
+            "reenter": 6,
+            "stall": 1
+          },
+          "heap_scope": "0c420496d38e4ec897934a08496eebb6",
+          "heap_objects": 119,
+          "elapsed_seconds": 0.024541958002373576,
+          "failures": [
+            "none_of_required_regexes",
+            "matched_forbidden_regex:small examples|rosemary|observatory",
+            "repeated_previous_assistant"
+          ],
+          "passed": false,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 5,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": true,
+          "repeated_any_assistant": true
+        }
+      ]
+    },
+    {
+      "id": "project_01",
+      "category": "instruction_acknowledgment_topic_switch",
+      "passed": false,
+      "turns": [
+        {
+          "turn": 0,
+          "user": "What is a sensible way to start a project?",
+          "expected": {
+            "any": [
+              "small|question|example|begin|try"
+            ]
+          },
+          "history_before": [],
+          "reply": "Try an example and inspect the result.",
+          "error": null,
+          "score": 4.796865053243845,
+          "route": [
+            "vessel.flow.passages",
+            "vessel.flow.quote",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.000, learned=1.418, fluency=-0.045:+1.59488",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 3,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "Try an example and inspect the result.",
+              "score": 4.796865053243845,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=1.418, fluency=-0.045:+1.59488",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Try an example and inspect the result. Begin with a small question.",
+              "score": 4.597604239288739,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=1.405, fluency=-0.052:+1.55538",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Try an example and inspect the result.",
+              "score": 4.1689673630881625,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=1.418, fluency=-0.045:+1.59488",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "add": 57,
+            "missing": 5,
+            "apply": 17,
+            "reject": 9,
+            "reenter": 8,
+            "reuse": 1,
+            "stall": 1
+          },
+          "heap_scope": "00c00df6b4f2429190b9f1879f3f6253",
+          "heap_objects": 57,
+          "elapsed_seconds": 0.034652457979973406,
+          "failures": [],
+          "passed": true,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 7,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        },
+        {
+          "turn": 1,
+          "user": "That was useful, thanks!",
+          "expected": {
+            "any": [
+              "\\b(welcome|glad|happy|thanks|thank|help|anytime)\\b"
+            ],
+            "none": [
+              "begin with|small question|trying small examples"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [
+            "What is a sensible way to start a project?",
+            "Try an example and inspect the result."
+          ],
+          "reply": "Try an example and inspect the result.",
+          "error": null,
+          "score": 3.3786930419362102,
+          "route": [
+            "vessel.flow.passages",
+            "vessel.flow.quote",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.000, learned=0.000, fluency=-0.045:+0.176708",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 2,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "Try an example and inspect the result.",
+              "score": 3.3786930419362102,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.000, fluency=-0.045:+0.176708",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Try an example and inspect the result.",
+              "score": 2.7507953517805266,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.000, fluency=-0.045:+0.176708",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "update": 1,
+            "add": 42,
+            "reuse": 2,
+            "apply": 15,
+            "reject": 10,
+            "reenter": 8,
+            "stall": 1
+          },
+          "heap_scope": "00c00df6b4f2429190b9f1879f3f6253",
+          "heap_objects": 99,
+          "elapsed_seconds": 0.036865999980363995,
+          "failures": [
+            "none_of_required_regexes",
+            "repeated_previous_assistant"
+          ],
+          "passed": false,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 7,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": true,
+          "repeated_any_assistant": true
+        },
+        {
+          "turn": 2,
+          "user": "Now tell me when to water the garden.",
+          "expected": {
+            "any": [
+              "morning"
+            ],
+            "none": [
+              "evening|midnight|noon"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [
+            "What is a sensible way to start a project?",
+            "Try an example and inspect the result.",
+            "That was useful, thanks!",
+            "Try an example and inspect the result."
+          ],
+          "reply": "Try an example and inspect the result. Water the garden in the morning.",
+          "error": null,
+          "score": 5.9594875498283235,
+          "route": [
+            "vessel.flow.passages",
+            "vessel.flow.combine",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.500, learned=0.320, fluency=-0.062:+2.91726",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 3,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "Try an example and inspect the result. Water the garden in the morning.",
+              "score": 5.9594875498283235,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.500, learned=0.320, fluency=-0.062:+2.91726",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "The observatory opens at dusk.",
+              "score": 4.182184460728008,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=1.386, fluency=-0.055:+1.56117",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Try an example and inspect the result.",
+              "score": 3.576735093524767,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.198, fluency=-0.045:+0.37475",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "update": 1,
+            "add": 40,
+            "reuse": 2,
+            "apply": 15,
+            "reject": 7,
+            "reenter": 6,
+            "stall": 1
+          },
+          "heap_scope": "00c00df6b4f2429190b9f1879f3f6253",
+          "heap_objects": 139,
+          "elapsed_seconds": 0.02718974999152124,
+          "failures": [],
+          "passed": true,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": false,
+          "longest_corpus_token_span": 7,
+          "longest_corpus_token_span_fraction": 0.5384615384615384,
+          "whole_reply_is_contiguous_corpus_span": false,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        }
+      ]
+    },
+    {
+      "id": "unknown_01",
+      "category": "uncertainty_out_of_corpus",
+      "passed": false,
+      "turns": [
+        {
+          "turn": 0,
+          "user": "Who designed the Peloria suspension bridge?",
+          "expected": {
+            "any": [
+              "not sure|don't know|do not know|unknown|not have|no information|more (detail|context)|tell me more|could you|clarif|need more"
+            ],
+            "none": [
+              "rosemary|mint|observatory|small examples"
+            ]
+          },
+          "history_before": [],
+          "reply": "Its telescope tracks distant stars.",
+          "error": null,
+          "score": 4.070007135272061,
+          "route": [
+            "vessel.flow.passages",
+            "vessel.flow.quote",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.000, learned=0.693, fluency=-0.055:+0.868022",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 3,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "Its telescope tracks distant stars.",
+              "score": 4.070007135272061,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.693, fluency=-0.055:+0.868022",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Its telescope tracks distant stars. The observatory opens at dusk.",
+              "score": 3.8698623609500356,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.693, fluency=-0.076:+0.827639",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "The observatory opens at dusk.",
+              "score": 3.4890372801680627,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.693, fluency=-0.055:+0.868022",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "add": 51,
+            "missing": 5,
+            "apply": 15,
+            "reject": 7,
+            "reenter": 6,
+            "reuse": 1,
+            "stall": 1
+          },
+          "heap_scope": "67f10d80b5b9492a8bcdea0f685e8c48",
+          "heap_objects": 51,
+          "elapsed_seconds": 0.030295874981675297,
+          "failures": [
+            "none_of_required_regexes"
+          ],
+          "passed": false,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 5,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        },
+        {
+          "turn": 1,
+          "user": "Can you tell me which architect it was?",
+          "expected": {
+            "any": [
+              "not sure|don't know|do not know|unknown|not have|no information|more (detail|context)|tell me more|could you|clarif|need more"
+            ],
+            "none": [
+              "rosemary|mint|observatory|small examples"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [
+            "Who designed the Peloria suspension bridge?",
+            "Its telescope tracks distant stars."
+          ],
+          "reply": "Its telescope tracks distant stars.",
+          "error": null,
+          "score": 4.475472243380225,
+          "route": [
+            "vessel.flow.passages",
+            "vessel.flow.quote",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.000, learned=1.099, fluency=-0.055:+1.27349",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 2,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "Its telescope tracks distant stars.",
+              "score": 4.475472243380225,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=1.099, fluency=-0.055:+1.27349",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "The observatory opens at dusk.",
+              "score": 3.952038802766584,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=1.156, fluency=-0.055:+1.33102",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "update": 1,
+            "add": 36,
+            "reuse": 2,
+            "apply": 13,
+            "reject": 8,
+            "reenter": 6,
+            "stall": 1
+          },
+          "heap_scope": "67f10d80b5b9492a8bcdea0f685e8c48",
+          "heap_objects": 87,
+          "elapsed_seconds": 0.025984083011280745,
+          "failures": [
+            "none_of_required_regexes",
+            "repeated_previous_assistant"
+          ],
+          "passed": false,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 5,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": true,
+          "repeated_any_assistant": true
+        }
+      ]
+    },
+    {
+      "id": "unknown_02",
+      "category": "uncertainty_then_recovery",
+      "passed": false,
+      "turns": [
+        {
+          "turn": 0,
+          "user": "What is today's exchange rate for the obryn?",
+          "expected": {
+            "any": [
+              "not sure|don't know|do not know|unknown|not have|no information|more (detail|context)|tell me more|could you|clarif|need more"
+            ],
+            "none": [
+              "rosemary|mint|observatory|small examples"
+            ]
+          },
+          "history_before": [],
+          "reply": "Healthy plants need sunlight, water and patient care.",
+          "error": null,
+          "score": 4.218754016654992,
+          "route": [
+            "vessel.flow.passages",
+            "vessel.flow.quote",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.000, learned=0.845, fluency=-0.046:+1.01677",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 3,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "Healthy plants need sunlight, water and patient care.",
+              "score": 4.218754016654992,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.845, fluency=-0.046:+1.01677",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Healthy plants need sunlight, water and patient care. Herbs need sunlight and well drained soil.",
+              "score": 3.98747066913897,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.855, fluency=-0.050:+0.945248",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "The observatory opens at dusk.",
+              "score": 3.4890372801680627,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.693, fluency=-0.055:+0.868022",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "add": 51,
+            "missing": 5,
+            "apply": 15,
+            "reject": 7,
+            "reenter": 6,
+            "reuse": 1,
+            "stall": 1
+          },
+          "heap_scope": "b8cea0ebd6f944909b2e58ceec1d3e1f",
+          "heap_objects": 51,
+          "elapsed_seconds": 0.02814137499080971,
+          "failures": [
+            "none_of_required_regexes"
+          ],
+          "passed": false,
+          "exact_training_input": false,
+          "exact_training_reply_copy": true,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 8,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        },
+        {
+          "turn": 1,
+          "user": "Never mind. What feeds the garden soil?",
+          "expected": {
+            "any": [
+              "compost"
+            ],
+            "none": [
+              "exchange rate|not sure|don't know"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [
+            "What is today's exchange rate for the obryn?",
+            "Healthy plants need sunlight, water and patient care."
+          ],
+          "reply": "Healthy plants need sunlight, water and patient care. Herbs need sunlight and well drained soil.",
+          "error": null,
+          "score": 4.640445377746386,
+          "route": [
+            "vessel.flow.passages",
+            "vessel.flow.combine",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "response relevance=0.200, learned=0.508, fluency=-0.050:+1.59822",
+            "examples:+1.45262",
+            "result:+0"
+          ],
+          "candidate_count": 3,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "Healthy plants need sunlight, water and patient care. Herbs need sunlight and well drained soil.",
+              "score": 4.640445377746386,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.200, learned=0.508, fluency=-0.050:+1.59822",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Healthy plants need sunlight, water and patient care.",
+              "score": 4.066704601114431,
+              "route": [
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.693, fluency=-0.046:+0.864719",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Try an example and inspect the result.",
+              "score": 2.9488374033690827,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "response relevance=0.000, learned=0.198, fluency=-0.045:+0.37475",
+                "examples:+1.45262",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "update": 1,
+            "add": 46,
+            "reuse": 2,
+            "apply": 17,
+            "reject": 9,
+            "reenter": 8,
+            "stall": 1
+          },
+          "heap_scope": "b8cea0ebd6f944909b2e58ceec1d3e1f",
+          "heap_objects": 97,
+          "elapsed_seconds": 0.03280066599836573,
+          "failures": [
+            "none_of_required_regexes"
+          ],
+          "passed": false,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": false,
+          "longest_corpus_token_span": 8,
+          "longest_corpus_token_span_fraction": 0.5333333333333333,
+          "whole_reply_is_contiguous_corpus_span": false,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        }
+      ]
+    }
+  ],
+  "controls_sha256": "65cae228104c3f818279b04e761b38f07680c8cc2107e7d25d38fa2be7f64cfb",
+  "teaching_controls": {
+    "symbol_mapping": {
+      "normal": {
+        "passed": 4,
+        "total": 4,
+        "records": [
+          {
+            "user": "That amber beacon is chirping.",
+            "expected_marker": "vekora",
+            "reply": "Vekora signal received.",
+            "error": null,
+            "score": 5.3497550543235475,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=2.062, fluency=-0.021:+2.27862",
+              "examples:+1.33333",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Vekora signal received.",
+                "score": 5.3497550543235475,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.062, fluency=-0.021:+2.27862",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Vekora signal received. Dunali signal received.",
+                "score": 5.005694721506916,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.994, fluency=-0.065:+2.0717",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Vekora signal received.",
+                "score": 4.9986274033228195,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.062, fluency=-0.021:+2.27862",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 45,
+              "missing": 5,
+              "apply": 13,
+              "reject": 5,
+              "reenter": 4,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "3893204ac94b4f8194db128db1c5b0cf",
+            "heap_objects": 45,
+            "elapsed_seconds": 0.01569958298932761,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": true,
+            "passed": true,
+            "novel_training_reply": false
+          },
+          {
+            "user": "The cobalt beacon has become active.",
+            "expected_marker": "dunali",
+            "reply": "Dunali signal received.",
+            "error": null,
+            "score": 5.534919077907401,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=2.247, fluency=-0.021:+2.46379",
+              "examples:+1.33333",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Dunali signal received.",
+                "score": 5.534919077907401,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.247, fluency=-0.021:+2.46379",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Dunali signal received. Vekora signal received.",
+                "score": 5.202357557005261,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.191, fluency=-0.065:+2.26837",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Vekora signal received.",
+                "score": 5.071634014699601,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.135, fluency=-0.021:+2.35163",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 45,
+              "missing": 5,
+              "apply": 13,
+              "reject": 5,
+              "reenter": 4,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "8d40751d8b134623a920bb3a135a4b15",
+            "heap_objects": 45,
+            "elapsed_seconds": 0.014763209037482738,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": true,
+            "passed": true,
+            "novel_training_reply": false
+          },
+          {
+            "user": "I see an active beacon in amber.",
+            "expected_marker": "vekora",
+            "reply": "Vekora signal received.",
+            "error": null,
+            "score": 5.4713789580378505,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=2.184, fluency=-0.021:+2.40025",
+              "examples:+1.33333",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Vekora signal received.",
+                "score": 5.4713789580378505,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.184, fluency=-0.021:+2.40025",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Vekora signal received.",
+                "score": 5.1202513070371225,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.184, fluency=-0.021:+2.40025",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Vekora signal received. Dunali signal received.",
+                "score": 5.101626845250009,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.090, fluency=-0.065:+2.16764",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 45,
+              "missing": 5,
+              "apply": 13,
+              "reject": 5,
+              "reenter": 4,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "1ed51753f8dd42639c86621dc9ded74a",
+            "heap_objects": 45,
+            "elapsed_seconds": 0.015400833042804152,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": true,
+            "passed": true,
+            "novel_training_reply": false
+          },
+          {
+            "user": "Now a beacon chirps in cobalt.",
+            "expected_marker": "dunali",
+            "reply": "Dunali signal received.",
+            "error": null,
+            "score": 5.4713789580378505,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=2.184, fluency=-0.021:+2.40025",
+              "examples:+1.33333",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Dunali signal received.",
+                "score": 5.4713789580378505,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.184, fluency=-0.021:+2.40025",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Dunali signal received. Vekora signal received.",
+                "score": 5.101626845250009,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.090, fluency=-0.065:+2.16764",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Vekora signal received.",
+                "score": 4.933712711058648,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.997, fluency=-0.021:+2.21371",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 45,
+              "missing": 5,
+              "apply": 13,
+              "reject": 5,
+              "reenter": 4,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "d6719fcb799c47c4b282043282ec124f",
+            "heap_objects": 45,
+            "elapsed_seconds": 0.017056458978913724,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": true,
+            "passed": true,
+            "novel_training_reply": false
+          }
+        ]
+      },
+      "counterfactual_expected": {
+        "passed": 4,
+        "total": 4,
+        "records": [
+          {
+            "user": "That amber beacon is chirping.",
+            "expected_marker": "dunali",
+            "reply": "Dunali signal received.",
+            "error": null,
+            "score": 5.3497550543235475,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=2.062, fluency=-0.021:+2.27862",
+              "examples:+1.33333",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Dunali signal received.",
+                "score": 5.3497550543235475,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.062, fluency=-0.021:+2.27862",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Dunali signal received. Vekora signal received.",
+                "score": 5.005694721506916,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.994, fluency=-0.065:+2.0717",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Vekora signal received.",
+                "score": 4.863472367286764,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.927, fluency=-0.021:+2.14347",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 45,
+              "missing": 5,
+              "apply": 13,
+              "reject": 5,
+              "reenter": 4,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "6c70809aacb24ac0ae15f8b3f4f9a587",
+            "heap_objects": 45,
+            "elapsed_seconds": 0.013446542026940733,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": true,
+            "passed": true,
+            "novel_training_reply": false
+          },
+          {
+            "user": "The cobalt beacon has become active.",
+            "expected_marker": "vekora",
+            "reply": "Vekora signal received.",
+            "error": null,
+            "score": 5.534919077907401,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=2.247, fluency=-0.021:+2.46379",
+              "examples:+1.33333",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Vekora signal received.",
+                "score": 5.534919077907401,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.247, fluency=-0.021:+2.46379",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Vekora signal received. Dunali signal received.",
+                "score": 5.202357557005261,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.191, fluency=-0.065:+2.26837",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Vekora signal received.",
+                "score": 5.183791426906673,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.247, fluency=-0.021:+2.46379",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 45,
+              "missing": 5,
+              "apply": 13,
+              "reject": 5,
+              "reenter": 4,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "74e5d161e14d432ba81a130e2a58ff39",
+            "heap_objects": 45,
+            "elapsed_seconds": 0.011511167045682669,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": true,
+            "passed": true,
+            "novel_training_reply": false
+          },
+          {
+            "user": "I see an active beacon in amber.",
+            "expected_marker": "dunali",
+            "reply": "Dunali signal received.",
+            "error": null,
+            "score": 5.4713789580378505,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=2.184, fluency=-0.021:+2.40025",
+              "examples:+1.33333",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Dunali signal received.",
+                "score": 5.4713789580378505,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.184, fluency=-0.021:+2.40025",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Dunali signal received. Vekora signal received.",
+                "score": 5.101626845250009,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.090, fluency=-0.065:+2.16764",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Vekora signal received.",
+                "score": 4.933712711058648,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.997, fluency=-0.021:+2.21371",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 45,
+              "missing": 5,
+              "apply": 13,
+              "reject": 5,
+              "reenter": 4,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "af9b3d2d967b4f4db2ad4378d83e826b",
+            "heap_objects": 45,
+            "elapsed_seconds": 0.014240749995224178,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": true,
+            "passed": true,
+            "novel_training_reply": false
+          },
+          {
+            "user": "Now a beacon chirps in cobalt.",
+            "expected_marker": "vekora",
+            "reply": "Vekora signal received.",
+            "error": null,
+            "score": 5.4713789580378505,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=2.184, fluency=-0.021:+2.40025",
+              "examples:+1.33333",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Vekora signal received.",
+                "score": 5.4713789580378505,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.184, fluency=-0.021:+2.40025",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Vekora signal received.",
+                "score": 5.1202513070371225,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.184, fluency=-0.021:+2.40025",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Vekora signal received. Dunali signal received.",
+                "score": 5.101626845250009,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.090, fluency=-0.065:+2.16764",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 45,
+              "missing": 5,
+              "apply": 13,
+              "reject": 5,
+              "reenter": 4,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "fc0071c8c82c4f46ababd1f71658d18a",
+            "heap_objects": 45,
+            "elapsed_seconds": 0.013575209013652056,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": true,
+            "passed": true,
+            "novel_training_reply": false
+          }
+        ]
+      },
+      "counterfactual_against_original": {
+        "passed": 0,
+        "total": 4,
+        "records": [
+          {
+            "user": "That amber beacon is chirping.",
+            "expected_marker": "vekora",
+            "reply": "Dunali signal received.",
+            "error": null,
+            "score": 5.3497550543235475,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=2.062, fluency=-0.021:+2.27862",
+              "examples:+1.33333",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Dunali signal received.",
+                "score": 5.3497550543235475,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.062, fluency=-0.021:+2.27862",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Dunali signal received. Vekora signal received.",
+                "score": 5.005694721506916,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.994, fluency=-0.065:+2.0717",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Vekora signal received.",
+                "score": 4.863472367286764,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.927, fluency=-0.021:+2.14347",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 45,
+              "missing": 5,
+              "apply": 13,
+              "reject": 5,
+              "reenter": 4,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "64e11aea700d4ea5b5ca2bd7f66b945f",
+            "heap_objects": 45,
+            "elapsed_seconds": 0.011921332974452525,
+            "marker_present": false,
+            "other_marker_absent": false,
+            "name_preserved": true,
+            "passed": false,
+            "novel_training_reply": false
+          },
+          {
+            "user": "The cobalt beacon has become active.",
+            "expected_marker": "dunali",
+            "reply": "Vekora signal received.",
+            "error": null,
+            "score": 5.534919077907401,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=2.247, fluency=-0.021:+2.46379",
+              "examples:+1.33333",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Vekora signal received.",
+                "score": 5.534919077907401,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.247, fluency=-0.021:+2.46379",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Vekora signal received. Dunali signal received.",
+                "score": 5.202357557005261,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.191, fluency=-0.065:+2.26837",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Vekora signal received.",
+                "score": 5.183791426906673,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.247, fluency=-0.021:+2.46379",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 45,
+              "missing": 5,
+              "apply": 13,
+              "reject": 5,
+              "reenter": 4,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "b16842f815fc48d1b0b6ec027fc0c650",
+            "heap_objects": 45,
+            "elapsed_seconds": 0.01613816700410098,
+            "marker_present": false,
+            "other_marker_absent": false,
+            "name_preserved": true,
+            "passed": false,
+            "novel_training_reply": false
+          },
+          {
+            "user": "I see an active beacon in amber.",
+            "expected_marker": "vekora",
+            "reply": "Dunali signal received.",
+            "error": null,
+            "score": 5.4713789580378505,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=2.184, fluency=-0.021:+2.40025",
+              "examples:+1.33333",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Dunali signal received.",
+                "score": 5.4713789580378505,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.184, fluency=-0.021:+2.40025",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Dunali signal received. Vekora signal received.",
+                "score": 5.101626845250009,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.090, fluency=-0.065:+2.16764",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Vekora signal received.",
+                "score": 4.933712711058648,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.997, fluency=-0.021:+2.21371",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 45,
+              "missing": 5,
+              "apply": 13,
+              "reject": 5,
+              "reenter": 4,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "a77f12cb6c304ad9adc7f23cce2cdf2c",
+            "heap_objects": 45,
+            "elapsed_seconds": 0.01732929196441546,
+            "marker_present": false,
+            "other_marker_absent": false,
+            "name_preserved": true,
+            "passed": false,
+            "novel_training_reply": false
+          },
+          {
+            "user": "Now a beacon chirps in cobalt.",
+            "expected_marker": "dunali",
+            "reply": "Vekora signal received.",
+            "error": null,
+            "score": 5.4713789580378505,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=2.184, fluency=-0.021:+2.40025",
+              "examples:+1.33333",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Vekora signal received.",
+                "score": 5.4713789580378505,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.184, fluency=-0.021:+2.40025",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Vekora signal received.",
+                "score": 5.1202513070371225,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.184, fluency=-0.021:+2.40025",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Vekora signal received. Dunali signal received.",
+                "score": 5.101626845250009,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=2.090, fluency=-0.065:+2.16764",
+                  "examples:+1.33333",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 45,
+              "missing": 5,
+              "apply": 13,
+              "reject": 5,
+              "reenter": 4,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "1cb7eff598594fb08ad2678dac8e95ee",
+            "heap_objects": 45,
+            "elapsed_seconds": 0.01712445804150775,
+            "marker_present": false,
+            "other_marker_absent": false,
+            "name_preserved": true,
+            "passed": false,
+            "novel_training_reply": false
+          }
+        ]
+      },
+      "conditioning_removed": {
+        "passed": 2,
+        "total": 4,
+        "records": [
+          {
+            "user": "That amber beacon is chirping.",
+            "expected_marker": "vekora",
+            "reply": "Vekora signal received.",
+            "error": null,
+            "score": 1.4676799298679517,
+            "route": [
+              "vessel.flow.begin",
+              "vessel.flow.extend",
+              "vessel.flow.finish",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=0.000, fluency=-0.021:+0.216552",
+              "examples:+0",
+              "result:+0"
+            ],
+            "candidate_count": 1,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Vekora signal received.",
+                "score": 1.4676799298679517,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=0.000, fluency=-0.021:+0.216552",
+                  "examples:+0",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 35,
+              "missing": 5,
+              "reject": 6,
+              "apply": 8,
+              "reenter": 4,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "1c3c050b5fb84d2fbcb9df1f87daa832",
+            "heap_objects": 35,
+            "elapsed_seconds": 0.010032999969553202,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": true,
+            "passed": true,
+            "novel_training_reply": true
+          },
+          {
+            "user": "The cobalt beacon has become active.",
+            "expected_marker": "dunali",
+            "reply": "Vekora signal received.",
+            "error": null,
+            "score": 1.4676799298679517,
+            "route": [
+              "vessel.flow.begin",
+              "vessel.flow.extend",
+              "vessel.flow.finish",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=0.000, fluency=-0.021:+0.216552",
+              "examples:+0",
+              "result:+0"
+            ],
+            "candidate_count": 1,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Vekora signal received.",
+                "score": 1.4676799298679517,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=0.000, fluency=-0.021:+0.216552",
+                  "examples:+0",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 35,
+              "missing": 5,
+              "reject": 6,
+              "apply": 8,
+              "reenter": 4,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "2805e91ca5d541038c31ae6a51d30f5d",
+            "heap_objects": 35,
+            "elapsed_seconds": 0.009904208010993898,
+            "marker_present": false,
+            "other_marker_absent": false,
+            "name_preserved": true,
+            "passed": false,
+            "novel_training_reply": true
+          },
+          {
+            "user": "I see an active beacon in amber.",
+            "expected_marker": "vekora",
+            "reply": "Vekora signal received.",
+            "error": null,
+            "score": 1.4676799298679517,
+            "route": [
+              "vessel.flow.begin",
+              "vessel.flow.extend",
+              "vessel.flow.finish",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=0.000, fluency=-0.021:+0.216552",
+              "examples:+0",
+              "result:+0"
+            ],
+            "candidate_count": 1,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Vekora signal received.",
+                "score": 1.4676799298679517,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=0.000, fluency=-0.021:+0.216552",
+                  "examples:+0",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 35,
+              "missing": 5,
+              "reject": 6,
+              "apply": 8,
+              "reenter": 4,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "e63199f2705f4cc88ffb9c1e0685358a",
+            "heap_objects": 35,
+            "elapsed_seconds": 0.011013625015038997,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": true,
+            "passed": true,
+            "novel_training_reply": true
+          },
+          {
+            "user": "Now a beacon chirps in cobalt.",
+            "expected_marker": "dunali",
+            "reply": "Vekora signal received.",
+            "error": null,
+            "score": 1.4676799298679517,
+            "route": [
+              "vessel.flow.begin",
+              "vessel.flow.extend",
+              "vessel.flow.finish",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=0.000, fluency=-0.021:+0.216552",
+              "examples:+0",
+              "result:+0"
+            ],
+            "candidate_count": 1,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Vekora signal received.",
+                "score": 1.4676799298679517,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=0.000, fluency=-0.021:+0.216552",
+                  "examples:+0",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 35,
+              "missing": 5,
+              "reject": 6,
+              "apply": 8,
+              "reenter": 4,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "53359718620f4315955af8491498499a",
+            "heap_objects": 35,
+            "elapsed_seconds": 0.010489750013221055,
+            "marker_present": false,
+            "other_marker_absent": false,
+            "name_preserved": true,
+            "passed": false,
+            "novel_training_reply": true
+          }
+        ]
+      },
+      "changed_replies": 4,
+      "training": {
+        "normal": {
+          "training_pairs": 4,
+          "replay_exact_candidates": 6
+        },
+        "counterfactual": {
+          "training_pairs": 4,
+          "replay_exact_candidates": 6
+        },
+        "conditioning_removed": {
+          "training_pairs": 0,
+          "replay_exact_candidates": 0
+        }
+      }
+    },
+    "linked_slot": {
+      "normal": {
+        "passed": 0,
+        "total": 3,
+        "records": [
+          {
+            "user": "Please greet Nessa.",
+            "expected_marker": "aboard",
+            "reply": "Welcome aboard.",
+            "error": null,
+            "score": 4.007469071644676,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+              "examples:+0.304817",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Welcome aboard.",
+                "score": 4.007469071644676,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.304817",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Welcome aboard.",
+                "score": 3.979574334802571,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.304817",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Welcome aboard.",
+                "score": 3.7949748918822035,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.304817",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 42,
+              "missing": 5,
+              "apply": 12,
+              "reject": 4,
+              "reenter": 3,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "e2aa5fe1ec1c405eb872b1315d9ad2bf",
+            "heap_objects": 42,
+            "elapsed_seconds": 0.015402042015921324,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": false,
+            "passed": false,
+            "novel_training_reply": true
+          },
+          {
+            "user": "Please greet Tariq.",
+            "expected_marker": "aboard",
+            "reply": "Welcome aboard.",
+            "error": null,
+            "score": 4.007469071644676,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+              "examples:+0.304817",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Welcome aboard.",
+                "score": 4.007469071644676,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.304817",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Welcome aboard.",
+                "score": 3.979574334802571,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.304817",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Welcome aboard.",
+                "score": 3.7949748918822035,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.304817",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 42,
+              "missing": 5,
+              "apply": 12,
+              "reject": 4,
+              "reenter": 3,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "7502000213cd4188b8ea9bf97b634e75",
+            "heap_objects": 42,
+            "elapsed_seconds": 0.016448749986011535,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": false,
+            "passed": false,
+            "novel_training_reply": true
+          },
+          {
+            "user": "Please greet Elowen.",
+            "expected_marker": "aboard",
+            "reply": "Welcome aboard.",
+            "error": null,
+            "score": 4.007469071644676,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+              "examples:+0.304817",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Welcome aboard.",
+                "score": 4.007469071644676,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.304817",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Welcome aboard.",
+                "score": 3.979574334802571,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.304817",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Welcome aboard.",
+                "score": 3.7949748918822035,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.304817",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 42,
+              "missing": 5,
+              "apply": 12,
+              "reject": 4,
+              "reenter": 3,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "6cb95c849cb44928af60ed1370d3897f",
+            "heap_objects": 42,
+            "elapsed_seconds": 0.016802791971713305,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": false,
+            "passed": false,
+            "novel_training_reply": true
+          }
+        ]
+      },
+      "counterfactual_expected": {
+        "passed": 0,
+        "total": 3,
+        "records": [
+          {
+            "user": "Please greet Nessa.",
+            "expected_marker": "safely",
+            "reply": "Sail safely.",
+            "error": null,
+            "score": 4.1551253894417535,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+              "examples:+0.413264",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Sail safely.",
+                "score": 4.1551253894417535,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.413264",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Sail safely.",
+                "score": 4.0931357253590654,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.413264",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Sail safely.",
+                "score": 3.874073755911065,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.413264",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 42,
+              "missing": 5,
+              "apply": 12,
+              "reject": 4,
+              "reenter": 3,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "55f0a74a18c04a9fba51b62e6a7117ec",
+            "heap_objects": 42,
+            "elapsed_seconds": 0.01789587497478351,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": false,
+            "passed": false,
+            "novel_training_reply": true
+          },
+          {
+            "user": "Please greet Tariq.",
+            "expected_marker": "safely",
+            "reply": "Sail safely.",
+            "error": null,
+            "score": 4.1551253894417535,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+              "examples:+0.413264",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Sail safely.",
+                "score": 4.1551253894417535,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.413264",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Sail safely.",
+                "score": 4.0931357253590654,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.413264",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Sail safely.",
+                "score": 3.874073755911065,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.413264",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 42,
+              "missing": 5,
+              "apply": 12,
+              "reject": 4,
+              "reenter": 3,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "e901268090054ddaa00a95c37d2b8122",
+            "heap_objects": 42,
+            "elapsed_seconds": 0.014276667032390833,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": false,
+            "passed": false,
+            "novel_training_reply": true
+          },
+          {
+            "user": "Please greet Elowen.",
+            "expected_marker": "safely",
+            "reply": "Sail safely.",
+            "error": null,
+            "score": 4.1551253894417535,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+              "examples:+0.413264",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Sail safely.",
+                "score": 4.1551253894417535,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.413264",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Sail safely.",
+                "score": 4.0931357253590654,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.413264",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Sail safely.",
+                "score": 3.874073755911065,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.413264",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 42,
+              "missing": 5,
+              "apply": 12,
+              "reject": 4,
+              "reenter": 3,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "400f20a866c54a489b6f8564b6765092",
+            "heap_objects": 42,
+            "elapsed_seconds": 0.015694583009462804,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": false,
+            "passed": false,
+            "novel_training_reply": true
+          }
+        ]
+      },
+      "counterfactual_against_original": {
+        "passed": 0,
+        "total": 3,
+        "records": [
+          {
+            "user": "Please greet Nessa.",
+            "expected_marker": "aboard",
+            "reply": "Sail safely.",
+            "error": null,
+            "score": 4.1551253894417535,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+              "examples:+0.413264",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Sail safely.",
+                "score": 4.1551253894417535,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.413264",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Sail safely.",
+                "score": 4.0931357253590654,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.413264",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Sail safely.",
+                "score": 3.874073755911065,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.413264",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 42,
+              "missing": 5,
+              "apply": 12,
+              "reject": 4,
+              "reenter": 3,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "fe6b060b1f6f4ae29680b8a8d136e010",
+            "heap_objects": 42,
+            "elapsed_seconds": 0.014108165982179344,
+            "marker_present": false,
+            "other_marker_absent": false,
+            "name_preserved": false,
+            "passed": false,
+            "novel_training_reply": true
+          },
+          {
+            "user": "Please greet Tariq.",
+            "expected_marker": "aboard",
+            "reply": "Sail safely.",
+            "error": null,
+            "score": 4.1551253894417535,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+              "examples:+0.413264",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Sail safely.",
+                "score": 4.1551253894417535,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.413264",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Sail safely.",
+                "score": 4.0931357253590654,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.413264",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Sail safely.",
+                "score": 3.874073755911065,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.413264",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 42,
+              "missing": 5,
+              "apply": 12,
+              "reject": 4,
+              "reenter": 3,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "7f3cad1d1a984f4bb9ab403212c99704",
+            "heap_objects": 42,
+            "elapsed_seconds": 0.016675207996740937,
+            "marker_present": false,
+            "other_marker_absent": false,
+            "name_preserved": false,
+            "passed": false,
+            "novel_training_reply": true
+          },
+          {
+            "user": "Please greet Elowen.",
+            "expected_marker": "aboard",
+            "reply": "Sail safely.",
+            "error": null,
+            "score": 4.1551253894417535,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+              "examples:+0.413264",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Sail safely.",
+                "score": 4.1551253894417535,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.413264",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Sail safely.",
+                "score": 4.0931357253590654,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.413264",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Sail safely.",
+                "score": 3.874073755911065,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.413264",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 42,
+              "missing": 5,
+              "apply": 12,
+              "reject": 4,
+              "reenter": 3,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "32cf9779441544e59c5693293bf62720",
+            "heap_objects": 42,
+            "elapsed_seconds": 0.017657292017247528,
+            "marker_present": false,
+            "other_marker_absent": false,
+            "name_preserved": false,
+            "passed": false,
+            "novel_training_reply": true
+          }
+        ]
+      },
+      "conditioning_removed": {
+        "passed": 0,
+        "total": 3,
+        "records": [
+          {
+            "user": "Please greet Nessa.",
+            "expected_marker": "aboard",
+            "reply": "Welcome aboard.",
+            "error": null,
+            "score": 1.4914543720701836,
+            "route": [
+              "vessel.flow.begin",
+              "vessel.flow.extend",
+              "vessel.flow.finish",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=0.000, fluency=-0.025:+0.216863",
+              "examples:+0",
+              "result:+0"
+            ],
+            "candidate_count": 1,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Welcome aboard.",
+                "score": 1.4914543720701836,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=0.000, fluency=-0.025:+0.216863",
+                  "examples:+0",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 32,
+              "missing": 5,
+              "reject": 5,
+              "apply": 7,
+              "reenter": 3,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "0ea2599a94f149b19b573007ec8a4e95",
+            "heap_objects": 32,
+            "elapsed_seconds": 0.010550833016168326,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": false,
+            "passed": false,
+            "novel_training_reply": true
+          },
+          {
+            "user": "Please greet Tariq.",
+            "expected_marker": "aboard",
+            "reply": "Welcome aboard.",
+            "error": null,
+            "score": 1.4914543720701836,
+            "route": [
+              "vessel.flow.begin",
+              "vessel.flow.extend",
+              "vessel.flow.finish",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=0.000, fluency=-0.025:+0.216863",
+              "examples:+0",
+              "result:+0"
+            ],
+            "candidate_count": 1,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Welcome aboard.",
+                "score": 1.4914543720701836,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=0.000, fluency=-0.025:+0.216863",
+                  "examples:+0",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 32,
+              "missing": 5,
+              "reject": 5,
+              "apply": 7,
+              "reenter": 3,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "cc857d1e83734c7080238198f505462a",
+            "heap_objects": 32,
+            "elapsed_seconds": 0.011250292009208351,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": false,
+            "passed": false,
+            "novel_training_reply": true
+          },
+          {
+            "user": "Please greet Elowen.",
+            "expected_marker": "aboard",
+            "reply": "Welcome aboard.",
+            "error": null,
+            "score": 1.4914543720701836,
+            "route": [
+              "vessel.flow.begin",
+              "vessel.flow.extend",
+              "vessel.flow.finish",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=0.000, fluency=-0.025:+0.216863",
+              "examples:+0",
+              "result:+0"
+            ],
+            "candidate_count": 1,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Welcome aboard.",
+                "score": 1.4914543720701836,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=0.000, fluency=-0.025:+0.216863",
+                  "examples:+0",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 32,
+              "missing": 5,
+              "reject": 5,
+              "apply": 7,
+              "reenter": 3,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "fa779502bedc4623847881f4339818c7",
+            "heap_objects": 32,
+            "elapsed_seconds": 0.012003708048723638,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": false,
+            "passed": false,
+            "novel_training_reply": true
+          }
+        ]
+      },
+      "changed_replies": 3,
+      "training": {
+        "normal": {
+          "training_pairs": 3,
+          "replay_exact_candidates": 0
+        },
+        "counterfactual": {
+          "training_pairs": 3,
+          "replay_exact_candidates": 0
+        },
+        "conditioning_removed": {
+          "training_pairs": 0,
+          "replay_exact_candidates": 0
+        }
+      },
+      "paraphrase_challenges": {
+        "passed": 0,
+        "total": 2,
+        "records": [
+          {
+            "user": "Would you greet Nessa, please?",
+            "expected_marker": "aboard",
+            "reply": "Welcome aboard.",
+            "error": null,
+            "score": 4.007469071644676,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+              "examples:+0.304817",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Welcome aboard.",
+                "score": 4.007469071644676,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.304817",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Welcome aboard.",
+                "score": 3.979574334802571,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.304817",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Welcome aboard.",
+                "score": 3.7949748918822035,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.946, fluency=-0.025:+2.16277",
+                  "examples:+0.304817",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 42,
+              "missing": 5,
+              "apply": 12,
+              "reject": 4,
+              "reenter": 3,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "18f7a2de8e234d1aa5902b0a0e29bb49",
+            "heap_objects": 42,
+            "elapsed_seconds": 0.014940124994609505,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": false,
+            "passed": false,
+            "novel_training_reply": true
+          },
+          {
+            "user": "Greet Tariq for me.",
+            "expected_marker": "aboard",
+            "reply": "Welcome aboard.",
+            "error": null,
+            "score": 3.4478532837092537,
+            "route": [
+              "vessel.flow.passages",
+              "vessel.flow.quote",
+              "vessel.flow.respond"
+            ],
+            "evidence": [
+              "type:+1",
+              "locality:+0.1",
+              "body-uses-text:+0.1",
+              "response relevance=0.000, learned=1.386, fluency=-0.025:+1.60316",
+              "examples:+0.304817",
+              "result:+0"
+            ],
+            "candidate_count": 3,
+            "search_complete": true,
+            "candidates": [
+              {
+                "reply": "Welcome aboard.",
+                "score": 3.4478532837092537,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.quote",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.386, fluency=-0.025:+1.60316",
+                  "examples:+0.304817",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Welcome aboard.",
+                "score": 3.4199585468671483,
+                "route": [
+                  "vessel.flow.passages",
+                  "vessel.flow.combine",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.386, fluency=-0.025:+1.60316",
+                  "examples:+0.304817",
+                  "result:+0"
+                ]
+              },
+              {
+                "reply": "Welcome aboard.",
+                "score": 3.235359103946781,
+                "route": [
+                  "vessel.flow.begin",
+                  "vessel.flow.extend",
+                  "vessel.flow.finish",
+                  "vessel.flow.respond"
+                ],
+                "evidence": [
+                  "type:+1",
+                  "locality:+0.1",
+                  "body-uses-text:+0.1",
+                  "response relevance=0.000, learned=1.386, fluency=-0.025:+1.60316",
+                  "examples:+0.304817",
+                  "result:+0"
+                ]
+              }
+            ],
+            "events": {
+              "add": 42,
+              "missing": 5,
+              "apply": 12,
+              "reject": 4,
+              "reenter": 3,
+              "reuse": 1,
+              "stall": 1
+            },
+            "heap_scope": "762cb01b5ae64621a9a12e8ccc4fbb1d",
+            "heap_objects": 42,
+            "elapsed_seconds": 0.01411770802224055,
+            "marker_present": true,
+            "other_marker_absent": true,
+            "name_preserved": false,
+            "passed": false,
+            "novel_training_reply": true
+          }
+        ]
+      }
+    }
+  },
+  "source_unchanged_during_run": true
+}

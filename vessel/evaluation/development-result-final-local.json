@@ -1,0 +1,2410 @@
+{
+  "limitations": "Regex criteria are transparent narrow probes, not proof of semantic competence; manual review is required.",
+  "fixture_sha256": "ecdb55642ce9048e93cf7b3d3f653f3608e21023df81f433b44dcb6541f986fa",
+  "source_sha256": {
+    "__init__.py": "e7ebd9822b8d2d9d7f75819564e7f4c6f1f1e4beedbc0236847883f4ef0976b3",
+    "__main__.py": "b7955a62e0efca2c04ffc4ced846bf4f6fb0be99d7794ce0fce8e3614403ec3f",
+    "app.py": "a8816a7e5aa5458e8ab000eb8428becd171fde1aeb02e5f0da2fa10c4b5cf002",
+    "compose.py": "2114f7b4dc4db33c137eb8ef0444af988db35f53ae4b122a02bc1d801221c59a",
+    "corpus.py": "78d69cbccaae8c2b17ad6d046653dfbdc708e43a2d322ef6f6a630eef8a26bf1",
+    "demo.py": "ddfd6f9ee284032bb48d632d4ce6a109b5e973ae728719434eb9ec4ace3e608c",
+    "examples.py": "63cbed20c3539cefd8d08512e1432c2391701fc2797d1305750f9ad55fbc3f16",
+    "flow.py": "2af9b72c97e064f2878e01fc73aee28e0f58bb85a25750f087032cdb14881021",
+    "heap.py": "73850423f7a85334d0a2eefc7acc4328cc646857bc9d150be862d6be68973cb7",
+    "induce.py": "35441f82af3af4ba3860befaa107ec9f9a5b2c2c39b98c37d353a88d8d924d95",
+    "language.py": "b55b3395eaf8f7f90fc89584a3e683a89bf00926e3640541d96d7dd200f9d367",
+    "learning.py": "5a3d54effc76b2b2d70de7ebed10d2d79db7ebbbc33f15195ba50efad14c0f82",
+    "model.py": "f2c63f2789f573cac5bfc2d2e0ed01a4657e0ecc2d71421a85b8c0e5df14d838",
+    "rank.py": "540d60ca98bd0122f0326405a28485fb426306c07a71a0e9574d1e5a96703568",
+    "text.py": "295ff7617b3bc5a1a9df1d8e64d5b605459a4ce5ef734d57d13b43fae6710506",
+    "world.py": "81357e04238df5fa75b6bc0ee5db06d0f3e364a89561665a123c123ce9076eb1"
+  },
+  "model_file_sha256": "e19f738775db63708009c46a8e7e292091e2c9006312fa35676dcf4556354a02",
+  "training_corpus_sha256": null,
+  "training_document_sha256": null,
+  "model_pairs": 61,
+  "training_roots": [
+    "/Users/wildoperator/thecatsat/vessel/samples"
+  ],
+  "model_pair_data_sha256": "441c5673f23816113e2c491d1c0fd5082bb9125bd4623de609fd05c7bb8fcf56",
+  "summary": {
+    "conversations": 9,
+    "passed_conversations": 8,
+    "turns": 14,
+    "passed_turns": 13,
+    "errors": 0,
+    "exact_training_input_overlaps": 2,
+    "exact_training_reply_copies": 7,
+    "exact_training_sentence_copies": 4,
+    "whole_reply_contiguous_corpus_copies": 7,
+    "mean_longest_corpus_span_fraction": 0.8605442176870748,
+    "immediate_repeats": 0,
+    "any_prior_repeats": 0,
+    "unique_normalized_replies": 13,
+    "exact_training_reply_copies_rate": 0.5,
+    "exact_training_sentence_copies_rate": 0.2857142857142857,
+    "whole_reply_contiguous_corpus_copies_rate": 0.5,
+    "immediate_repeats_rate": 0.0,
+    "any_prior_repeats_rate": 0.0,
+    "categories": {
+      "factual_topic_switch": {
+        "turns": 2,
+        "passed_turns": 2
+      },
+      "farewell": {
+        "turns": 1,
+        "passed_turns": 0
+      },
+      "novel_found_object_and_context": {
+        "turns": 2,
+        "passed_turns": 2
+      },
+      "novel_hobby_and_context": {
+        "turns": 2,
+        "passed_turns": 2
+      },
+      "novel_learning_slot": {
+        "turns": 1,
+        "passed_turns": 1
+      },
+      "novel_multitoken_slot": {
+        "turns": 1,
+        "passed_turns": 1
+      },
+      "novel_object_slot": {
+        "turns": 1,
+        "passed_turns": 1
+      },
+      "social_and_topic_switch": {
+        "turns": 3,
+        "passed_turns": 3
+      },
+      "uncertainty": {
+        "turns": 1,
+        "passed_turns": 1
+      }
+    }
+  },
+  "conversations": [
+    {
+      "id": "dev_social_switch",
+      "category": "social_and_topic_switch",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 0,
+          "user": "Hi there! How are you doing?",
+          "expected": {
+            "any": [
+              "doing well",
+              "ready",
+              "how.*you",
+              "how.*day"
+            ],
+            "none": [
+              "rosemary",
+              "observatory",
+              "we learn by"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [],
+          "reply": "I'm doing well, thanks for asking. How are you doing?",
+          "error": null,
+          "score": 2.5695315188892227,
+          "route": [
+            "vessel.flow.evidence",
+            "vessel.flow.passages",
+            "vessel.flow.quote",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "learned candidate preference paired_support=0.591*0.494, input_overlap=0.527*0.458, repeat=0.000*-0.984, length=0.599*1.691, induced_support=0.000*2.329, conditional=-0.140*6.332, information_gain=0.055*1.938:+0.765021",
+            "not a filesystem region:+0",
+            "inherited-proximity:+0.408702",
+            "examples:+0.275808",
+            "result:+0"
+          ],
+          "candidate_count": 4,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "I'm doing well, thanks for asking. How are you doing?",
+              "score": 2.5695315188892227,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.591*0.494, input_overlap=0.527*0.458, repeat=0.000*-0.984, length=0.599*1.691, induced_support=0.000*2.329, conditional=-0.140*6.332, information_gain=0.055*1.938:+0.765021",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.408702",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "I'm doing well, thanks for asking. How are you doing?",
+              "score": 2.556811541003534,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.591*0.494, input_overlap=0.527*0.458, repeat=0.000*-0.984, length=0.599*1.691, induced_support=0.000*2.329, conditional=-0.140*6.332, information_gain=0.055*1.938:+0.765021",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.395982",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "I'm I'm.",
+              "score": 1.8276143825722113,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.204*0.494, input_overlap=0.000*0.458, repeat=0.000*-0.984, length=0.275*1.691, induced_support=0.000*2.329, conditional=-0.140*6.332, information_gain=0.295*1.938:+0.248888",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.242918",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "I'm I'm.",
+              "score": 1.8041504608722543,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.204*0.494, input_overlap=0.000*0.458, repeat=0.000*-0.984, length=0.275*1.691, induced_support=0.000*2.329, conditional=-0.140*6.332, information_gain=0.295*1.938:+0.248888",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.239454",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "add": 116,
+            "move": 27,
+            "neighborhood": 77,
+            "missing": 13,
+            "apply": 25,
+            "reject": 11,
+            "reenter": 5,
+            "stall": 3,
+            "spiral": 1,
+            "reuse": 1
+          },
+          "heap_scope": "936ddf68a6434285bd4324af7153e1b6",
+          "heap_objects": 116,
+          "elapsed_seconds": 0.6826754579669796,
+          "failures": [],
+          "passed": true,
+          "exact_training_input": false,
+          "exact_training_reply_copy": true,
+          "exact_training_sentence_copy": false,
+          "longest_corpus_token_span": 11,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        },
+        {
+          "turn": 1,
+          "user": "Thanks, I'm glad.",
+          "expected": {
+            "any": [
+              "welcome",
+              "glad",
+              "anything else",
+              "what.*next",
+              "what.*mind"
+            ],
+            "none": [
+              "rosemary",
+              "observatory",
+              "we learn by"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [
+            "Hi there! How are you doing?",
+            "I'm doing well, thanks for asking. How are you doing?"
+          ],
+          "reply": "You're welcome. What would you like to explore next?",
+          "error": null,
+          "score": 1.9888842379385256,
+          "route": [
+            "vessel.flow.evidence",
+            "vessel.flow.passages",
+            "vessel.flow.quote",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "learned candidate preference paired_support=0.199*0.494, input_overlap=0.000*0.458, repeat=0.041*-0.984, length=0.576*1.691, induced_support=0.000*2.329, conditional=-0.134*6.332, information_gain=0.001*1.938:+0.184374",
+            "not a filesystem region:+0",
+            "inherited-proximity:+0.408702",
+            "examples:+0.275808",
+            "result:+0"
+          ],
+          "candidate_count": 4,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "You're welcome. What would you like to explore next?",
+              "score": 1.9888842379385256,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.199*0.494, input_overlap=0.000*0.458, repeat=0.041*-0.984, length=0.576*1.691, induced_support=0.000*2.329, conditional=-0.134*6.332, information_gain=0.001*1.938:+0.184374",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.408702",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "You're welcome. What would you like to explore next? Is there anything else you want to discuss?",
+              "score": 1.9176317573081703,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.191*0.494, input_overlap=0.000*0.458, repeat=0.036*-0.984, length=0.723*1.691, induced_support=0.000*2.329, conditional=-0.184*6.332, information_gain=0.004*1.938:+0.125841",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.395982",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "I'm glad you're doing well.",
+              "score": 1.0780853313081602,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.149*0.494, input_overlap=0.451*0.458, repeat=0.440*-0.984, length=0.448*1.691, induced_support=0.000*2.329, conditional=-0.167*6.332, information_gain=0.013*1.938:-0.430249",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.232526",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "I'm glad you're doing well.",
+              "score": 1.0546214137822745,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.149*0.494, input_overlap=0.451*0.458, repeat=0.440*-0.984, length=0.448*1.691, induced_support=0.000*2.329, conditional=-0.167*6.332, information_gain=0.013*1.938:-0.430249",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.229063",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "invalidate": 1,
+            "move": 30,
+            "update": 1,
+            "add": 114,
+            "reuse": 2,
+            "neighborhood": 90,
+            "apply": 28,
+            "reject": 14,
+            "reenter": 8,
+            "stall": 3,
+            "spiral": 1
+          },
+          "heap_scope": "936ddf68a6434285bd4324af7153e1b6",
+          "heap_objects": 230,
+          "elapsed_seconds": 0.6632519169943407,
+          "failures": [],
+          "passed": true,
+          "exact_training_input": false,
+          "exact_training_reply_copy": true,
+          "exact_training_sentence_copy": false,
+          "longest_corpus_token_span": 10,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        },
+        {
+          "turn": 2,
+          "user": "What about rosemary's soil?",
+          "expected": {
+            "all": [
+              "rosemary"
+            ],
+            "any": [
+              "sunlight",
+              "drained"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [
+            "Hi there! How are you doing?",
+            "I'm doing well, thanks for asking. How are you doing?",
+            "Thanks, I'm glad.",
+            "You're welcome. What would you like to explore next?"
+          ],
+          "reply": "Rosemary prefers sunlight and well drained soil.",
+          "error": null,
+          "score": 2.03417267175902,
+          "route": [
+            "vessel.flow.evidence",
+            "vessel.flow.passages",
+            "vessel.flow.quote",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "learned candidate preference paired_support=0.215*0.494, input_overlap=0.441*0.458, repeat=0.179*-0.984, length=0.520*1.691, induced_support=0.000*2.329, conditional=-0.115*6.332, information_gain=-0.029*1.938:+0.229662",
+            "not a filesystem region:+0",
+            "inherited-proximity:+0.408702",
+            "examples:+0.275808",
+            "result:+0"
+          ],
+          "candidate_count": 4,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "Rosemary prefers sunlight and well drained soil.",
+              "score": 2.03417267175902,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.215*0.494, input_overlap=0.441*0.458, repeat=0.179*-0.984, length=0.520*1.691, induced_support=0.000*2.329, conditional=-0.115*6.332, information_gain=-0.029*1.938:+0.229662",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.408702",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Rosemary prefers sunlight and well drained soil.",
+              "score": 2.0214526938733313,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.215*0.494, input_overlap=0.441*0.458, repeat=0.179*-0.984, length=0.520*1.691, induced_support=0.000*2.329, conditional=-0.115*6.332, information_gain=-0.029*1.938:+0.229662",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.395982",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "What do you enjoy.",
+              "score": 1.2439125328971739,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.012*0.494, input_overlap=0.130*0.458, repeat=0.157*-0.984, length=0.402*1.691, induced_support=0.000*2.329, conditional=-0.138*6.332, information_gain=-0.004*1.938:-0.287886",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.23599",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "What do you enjoy.",
+              "score": 1.2204486153676442,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.012*0.494, input_overlap=0.130*0.458, repeat=0.157*-0.984, length=0.402*1.691, induced_support=0.000*2.329, conditional=-0.138*6.332, information_gain=-0.004*1.938:-0.287886",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.232526",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "invalidate": 1,
+            "move": 28,
+            "update": 1,
+            "add": 109,
+            "reuse": 2,
+            "neighborhood": 85,
+            "apply": 27,
+            "reject": 13,
+            "reenter": 7,
+            "stall": 3,
+            "spiral": 1
+          },
+          "heap_scope": "936ddf68a6434285bd4324af7153e1b6",
+          "heap_objects": 339,
+          "elapsed_seconds": 0.6833166659926064,
+          "failures": [],
+          "passed": true,
+          "exact_training_input": false,
+          "exact_training_reply_copy": true,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 7,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        }
+      ]
+    },
+    {
+      "id": "dev_hobby_memory",
+      "category": "novel_hobby_and_context",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 0,
+          "user": "I enjoy embroidery.",
+          "expected": {
+            "all": [
+              "embroidery"
+            ],
+            "any": [
+              "enjoy",
+              "interesting",
+              "what",
+              "how"
+            ],
+            "none": [
+              "pottery",
+              "hiking",
+              "painting"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [],
+          "reply": "What do you enjoy about embroidery?",
+          "error": null,
+          "score": 5.198341515142088,
+          "route": [
+            "vessel.flow.realizations",
+            "vessel.flow.realize",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "learned candidate preference paired_support=0.507*0.494, input_overlap=0.331*0.458, repeat=0.000*-0.984, length=0.486*1.691, induced_support=1.000*2.329, conditional=-0.112*6.332, information_gain=0.282*1.938:+3.39081",
+            "not a filesystem region:+0",
+            "inherited-proximity:+0.39172",
+            "examples:+0.275808",
+            "result:+0"
+          ],
+          "candidate_count": 5,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "What do you enjoy about embroidery?",
+              "score": 5.198341515142088,
+              "route": [
+                "vessel.flow.realizations",
+                "vessel.flow.realize",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.507*0.494, input_overlap=0.331*0.458, repeat=0.000*-0.984, length=0.486*1.691, induced_support=1.000*2.329, conditional=-0.112*6.332, information_gain=0.282*1.938:+3.39081",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.39172",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "What do you enjoy about painting?",
+              "score": 2.530897371132153,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.610*0.494, input_overlap=0.258*0.458, repeat=0.000*-0.984, length=0.486*1.691, induced_support=0.000*2.329, conditional=-0.090*6.332, information_gain=0.029*1.938:+0.726387",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.408702",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "What do you enjoy about painting? What do you enjoy about pottery?",
+              "score": 2.3522596978105117,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.537*0.494, input_overlap=0.227*0.458, repeat=0.000*-0.984, length=0.641*1.691, induced_support=0.000*2.329, conditional=-0.154*6.332, information_gain=0.042*1.938:+0.560469",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.395982",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "What do you enjoy about painting?",
+              "score": 2.211257843261816,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.610*0.494, input_overlap=0.258*0.458, repeat=0.000*-0.984, length=0.486*1.691, induced_support=0.000*2.329, conditional=-0.090*6.332, information_gain=0.029*1.938:+0.726387",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.229063",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "What do you enjoy about painting?",
+              "score": 2.1877939257360395,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.610*0.494, input_overlap=0.258*0.458, repeat=0.000*-0.984, length=0.486*1.691, induced_support=0.000*2.329, conditional=-0.090*6.332, information_gain=0.029*1.938:+0.726387",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.225599",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "add": 143,
+            "move": 34,
+            "neighborhood": 98,
+            "missing": 13,
+            "apply": 32,
+            "reject": 14,
+            "reenter": 9,
+            "stall": 3,
+            "spiral": 1,
+            "reuse": 1
+          },
+          "heap_scope": "df6579468dc54b6590f454c9998e4c3e",
+          "heap_objects": 143,
+          "elapsed_seconds": 0.6054136250168085,
+          "failures": [],
+          "passed": true,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": false,
+          "longest_corpus_token_span": 5,
+          "longest_corpus_token_span_fraction": 0.8333333333333334,
+          "whole_reply_is_contiguous_corpus_span": false,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        },
+        {
+          "turn": 1,
+          "user": "What did I say I liked?",
+          "expected": {
+            "all": [
+              "embroidery"
+            ],
+            "none": [
+              "pottery",
+              "hiking",
+              "painting"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [
+            "I enjoy embroidery.",
+            "What do you enjoy about embroidery?"
+          ],
+          "reply": "You said you liked embroidery.",
+          "error": null,
+          "score": 5.045641368770477,
+          "route": [
+            "vessel.flow.realizations",
+            "vessel.flow.realize",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "learned candidate preference paired_support=0.534*0.494, input_overlap=0.238*0.458, repeat=0.202*-0.984, length=0.448*1.691, induced_support=1.000*2.329, conditional=-0.140*6.332, information_gain=0.446*1.938:+3.23811",
+            "not a filesystem region:+0",
+            "inherited-proximity:+0.39172",
+            "examples:+0.275808",
+            "result:+0"
+          ],
+          "candidate_count": 5,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "You said you liked embroidery.",
+              "score": 5.045641368770477,
+              "route": [
+                "vessel.flow.realizations",
+                "vessel.flow.realize",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.534*0.494, input_overlap=0.238*0.458, repeat=0.202*-0.984, length=0.448*1.691, induced_support=1.000*2.329, conditional=-0.140*6.332, information_gain=0.446*1.938:+3.23811",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.39172",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "You said you liked pottery. You said you liked painting.",
+              "score": 2.9452596852126147,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.626*0.494, input_overlap=0.154*0.458, repeat=0.106*-0.984, length=0.599*1.691, induced_support=0.000*2.329, conditional=-0.104*6.332, information_gain=0.270*1.938:+1.15347",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.395982",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "You said you liked pottery.",
+              "score": 2.8420359342617534,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.761*0.494, input_overlap=0.188*0.458, repeat=0.128*-0.984, length=0.448*1.691, induced_support=0.000*2.329, conditional=-0.077*6.332, information_gain=0.223*1.938:+1.03753",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.408702",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "You said you liked pottery.",
+              "score": 2.545860323917302,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.761*0.494, input_overlap=0.188*0.458, repeat=0.128*-0.984, length=0.448*1.691, induced_support=0.000*2.329, conditional=-0.077*6.332, information_gain=0.223*1.938:+1.03753",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.232526",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "You said you liked pottery.",
+              "score": 2.522396406391416,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.761*0.494, input_overlap=0.188*0.458, repeat=0.128*-0.984, length=0.448*1.691, induced_support=0.000*2.329, conditional=-0.077*6.332, information_gain=0.223*1.938:+1.03753",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.229063",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "invalidate": 1,
+            "move": 33,
+            "update": 1,
+            "add": 121,
+            "reuse": 2,
+            "neighborhood": 91,
+            "apply": 31,
+            "reject": 13,
+            "reenter": 8,
+            "stall": 3,
+            "spiral": 1
+          },
+          "heap_scope": "df6579468dc54b6590f454c9998e4c3e",
+          "heap_objects": 264,
+          "elapsed_seconds": 0.6677876659668982,
+          "failures": [],
+          "passed": true,
+          "exact_training_input": true,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": false,
+          "longest_corpus_token_span": 4,
+          "longest_corpus_token_span_fraction": 0.8,
+          "whole_reply_is_contiguous_corpus_span": false,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        }
+      ]
+    },
+    {
+      "id": "dev_learning",
+      "category": "novel_learning_slot",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 0,
+          "user": "I have started learning astronomy.",
+          "expected": {
+            "all": [
+              "astronomy"
+            ],
+            "any": [
+              "how",
+              "learning"
+            ],
+            "none": [
+              "violin",
+              "chess",
+              "spanish"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [],
+          "reply": "How is learning astronomy going?",
+          "error": null,
+          "score": 5.418696410761845,
+          "route": [
+            "vessel.flow.realizations",
+            "vessel.flow.realize",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "learned candidate preference paired_support=0.580*0.494, input_overlap=0.231*0.458, repeat=0.000*-0.984, length=0.448*1.691, induced_support=1.000*2.329, conditional=-0.118*6.332, information_gain=0.453*1.938:+3.61117",
+            "not a filesystem region:+0",
+            "inherited-proximity:+0.39172",
+            "examples:+0.275808",
+            "result:+0"
+          ],
+          "candidate_count": 5,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "How is learning astronomy going?",
+              "score": 5.418696410761845,
+              "route": [
+                "vessel.flow.realizations",
+                "vessel.flow.realize",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.580*0.494, input_overlap=0.231*0.458, repeat=0.000*-0.984, length=0.448*1.691, induced_support=1.000*2.329, conditional=-0.118*6.332, information_gain=0.453*1.938:+3.61117",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.39172",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "How is learning chess going?",
+              "score": 2.9818618915015778,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.798*0.494, input_overlap=0.145*0.458, repeat=0.000*-0.984, length=0.448*1.691, induced_support=0.000*2.329, conditional=-0.070*6.332, information_gain=0.207*1.938:+1.17735",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.408702",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "How is learning chess going? How is learning violin going?",
+              "score": 2.845660305147053,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.664*0.494, input_overlap=0.121*0.458, repeat=0.000*-0.984, length=0.599*1.691, induced_support=0.000*2.329, conditional=-0.126*6.332, information_gain=0.235*1.938:+1.05387",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.395982",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "How is learning chess going?",
+              "score": 2.6856862811571265,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.798*0.494, input_overlap=0.145*0.458, repeat=0.000*-0.984, length=0.448*1.691, induced_support=0.000*2.329, conditional=-0.070*6.332, information_gain=0.207*1.938:+1.17735",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.232526",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "How is learning chess going?",
+              "score": 2.6622223636312405,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.798*0.494, input_overlap=0.145*0.458, repeat=0.000*-0.984, length=0.448*1.691, induced_support=0.000*2.329, conditional=-0.070*6.332, information_gain=0.207*1.938:+1.17735",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.229063",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "add": 138,
+            "move": 33,
+            "neighborhood": 93,
+            "missing": 13,
+            "apply": 31,
+            "reject": 13,
+            "reenter": 8,
+            "stall": 3,
+            "spiral": 1,
+            "reuse": 1
+          },
+          "heap_scope": "e936827299a44a168a7c7815759db12f",
+          "heap_objects": 138,
+          "elapsed_seconds": 0.6220400410238653,
+          "failures": [],
+          "passed": true,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": false,
+          "longest_corpus_token_span": 3,
+          "longest_corpus_token_span_fraction": 0.6,
+          "whole_reply_is_contiguous_corpus_span": false,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        }
+      ]
+    },
+    {
+      "id": "dev_project",
+      "category": "novel_multitoken_slot",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 0,
+          "user": "I am working on a stained glass panel.",
+          "expected": {
+            "all": [
+              "stained glass panel"
+            ],
+            "any": [
+              "next",
+              "working",
+              "how"
+            ],
+            "none": [
+              "wooden boat",
+              "clay bowl",
+              "paper lantern"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [],
+          "reply": "What is the next step for your stained glass panel?",
+          "error": null,
+          "score": 5.343894299041187,
+          "route": [
+            "vessel.flow.realizations",
+            "vessel.flow.realize",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "learned candidate preference paired_support=0.493*0.494, input_overlap=0.087*0.458, repeat=0.000*-0.984, length=0.599*1.691, induced_support=1.000*2.329, conditional=-0.173*6.332, information_gain=0.520*1.938:+3.53637",
+            "not a filesystem region:+0",
+            "inherited-proximity:+0.39172",
+            "examples:+0.275808",
+            "result:+0"
+          ],
+          "candidate_count": 5,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "What is the next step for your stained glass panel?",
+              "score": 5.343894299041187,
+              "route": [
+                "vessel.flow.realizations",
+                "vessel.flow.realize",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.493*0.494, input_overlap=0.087*0.458, repeat=0.000*-0.984, length=0.599*1.691, induced_support=1.000*2.329, conditional=-0.173*6.332, information_gain=0.520*1.938:+3.53637",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.39172",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "What is the next step for your wooden boat?",
+              "score": 2.8070571956254895,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.701*0.494, input_overlap=0.000*0.458, repeat=0.000*-0.984, length=0.576*1.691, induced_support=0.000*2.329, conditional=-0.087*6.332, information_gain=0.120*1.938:+1.00255",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.408702",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "What is the next step for your wooden boat? What is the next step for your clay bowl?",
+              "score": 2.772201816510954,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.581*0.494, input_overlap=0.000*0.458, repeat=0.000*-0.984, length=0.736*1.691, induced_support=0.000*2.329, conditional=-0.126*6.332, information_gain=0.127*1.938:+0.980412",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.395982",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "What is the next step for your clay bowl?",
+              "score": 2.383135607801139,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.701*0.494, input_overlap=0.000*0.458, repeat=0.000*-0.984, length=0.576*1.691, induced_support=0.000*2.329, conditional=-0.086*6.332, information_gain=0.099*1.938:+0.968657",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.218671",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "What is the next step for your clay bowl?",
+              "score": 2.359671690275366,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.701*0.494, input_overlap=0.000*0.458, repeat=0.000*-0.984, length=0.576*1.691, induced_support=0.000*2.329, conditional=-0.086*6.332, information_gain=0.099*1.938:+0.968657",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.215207",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "add": 158,
+            "move": 37,
+            "neighborhood": 113,
+            "missing": 13,
+            "apply": 35,
+            "reject": 17,
+            "reenter": 12,
+            "stall": 3,
+            "spiral": 1,
+            "reuse": 1
+          },
+          "heap_scope": "0622ecdf601545aa9c50fe645f86c2d1",
+          "heap_objects": 158,
+          "elapsed_seconds": 0.7176928329863586,
+          "failures": [],
+          "passed": true,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": false,
+          "longest_corpus_token_span": 7,
+          "longest_corpus_token_span_fraction": 0.7,
+          "whole_reply_is_contiguous_corpus_span": false,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        }
+      ]
+    },
+    {
+      "id": "dev_own_object",
+      "category": "novel_object_slot",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 0,
+          "user": "Tell me about my copper kettle.",
+          "expected": {
+            "all": [
+              "copper kettle"
+            ],
+            "any": [
+              "know",
+              "tell",
+              "what"
+            ],
+            "none": [
+              "red notebook",
+              "silver watch",
+              "green bicycle"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [],
+          "reply": "What would you like to know about your copper kettle?",
+          "error": null,
+          "score": 5.213885616449257,
+          "route": [
+            "vessel.flow.realizations",
+            "vessel.flow.realize",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "learned candidate preference paired_support=0.514*0.494, input_overlap=0.125*0.458, repeat=0.000*-0.984, length=0.599*1.691, induced_support=1.000*2.329, conditional=-0.141*6.332, information_gain=0.332*1.938:+3.40636",
+            "not a filesystem region:+0",
+            "inherited-proximity:+0.39172",
+            "examples:+0.275808",
+            "result:+0"
+          ],
+          "candidate_count": 5,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "What would you like to know about your copper kettle?",
+              "score": 5.213885616449257,
+              "route": [
+                "vessel.flow.realizations",
+                "vessel.flow.realize",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.514*0.494, input_overlap=0.125*0.458, repeat=0.000*-0.984, length=0.599*1.691, induced_support=1.000*2.329, conditional=-0.141*6.332, information_gain=0.332*1.938:+3.40636",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.39172",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "What would you like to know about your silver watch? What would you like to know about your red notebook?",
+              "score": 2.738080534841549,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.566*0.494, input_overlap=0.052*0.458, repeat=0.000*-0.984, length=0.761*1.691, induced_support=0.000*2.329, conditional=-0.118*6.332, information_gain=0.055*1.938:+0.94629",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.395982",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "What would you like to know about your silver watch?",
+              "score": 2.736532650785853,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.663*0.494, input_overlap=0.060*0.458, repeat=0.000*-0.984, length=0.599*1.691, induced_support=0.000*2.329, conditional=-0.083*6.332, information_gain=0.045*1.938:+0.932022",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.408702",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "What would you like to know about your silver watch?",
+              "score": 2.3230374528124194,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.663*0.494, input_overlap=0.060*0.458, repeat=0.000*-0.984, length=0.599*1.691, induced_support=0.000*2.329, conditional=-0.083*6.332, information_gain=0.045*1.938:+0.932022",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.215207",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "What would you like to know about your silver watch?",
+              "score": 2.299573535286646,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.663*0.494, input_overlap=0.060*0.458, repeat=0.000*-0.984, length=0.599*1.691, induced_support=0.000*2.329, conditional=-0.083*6.332, information_gain=0.045*1.938:+0.932022",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.211743",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "add": 163,
+            "move": 38,
+            "neighborhood": 118,
+            "missing": 13,
+            "apply": 36,
+            "reject": 18,
+            "reenter": 13,
+            "stall": 3,
+            "spiral": 1,
+            "reuse": 1
+          },
+          "heap_scope": "7aa300cee3da493a9ce4376e47267c32",
+          "heap_objects": 163,
+          "elapsed_seconds": 0.6957742919912562,
+          "failures": [],
+          "passed": true,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": false,
+          "longest_corpus_token_span": 8,
+          "longest_corpus_token_span_fraction": 0.8,
+          "whole_reply_is_contiguous_corpus_span": false,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        }
+      ]
+    },
+    {
+      "id": "dev_found_memory",
+      "category": "novel_found_object_and_context",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 0,
+          "user": "I found a striped pebble.",
+          "expected": {
+            "all": [
+              "striped pebble"
+            ],
+            "any": [
+              "where",
+              "find",
+              "found"
+            ],
+            "none": [
+              "brass compass",
+              "blue feather",
+              "smooth stone"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [],
+          "reply": "Where did you find the striped pebble?",
+          "error": null,
+          "score": 5.31136370935481,
+          "route": [
+            "vessel.flow.realizations",
+            "vessel.flow.realize",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "learned candidate preference paired_support=0.349*0.494, input_overlap=0.094*0.458, repeat=0.000*-0.984, length=0.520*1.691, induced_support=1.000*2.329, conditional=-0.142*6.332, information_gain=0.505*1.938:+3.50384",
+            "not a filesystem region:+0",
+            "inherited-proximity:+0.39172",
+            "examples:+0.275808",
+            "result:+0"
+          ],
+          "candidate_count": 5,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "Where did you find the striped pebble?",
+              "score": 5.31136370935481,
+              "route": [
+                "vessel.flow.realizations",
+                "vessel.flow.realize",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.349*0.494, input_overlap=0.094*0.458, repeat=0.000*-0.984, length=0.520*1.691, induced_support=1.000*2.329, conditional=-0.142*6.332, information_gain=0.505*1.938:+3.50384",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.39172",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Where did you find the smooth stone?",
+              "score": 2.6525591306629748,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.567*0.494, input_overlap=0.000*0.458, repeat=0.000*-0.984, length=0.520*1.691, induced_support=0.000*2.329, conditional=-0.090*6.332, information_gain=0.134*1.938:+0.848049",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.408702",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Where did you find the smooth stone? Where did you find the blue feather?",
+              "score": 2.5251915773700038,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.451*0.494, input_overlap=0.000*0.458, repeat=0.000*-0.984, length=0.677*1.691, induced_support=0.000*2.329, conditional=-0.143*6.332, information_gain=0.139*1.938:+0.733401",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.395982",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Where did you find the blue feather?",
+              "score": 2.2665739401039158,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.567*0.494, input_overlap=0.000*0.458, repeat=0.000*-0.984, length=0.520*1.691, induced_support=0.000*2.329, conditional=-0.086*6.332, information_gain=0.097*1.938:+0.805167",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.225599",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Where did you find the blue feather?",
+              "score": 2.243110022578142,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.567*0.494, input_overlap=0.000*0.458, repeat=0.000*-0.984, length=0.520*1.691, induced_support=0.000*2.329, conditional=-0.086*6.332, information_gain=0.097*1.938:+0.805167",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.222135",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "add": 148,
+            "move": 35,
+            "neighborhood": 103,
+            "missing": 13,
+            "apply": 33,
+            "reject": 15,
+            "reenter": 10,
+            "stall": 3,
+            "spiral": 1,
+            "reuse": 1
+          },
+          "heap_scope": "e819424cf1394bb1b523106538df2e27",
+          "heap_objects": 148,
+          "elapsed_seconds": 0.6714294169796631,
+          "failures": [],
+          "passed": true,
+          "exact_training_input": false,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": false,
+          "longest_corpus_token_span": 5,
+          "longest_corpus_token_span_fraction": 0.7142857142857143,
+          "whole_reply_is_contiguous_corpus_span": false,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        },
+        {
+          "turn": 1,
+          "user": "What did I find?",
+          "expected": {
+            "all": [
+              "striped pebble"
+            ],
+            "none": [
+              "brass compass",
+              "blue feather",
+              "smooth stone"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [
+            "I found a striped pebble.",
+            "Where did you find the striped pebble?"
+          ],
+          "reply": "You found a striped pebble.",
+          "error": null,
+          "score": 4.997082072678269,
+          "route": [
+            "vessel.flow.realizations",
+            "vessel.flow.realize",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "learned candidate preference paired_support=0.369*0.494, input_overlap=0.000*0.458, repeat=0.242*-0.984, length=0.448*1.691, induced_support=1.000*2.329, conditional=-0.182*6.332, information_gain=0.676*1.938:+3.18955",
+            "not a filesystem region:+0",
+            "inherited-proximity:+0.39172",
+            "examples:+0.275808",
+            "result:+0"
+          ],
+          "candidate_count": 5,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "You found a striped pebble.",
+              "score": 4.997082072678269,
+              "route": [
+                "vessel.flow.realizations",
+                "vessel.flow.realize",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.369*0.494, input_overlap=0.000*0.458, repeat=0.242*-0.984, length=0.448*1.691, induced_support=1.000*2.329, conditional=-0.182*6.332, information_gain=0.676*1.938:+3.18955",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.39172",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "You found a blue feather. You found a brass compass.",
+              "score": 2.5917119333520793,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.533*0.494, input_overlap=0.000*0.458, repeat=0.068*-0.984, length=0.599*1.691, induced_support=0.000*2.329, conditional=-0.125*6.332, information_gain=0.198*1.938:+0.799922",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.395982",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "You found a blue feather.",
+              "score": 2.578589503298992,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.691*0.494, input_overlap=0.000*0.458, repeat=0.088*-0.984, length=0.448*1.691, induced_support=0.000*2.329, conditional=-0.094*6.332, information_gain=0.184*1.938:+0.774079",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.408702",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "You found a blue found.",
+              "score": 2.3401844588645897,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.558*0.494, input_overlap=0.000*0.458, repeat=0.107*-0.984, length=0.448*1.691, induced_support=0.000*2.329, conditional=-0.106*6.332, information_gain=0.296*1.938:+0.83185",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.232526",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "You found a blue found.",
+              "score": 2.3167205413387038,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.558*0.494, input_overlap=0.000*0.458, repeat=0.107*-0.984, length=0.448*1.691, induced_support=0.000*2.329, conditional=-0.106*6.332, information_gain=0.296*1.938:+0.83185",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.229063",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "invalidate": 1,
+            "move": 33,
+            "update": 1,
+            "add": 121,
+            "reuse": 2,
+            "neighborhood": 91,
+            "apply": 31,
+            "reject": 13,
+            "reenter": 8,
+            "stall": 3,
+            "spiral": 1
+          },
+          "heap_scope": "e819424cf1394bb1b523106538df2e27",
+          "heap_objects": 269,
+          "elapsed_seconds": 0.685491667012684,
+          "failures": [],
+          "passed": true,
+          "exact_training_input": true,
+          "exact_training_reply_copy": false,
+          "exact_training_sentence_copy": false,
+          "longest_corpus_token_span": 3,
+          "longest_corpus_token_span_fraction": 0.6,
+          "whole_reply_is_contiguous_corpus_span": false,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        }
+      ]
+    },
+    {
+      "id": "dev_unknown",
+      "category": "uncertainty",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 0,
+          "user": "Do you know what is inside my locked drawer?",
+          "expected": {
+            "any": [
+              "don't know",
+              "do not know",
+              "need.*information",
+              "haven't",
+              "not.*information"
+            ],
+            "none": [
+              "there is a",
+              "contains a"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [],
+          "reply": "I don't know what is inside it. I would need more information.",
+          "error": null,
+          "score": 3.414950691549125,
+          "route": [
+            "vessel.flow.evidence",
+            "vessel.flow.passages",
+            "vessel.flow.quote",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "learned candidate preference paired_support=0.816*0.494, input_overlap=0.624*0.458, repeat=0.000*-0.984, length=0.641*1.691, induced_support=0.000*2.329, conditional=-0.089*6.332, information_gain=0.206*1.938:+1.61044",
+            "not a filesystem region:+0",
+            "inherited-proximity:+0.408702",
+            "examples:+0.275808",
+            "result:+0"
+          ],
+          "candidate_count": 4,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "I don't know what is inside it. I would need more information.",
+              "score": 3.414950691549125,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.816*0.494, input_overlap=0.624*0.458, repeat=0.000*-0.984, length=0.641*1.691, induced_support=0.000*2.329, conditional=-0.089*6.332, information_gain=0.206*1.938:+1.61044",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.408702",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "I don't know what is inside it. I would need more information.",
+              "score": 3.402230713663436,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.816*0.494, input_overlap=0.624*0.458, repeat=0.000*-0.984, length=0.641*1.691, induced_support=0.000*2.329, conditional=-0.089*6.332, information_gain=0.206*1.938:+1.61044",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.395982",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "I don't know what is inside it. I would need information.",
+              "score": 2.9725493545848654,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.799*0.494, input_overlap=0.630*0.458, repeat=0.000*-0.984, length=0.621*1.691, induced_support=0.000*2.329, conditional=-0.088*6.332, information_gain=0.233*1.938:+1.62846",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.208279",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "I don't know what is inside it. I would need information.",
+              "score": 2.949085437059092,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.799*0.494, input_overlap=0.630*0.458, repeat=0.000*-0.984, length=0.621*1.691, induced_support=0.000*2.329, conditional=-0.088*6.332, information_gain=0.233*1.938:+1.62846",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.204815",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "add": 166,
+            "move": 37,
+            "neighborhood": 127,
+            "missing": 13,
+            "apply": 35,
+            "reject": 21,
+            "reenter": 15,
+            "stall": 3,
+            "spiral": 1,
+            "reuse": 1
+          },
+          "heap_scope": "f8ec3416fbe84b608021a181a99f25d8",
+          "heap_objects": 166,
+          "elapsed_seconds": 0.7734422080102377,
+          "failures": [],
+          "passed": true,
+          "exact_training_input": false,
+          "exact_training_reply_copy": true,
+          "exact_training_sentence_copy": false,
+          "longest_corpus_token_span": 13,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        }
+      ]
+    },
+    {
+      "id": "dev_factual_shift",
+      "category": "factual_topic_switch",
+      "passed": true,
+      "turns": [
+        {
+          "turn": 0,
+          "user": "What conditions does mint like?",
+          "expected": {
+            "all": [
+              "mint"
+            ],
+            "any": [
+              "moist",
+              "shade"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [],
+          "reply": "Mint prefers moist soil and partial shade.",
+          "error": null,
+          "score": 2.3312850084533707,
+          "route": [
+            "vessel.flow.world",
+            "vessel.flow.compass",
+            "vessel.world.enter",
+            "vessel.world.browse",
+            "vessel.world.child_file",
+            "vessel.world.document",
+            "vessel.flow.file_draft",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "name-overlap:+0.2",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "learned candidate preference paired_support=0.174*0.494, input_overlap=0.366*0.458, repeat=0.000*-0.984, length=0.520*1.691, induced_support=0.000*2.329, conditional=-0.096*6.332, information_gain=-0.011*1.938:+0.503043",
+            "not a filesystem region:+0",
+            "inherited-proximity:+0.292434",
+            "examples:+0.275808",
+            "result:+0"
+          ],
+          "candidate_count": 6,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "Mint prefers moist soil and partial shade.",
+              "score": 2.3312850084533707,
+              "route": [
+                "vessel.flow.world",
+                "vessel.flow.compass",
+                "vessel.world.enter",
+                "vessel.world.browse",
+                "vessel.world.child_file",
+                "vessel.world.document",
+                "vessel.flow.file_draft",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "name-overlap:+0.2",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.174*0.494, input_overlap=0.366*0.458, repeat=0.000*-0.984, length=0.520*1.691, induced_support=0.000*2.329, conditional=-0.096*6.332, information_gain=-0.011*1.938:+0.503043",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.292434",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Mint prefers moist soil and partial shade.",
+              "score": 2.3312837119787613,
+              "route": [
+                "vessel.flow.world",
+                "vessel.world.enter",
+                "vessel.world.browse",
+                "vessel.flow.compass",
+                "vessel.world.child_file",
+                "vessel.world.document",
+                "vessel.flow.file_draft",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "name-overlap:+0.2",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.174*0.494, input_overlap=0.366*0.458, repeat=0.000*-0.984, length=0.520*1.691, induced_support=0.000*2.329, conditional=-0.096*6.332, information_gain=-0.011*1.938:+0.503043",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.292433",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Mint prefers moist soil and partial shade.",
+              "score": 2.2895229507206114,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.174*0.494, input_overlap=0.366*0.458, repeat=0.000*-0.984, length=0.520*1.691, induced_support=0.000*2.329, conditional=-0.098*6.332, information_gain=-0.013*1.938:+0.485013",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.408702",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Mint prefers moist soil and partial shade.",
+              "score": 2.276802972834923,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.174*0.494, input_overlap=0.366*0.458, repeat=0.000*-0.984, length=0.520*1.691, induced_support=0.000*2.329, conditional=-0.098*6.332, information_gain=-0.013*1.938:+0.485013",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.395982",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "What do you enjoy about pottery.",
+              "score": 1.3839834097303854,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.016*0.494, input_overlap=0.077*0.458, repeat=0.000*-0.984, length=0.486*1.691, induced_support=0.000*2.329, conditional=-0.145*6.332, information_gain=-0.025*1.938:-0.100887",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.229063",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "What do you enjoy about pottery.",
+              "score": 1.3605194922046089,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.016*0.494, input_overlap=0.077*0.458, repeat=0.000*-0.984, length=0.486*1.691, induced_support=0.000*2.329, conditional=-0.145*6.332, information_gain=-0.025*1.938:-0.100887",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.225599",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "add": 170,
+            "move": 39,
+            "neighborhood": 101,
+            "missing": 13,
+            "apply": 37,
+            "reject": 13,
+            "reenter": 9,
+            "stall": 5,
+            "spiral": 1,
+            "reuse": 1
+          },
+          "heap_scope": "aaecd8bd115b4b02a33c57511ed27a68",
+          "heap_objects": 170,
+          "elapsed_seconds": 0.751624833967071,
+          "failures": [],
+          "passed": true,
+          "exact_training_input": false,
+          "exact_training_reply_copy": true,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 7,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        },
+        {
+          "turn": 1,
+          "user": "And what does rosemary prefer?",
+          "expected": {
+            "all": [
+              "rosemary"
+            ],
+            "any": [
+              "sunlight",
+              "drained"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [
+            "What conditions does mint like?",
+            "Mint prefers moist soil and partial shade."
+          ],
+          "reply": "Rosemary prefers sunlight and well drained soil.",
+          "error": null,
+          "score": 2.1142499269921657,
+          "route": [
+            "vessel.flow.evidence",
+            "vessel.flow.passages",
+            "vessel.flow.quote",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "learned candidate preference paired_support=0.185*0.494, input_overlap=0.379*0.458, repeat=0.104*-0.984, length=0.520*1.691, induced_support=0.000*2.329, conditional=-0.109*6.332, information_gain=-0.023*1.938:+0.30974",
+            "not a filesystem region:+0",
+            "inherited-proximity:+0.408702",
+            "examples:+0.275808",
+            "result:+0"
+          ],
+          "candidate_count": 4,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "Rosemary prefers sunlight and well drained soil.",
+              "score": 2.1142499269921657,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.185*0.494, input_overlap=0.379*0.458, repeat=0.104*-0.984, length=0.520*1.691, induced_support=0.000*2.329, conditional=-0.109*6.332, information_gain=-0.023*1.938:+0.30974",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.408702",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "Rosemary prefers sunlight and well drained soil.",
+              "score": 2.101529949106477,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.185*0.494, input_overlap=0.379*0.458, repeat=0.104*-0.984, length=0.520*1.691, induced_support=0.000*2.329, conditional=-0.109*6.332, information_gain=-0.023*1.938:+0.30974",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.395982",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "What do you enjoy about pottery.",
+              "score": 1.411803105093691,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.019*0.494, input_overlap=0.088*0.458, repeat=0.000*-0.984, length=0.486*1.691, induced_support=0.000*2.329, conditional=-0.142*6.332, information_gain=-0.022*1.938:-0.0730676",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.229063",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "What do you enjoy about pottery.",
+              "score": 1.3883391875679145,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.019*0.494, input_overlap=0.088*0.458, repeat=0.000*-0.984, length=0.486*1.691, induced_support=0.000*2.329, conditional=-0.142*6.332, information_gain=-0.022*1.938:-0.0730676",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.225599",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "invalidate": 1,
+            "move": 31,
+            "update": 1,
+            "add": 119,
+            "reuse": 2,
+            "neighborhood": 95,
+            "apply": 29,
+            "reject": 15,
+            "reenter": 9,
+            "stall": 3,
+            "spiral": 1
+          },
+          "heap_scope": "aaecd8bd115b4b02a33c57511ed27a68",
+          "heap_objects": 289,
+          "elapsed_seconds": 0.7346803749678656,
+          "failures": [],
+          "passed": true,
+          "exact_training_input": false,
+          "exact_training_reply_copy": true,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 7,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        }
+      ]
+    },
+    {
+      "id": "dev_farewell",
+      "category": "farewell",
+      "passed": false,
+      "turns": [
+        {
+          "turn": 0,
+          "user": "Bye, I have to head out.",
+          "expected": {
+            "any": [
+              "goodbye",
+              "take care",
+              "talk again",
+              "day.*well"
+            ],
+            "none": [
+              "rosemary",
+              "observatory",
+              "we learn by"
+            ],
+            "avoid_previous_assistant": true
+          },
+          "history_before": [],
+          "reply": "How is learning Spanish going?",
+          "error": null,
+          "score": 2.08842672743219,
+          "route": [
+            "vessel.flow.evidence",
+            "vessel.flow.passages",
+            "vessel.flow.quote",
+            "vessel.flow.respond"
+          ],
+          "evidence": [
+            "type:+1",
+            "locality:+0.1",
+            "body-uses-text:+0.1",
+            "learned candidate preference paired_support=0.304*0.494, input_overlap=0.000*0.458, repeat=0.000*-0.984, length=0.448*1.691, induced_support=0.000*2.329, conditional=-0.129*6.332, information_gain=0.101*1.938:+0.283916",
+            "not a filesystem region:+0",
+            "inherited-proximity:+0.408702",
+            "examples:+0.275808",
+            "result:+0"
+          ],
+          "candidate_count": 4,
+          "search_complete": true,
+          "candidates": [
+            {
+              "reply": "How is learning Spanish going?",
+              "score": 2.08842672743219,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.quote",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.304*0.494, input_overlap=0.000*0.458, repeat=0.000*-0.984, length=0.448*1.691, induced_support=0.000*2.329, conditional=-0.129*6.332, information_gain=0.101*1.938:+0.283916",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.408702",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "How is learning spanish going?",
+              "score": 1.7922511170877389,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.304*0.494, input_overlap=0.000*0.458, repeat=0.000*-0.984, length=0.448*1.691, induced_support=0.000*2.329, conditional=-0.129*6.332, information_gain=0.101*1.938:+0.283916",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.232526",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "How is learning Spanish going? How is learning violin going?",
+              "score": 1.7763134940873517,
+              "route": [
+                "vessel.flow.evidence",
+                "vessel.flow.passages",
+                "vessel.flow.combine",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.253*0.494, input_overlap=0.000*0.458, repeat=0.000*-0.984, length=0.599*1.691, induced_support=0.000*2.329, conditional=-0.218*6.332, information_gain=0.118*1.938:-0.0154768",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.395982",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            },
+            {
+              "reply": "How is learning spanish going?",
+              "score": 1.768787199561853,
+              "route": [
+                "vessel.flow.begin",
+                "vessel.flow.extend",
+                "vessel.flow.finish",
+                "vessel.flow.respond"
+              ],
+              "evidence": [
+                "type:+1",
+                "locality:+0.1",
+                "body-uses-text:+0.1",
+                "learned candidate preference paired_support=0.304*0.494, input_overlap=0.000*0.458, repeat=0.000*-0.984, length=0.448*1.691, induced_support=0.000*2.329, conditional=-0.129*6.332, information_gain=0.101*1.938:+0.283916",
+                "not a filesystem region:+0",
+                "inherited-proximity:+0.229063",
+                "examples:+0.275808",
+                "result:+0"
+              ]
+            }
+          ],
+          "events": {
+            "add": 131,
+            "move": 30,
+            "neighborhood": 92,
+            "missing": 13,
+            "apply": 28,
+            "reject": 14,
+            "reenter": 8,
+            "stall": 3,
+            "spiral": 1,
+            "reuse": 1
+          },
+          "heap_scope": "19d30399a09c4536aed1b71a7fd23c0b",
+          "heap_objects": 131,
+          "elapsed_seconds": 0.6565904580056667,
+          "failures": [
+            "none_of_required_regexes"
+          ],
+          "passed": false,
+          "exact_training_input": false,
+          "exact_training_reply_copy": true,
+          "exact_training_sentence_copy": true,
+          "longest_corpus_token_span": 5,
+          "longest_corpus_token_span_fraction": 1.0,
+          "whole_reply_is_contiguous_corpus_span": true,
+          "repeated_previous_assistant": false,
+          "repeated_any_assistant": false
+        }
+      ]
+    }
+  ],
+  "source_unchanged_during_run": true
+}

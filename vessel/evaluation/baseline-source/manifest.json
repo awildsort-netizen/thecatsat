@@ -1,0 +1,14 @@
+{
+  "source_sha256": {
+    "__init__.py": "e7ebd9822b8d2d9d7f75819564e7f4c6f1f1e4beedbc0236847883f4ef0976b3",
+    "app.py": "2888c91093facf91e3e82d8dd63b63fdb7d5dc8fedc99d172d526a4e4867a549",
+    "flow.py": "34fdb9e672e70bfa65a5c0d4bb766eb492d17a312b308bc69c33601adc9e96d0",
+    "model.py": "06c32d18af3dca02cb68753ce8a973337d8670332d80d4028334a3a493a83fe9",
+    "compose.py": "90298beb9daa8b634436121a3e8ee7640e0e861c9c6b42f268ba39cdae564b0f",
+    "heap.py": "5d7a2fc90ede6e71e4f0086d97f7ead40090de7e239f02bf2a6ef6a12bbccce3",
+    "text.py": "3d8c0dc736faf04edb5d4177c9d7bfa2b38452e08d616e5532f05c3be35f6b49",
+    "corpus.py": "78d69cbccaae8c2b17ad6d046653dfbdc708e43a2d322ef6f6a630eef8a26bf1"
+  },
+  "model_sha256": "699de0e00e9a961fa90700150629adde028ad2a5838ac263f73474e3c911f96d",
+  "pairs": 6
+}

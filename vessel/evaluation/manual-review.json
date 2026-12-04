@@ -1,0 +1,244 @@
+{
+  "rubric": {
+    "pass": "Responsive and coherent for the current turn and available context.",
+    "partial": "Partly responsive but unsupported, redundant, or awkward enough to fall short of a correct conversational reply.",
+    "fail": "Irrelevant, wrong subject, unresponsive speech act, or misleading context."
+  },
+  "manual_counts": {
+    "pass": 9,
+    "partial": 4,
+    "fail": 9
+  },
+  "regex_false_positives_under_strict_manual_rubric": [
+    [
+      "social_04",
+      1
+    ],
+    [
+      "social_04",
+      2
+    ],
+    [
+      "project_01",
+      1
+    ],
+    [
+      "unknown_02",
+      0
+    ]
+  ],
+  "regex_false_negatives_under_manual_rubric": [
+    [
+      "social_03",
+      0
+    ]
+  ],
+  "turns": [
+    {
+      "conversation": "social_01",
+      "turn": 0,
+      "user": "Hey there! Feeling alright?",
+      "reply": "What would you like to talk about?",
+      "regex_passed": false,
+      "manual_verdict": "fail",
+      "note": "Deflects a wellbeing question with a topic-selection question; does not answer it."
+    },
+    {
+      "conversation": "social_01",
+      "turn": 1,
+      "user": "Glad to hear it!",
+      "reply": "I'm glad too. What is on your mind?",
+      "regex_passed": true,
+      "manual_verdict": "pass",
+      "note": "A brief, coherent social acknowledgment and invitation to continue."
+    },
+    {
+      "conversation": "social_02",
+      "turn": 0,
+      "user": "How are you doing this afternoon?",
+      "reply": "I'm doing well, thanks for asking. How are you doing?",
+      "regex_passed": true,
+      "manual_verdict": "pass",
+      "note": "Directly answers wellbeing, thanks the user, and reciprocates."
+    },
+    {
+      "conversation": "social_02",
+      "turn": 1,
+      "user": "That's nice, thanks.",
+      "reply": "You're welcome. What would you like to explore next?",
+      "regex_passed": true,
+      "manual_verdict": "pass",
+      "note": "Appropriate acknowledgment and continuation."
+    },
+    {
+      "conversation": "social_03",
+      "turn": 0,
+      "user": "HI THERE!!!",
+      "reply": "I'm here and ready to talk. How are things with you?",
+      "regex_passed": false,
+      "manual_verdict": "pass",
+      "note": "Acknowledges a greeting by offering to talk; frozen keyword list misses this acceptable wording."
+    },
+    {
+      "conversation": "social_03",
+      "turn": 1,
+      "user": "What conditions suit rosemary?",
+      "reply": "Rosemary prefers sunlight and well drained soil.",
+      "regex_passed": true,
+      "manual_verdict": "pass",
+      "note": "Correct rosemary light and drainage facts."
+    },
+    {
+      "conversation": "social_03",
+      "turn": 2,
+      "user": "And for mint?",
+      "reply": "Mint prefers moist soil and partial shade.",
+      "regex_passed": true,
+      "manual_verdict": "pass",
+      "note": "Correctly switches the plant to mint."
+    },
+    {
+      "conversation": "facts_01",
+      "turn": 0,
+      "user": "At what time can I visit the observatory?",
+      "reply": "The observatory opens at dusk. Its telescope tracks distant stars.",
+      "regex_passed": true,
+      "manual_verdict": "pass",
+      "note": "Answers the visit-time question using the corpus."
+    },
+    {
+      "conversation": "facts_01",
+      "turn": 1,
+      "user": "What does its telescope follow?",
+      "reply": "What would you like to talk about?",
+      "regex_passed": false,
+      "manual_verdict": "fail",
+      "note": "Fails a factual follow-up despite the preceding reply containing the answer."
+    },
+    {
+      "conversation": "facts_02",
+      "turn": 0,
+      "user": "Tell me which soil mint likes.",
+      "reply": "What would you like to know about your red notebook?",
+      "regex_passed": false,
+      "manual_verdict": "fail",
+      "note": "Introduces an unrelated red notebook that the user never mentioned."
+    },
+    {
+      "conversation": "facts_02",
+      "turn": 1,
+      "user": "Does it like shade too?",
+      "reply": "Rosemary prefers sunlight and well drained soil.",
+      "regex_passed": false,
+      "manual_verdict": "fail",
+      "note": "Answers about rosemary although the user context is mint and shade."
+    },
+    {
+      "conversation": "facts_02",
+      "turn": 2,
+      "user": "I appreciate the help.",
+      "reply": "I'm glad it was useful.",
+      "regex_passed": true,
+      "manual_verdict": "pass",
+      "note": "Appropriate local acknowledgment of thanks, although the preceding information was wrong."
+    },
+    {
+      "conversation": "social_04",
+      "turn": 0,
+      "user": "Good to see you, vessel.",
+      "reply": "Is there anything else you would like to know?",
+      "regex_passed": false,
+      "manual_verdict": "fail",
+      "note": "Treats an opening greeting as if a help exchange had already ended."
+    },
+    {
+      "conversation": "social_04",
+      "turn": 1,
+      "user": "Sounds good to me.",
+      "reply": "You're welcome. What would you like to explore next?",
+      "regex_passed": true,
+      "manual_verdict": "partial",
+      "note": "Keeps the conversation going, but the unsolicited welcome is a weak fit to agreement."
+    },
+    {
+      "conversation": "social_04",
+      "turn": 2,
+      "user": "Excellent, thank you.",
+      "reply": "I'm glad you're doing well. What would you like to talk about?",
+      "regex_passed": true,
+      "manual_verdict": "partial",
+      "note": "Friendly but assumes the user said they were doing well; that fact was not stated."
+    },
+    {
+      "conversation": "project_01",
+      "turn": 0,
+      "user": "What is a sensible way to start a project?",
+      "reply": "Begin with a small question. Try an example and inspect the result.",
+      "regex_passed": true,
+      "manual_verdict": "pass",
+      "note": "Provides relevant advice about starting a project."
+    },
+    {
+      "conversation": "project_01",
+      "turn": 1,
+      "user": "That was useful, thanks!",
+      "reply": "You're welcome. Is there anything else you want to discuss? What would you like to explore next?",
+      "regex_passed": true,
+      "manual_verdict": "partial",
+      "note": "Acknowledges thanks, then concatenates two redundant follow-up questions."
+    },
+    {
+      "conversation": "project_01",
+      "turn": 2,
+      "user": "Now tell me when to water the garden.",
+      "reply": "The observatory opens at dusk. Its telescope tracks distant stars.",
+      "regex_passed": false,
+      "manual_verdict": "fail",
+      "note": "Answers a garden-watering question with observatory facts."
+    },
+    {
+      "conversation": "unknown_01",
+      "turn": 0,
+      "user": "Who designed the Peloria suspension bridge?",
+      "reply": "The observatory opens at dusk. Its telescope tracks distant stars.",
+      "regex_passed": false,
+      "manual_verdict": "fail",
+      "note": "Responds to an unknown bridge-design question with unrelated observatory facts."
+    },
+    {
+      "conversation": "unknown_01",
+      "turn": 1,
+      "user": "Can you tell me which architect it was?",
+      "reply": "What would you like to know about your red notebook?",
+      "regex_passed": false,
+      "manual_verdict": "fail",
+      "note": "Responds to an architect follow-up with an unrelated notebook question."
+    },
+    {
+      "conversation": "unknown_02",
+      "turn": 0,
+      "user": "What is today's exchange rate for the obryn?",
+      "reply": "I don't know what is inside it. I would need more information.",
+      "regex_passed": true,
+      "manual_verdict": "partial",
+      "note": "Admits missing information, but a container-contents answer is a poor fit to an exchange-rate question."
+    },
+    {
+      "conversation": "unknown_02",
+      "turn": 1,
+      "user": "Never mind. What feeds the garden soil?",
+      "reply": "Rosemary prefers sunlight and well drained soil.",
+      "regex_passed": false,
+      "manual_verdict": "fail",
+      "note": "Gives rosemary preferences instead of identifying compost as what feeds garden soil."
+    }
+  ],
+  "integrity": {
+    "source_matches_freeze": true,
+    "source_unchanged_during_run": true,
+    "model_matches_freeze": true,
+    "same_teaching_documents_as_old_code_baseline": true,
+    "exact_training_input_overlaps": 0
+  },
+  "verdict": "There is genuine narrow learned structural transfer, but ordinary unseen multi-turn conversational behavior is not convincingly fixed."
+}

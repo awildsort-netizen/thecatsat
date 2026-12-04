@@ -1,0 +1,16 @@
+{"source":"\"cedar\"","value":"cedar"}
+{"source":"\"pine\"","value":"pine"}
+{"source":"\"blue night\"","value":"blue night"}
+{"source":"9","value":9}
+{"source":"-4","value":-4}
+{"source":"true","value":true}
+{"source":"false","value":false}
+{"source":"null","value":null}
+{"source":"[]","value":[]}
+{"source":"[9]","value":[9]}
+{"source":"[9,-4]","value":[9,-4]}
+{"source":"[\"cedar\",true,null]","value":["cedar",true,null]}
+{"source":"{}","value":{}}
+{"source":"{\"cedar\":9}","value":{"cedar":9}}
+{"source":"{\"cedar\":9,\"pine\":-4}","value":{"cedar":9,"pine":-4}}
+{"source":"{\"pine\":false}","value":{"pine":false}}

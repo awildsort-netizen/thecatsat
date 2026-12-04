@@ -1,0 +1,540 @@
+"""Bounded, execution-guided composition of ordinary annotated Python callables.
+
+Functions must be pure and trusted. Re-entry is ordinary dataflow: a new value
+can feed a function already in its ancestry. Only repeated *states* are stalled.
+"""
+from __future__ import annotations
+
+import ast
+from dataclasses import dataclass, fields, is_dataclass
+from difflib import SequenceMatcher
+import inspect
+import heapq
+import math
+import re
+import textwrap
+import types
+from typing import Any, Union, get_args, get_origin, get_type_hints
+
+from .heap import Heap, Handle
+
+
+class Missing(RuntimeError):
+    """No executable composition satisfies the requested signature."""
+
+
+class Ambiguous(RuntimeError):
+    """Distinct results have indistinguishable evidence."""
+
+
+class Stalled(Missing):
+    """Re-entry repeated a state without reaching the goal."""
+
+
+class Exhausted(Missing):
+    """A search budget was reached; satisfiability remains unknown."""
+
+
+def terms(name):
+    return set(re.findall(r"[a-z]+", re.sub(r"([a-z])([A-Z])", r"\1_\2", name).lower()))
+
+
+def compatible(value, annotation):
+    if annotation is Any:
+        return True
+    if annotation is None:
+        annotation = type(None)
+    origin = get_origin(annotation)
+    if origin in (Union, types.UnionType):
+        return any(compatible(value, t) for t in get_args(annotation))
+    if origin in (list, tuple, dict, set):
+        if not isinstance(value, origin):
+            return False
+        args = get_args(annotation)
+        if not args:
+            return True
+        if origin is dict:
+            return all(compatible(k, args[0]) and compatible(v, args[1]) for k, v in value.items())
+        if origin is tuple and len(args) > 1 and args[1] is not Ellipsis:
+            return len(value) == len(args) and all(compatible(v, t) for v, t in zip(value, args))
+        return all(compatible(v, args[0]) for v in value)
+    try:
+        # bool is not a suitable numeric configuration value just because Python
+        # makes it a subclass of int.
+        return isinstance(value, annotation) and not (annotation in (int, float) and isinstance(value, bool))
+    except TypeError:
+        return False
+
+
+def type_fits(produced, wanted):
+    if wanted is Any or produced == wanted:
+        return True
+    if get_origin(wanted) in (Union, types.UnionType):
+        return any(type_fits(produced, t) for t in get_args(wanted))
+    if get_origin(produced) in (Union, types.UnionType):
+        return any(type_fits(t, wanted) for t in get_args(produced))
+    try:
+        return issubclass(produced, wanted)
+    except TypeError:
+        return False
+
+
+def fingerprint(value):
+    """Stable structural identity, including objects with nested collections."""
+    if is_dataclass(value) and not isinstance(value, type):
+        return (type(value).__qualname__, tuple((f.name, fingerprint(getattr(value, f.name))) for f in fields(value)))
+    if isinstance(value, dict):
+        return ("dict", tuple(sorted((repr(k), fingerprint(v)) for k, v in value.items())))
+    if isinstance(value, (list, tuple)):
+        return (type(value).__name__, tuple(map(fingerprint, value)))
+    if isinstance(value, (set, frozenset)):
+        return (type(value).__name__, tuple(sorted(map(repr, value))))
+    return (type(value).__qualname__, repr(value))
+
+
+@dataclass(frozen=True)
+class Evidence:
+    score: float
+    reason: str
+
+
+@dataclass(frozen=True)
+class Fit:
+    """Extension interface: any discovered (Fit) -> Evidence function is a scorer."""
+    value: Any
+    parameter: str
+    function: Any
+    context: dict
+    route: tuple[str, ...]
+
+
+class _ObservedContext(dict):
+    """Scorer reads become implicit heap dependencies of the scored result."""
+    def __init__(self, values):
+        super().__init__(values)
+        self.reads = set()
+
+    def __getitem__(self, key):
+        self.reads.add(key)
+        return super().__getitem__(key)
+
+    def get(self, key, default=None):
+        self.reads.add(key)
+        return super().get(key, default)
+
+    def __contains__(self, key):
+        self.reads.add(key)
+        return super().__contains__(key)
+
+    def __iter__(self):
+        self.reads.update(super().keys())
+        return super().__iter__()
+
+    def items(self):
+        self.reads.update(super().keys())
+        return super().items()
+
+    def values(self):
+        self.reads.update(super().keys())
+        return super().values()
+
+    def keys(self):
+        self.reads.update(super().keys())
+        return super().keys()
+
+
+@dataclass(frozen=True)
+class Example:
+    target: Any
+    inputs: dict
+    output: Any
+
+
+@dataclass
+class Function:
+    call: Any
+    hints: dict
+    parameters: tuple
+    uses: dict
+
+    @property
+    def key(self):
+        return self.call.__module__ + "." + self.call.__qualname__
+
+    @property
+    def name(self):
+        return self.call.__name__
+
+
+@dataclass
+class Candidate:
+    value: Any
+    score: float
+    route: tuple[str, ...]
+    evidence: tuple[str, ...]
+    node: int
+    revision: int = 0
+
+
+@dataclass
+class Search:
+    candidates: list[Candidate]
+    events: list[dict]
+    heap: Heap
+    complete: bool
+
+    @property
+    def nodes(self):
+        return self.heap.nodes
+
+    def choose(self, tolerance=1e-9):
+        if any(not self.nodes[c.node].active or self.nodes[c.node].revision != c.revision for c in self.candidates):
+            raise Missing("Search results were invalidated by a heap update; explore the current heap again")
+        if not self.candidates:
+            rejects = [e for e in self.events if e["kind"] == "reject"]
+            detail = "; ".join(e["reason"] for e in rejects[-3:])
+            if not self.complete:
+                raise Exhausted("Search budget exhausted before a result. " + detail)
+            if any(e["kind"] == "stall" for e in self.events):
+                raise Stalled("Composition stalled: re-entry repeated a state. " + detail)
+            missing = [e for e in self.events if e["kind"] == "missing"]
+            raise Missing("No composition: " + "; ".join(e["reason"] for e in missing[-5:]) + ". " + detail)
+        best = self.candidates[0]
+        for other in self.candidates[1:]:
+            if best.score - other.score > tolerance:
+                break
+            if fingerprint(best.value) != fingerprint(other.value):
+                raise Ambiguous(f"Equal evidence for {best.route} and {other.route}; supply an example or scorer")
+        return best
+
+    def explain(self):
+        def label(key):
+            return key.rsplit(".", 1)[-1]
+        return {
+            "complete": self.complete,
+            "scope": self.heap.scope,
+            "candidates": [{"value": repr(c.value), "score": round(c.score, 5),
+                            "route": [label(k) for k in c.route], "evidence": list(c.evidence)}
+                           for c in self.candidates],
+            "events": self.events,
+            "heap": self.heap.snapshot(),
+        }
+
+
+def describe(fn):
+    hints = get_type_hints(fn)
+    parameters = tuple(inspect.signature(fn).parameters.values())
+    if "return" not in hints or any(p.name not in hints for p in parameters):
+        raise TypeError(f"{fn.__name__} needs annotations for every parameter and its return value")
+    if any(p.kind in (p.VAR_POSITIONAL, p.VAR_KEYWORD, p.POSITIONAL_ONLY) for p in parameters):
+        raise TypeError(f"{fn.__name__}: only named, fixed parameters are supported")
+    uses = {p.name: set() for p in parameters}
+    try:
+        tree = ast.parse(textwrap.dedent(inspect.getsource(fn)))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id in uses:
+                uses[node.value.id].add(node.attr)
+    except (OSError, TypeError, IndentationError, SyntaxError):
+        pass  # Dynamic functions still have type, execution and example evidence.
+    return Function(fn, hints, parameters, uses)
+
+
+def _combinations(pools, limit):
+    """Top-k Cartesian tuples without allocating width ** arity products."""
+    if not pools:
+        yield ()
+        return
+    start = (0,) * len(pools)
+    heap = [(-sum(pool[0][0] for pool in pools), start)]
+    seen = {start}
+    for _ in range(limit):
+        if not heap:
+            break
+        _, indices = heapq.heappop(heap)
+        yield tuple(pool[i] for pool, i in zip(pools, indices))
+        for axis, pool in enumerate(pools):
+            next_indices = list(indices)
+            next_indices[axis] += 1
+            key = tuple(next_indices)
+            if next_indices[axis] < len(pool) and key not in seen:
+                seen.add(key)
+                heapq.heappush(heap, (-sum(p[i][0] for p, i in zip(pools, key)), key))
+
+
+class Composer:
+    def __init__(self, *modules, width=5, max_depth=8, max_calls=2000):
+        self.functions = []
+        self.classes = []
+        self.constants = {}
+        self.scorers = []
+        self.preferences = {}
+        self.width, self.max_depth, self.max_calls = width, max_depth, max_calls
+        if min(width, max_depth, max_calls) < 1:
+            raise ValueError("Search budgets must be positive")
+        for module in modules:
+            self.discover(module)
+
+    def discover(self, module):
+        """Scan a module/namespace; no decorators, provider lists or factories."""
+        namespace = vars(module)
+        owner = namespace.get("__name__")
+        known = {f.call for f in self.functions}
+        for name, value in sorted(namespace.items()):
+            if name.startswith("_"):
+                continue
+            if inspect.isfunction(value) and (owner is None or value.__module__ == owner):
+                if value in known:
+                    continue
+                function = describe(value)
+                if function.hints["return"] is Evidence:
+                    if len(function.parameters) != 1 or function.hints[function.parameters[0].name] is not Fit:
+                        raise TypeError("Scorers must have signature (Fit) -> Evidence")
+                    self.scorers.append(value)
+                else:
+                    self.functions.append(function)
+                known.add(value)
+            elif inspect.isclass(value) and is_dataclass(value) and (owner is None or value.__module__ == owner):
+                if value not in self.classes:
+                    self.classes.append(value)
+            elif isinstance(value, (str, int, float)) and not isinstance(value, bool):
+                self.constants[name.lower()] = value
+        return self
+
+    def _functions(self, target):
+        functions = list(self.functions)
+        goal = None
+        classes = list(self.classes)
+        if inspect.isclass(target) and is_dataclass(target) and target not in classes:
+            classes.append(target)
+        # Automatically construct data objects whose type has no computational
+        # provider. Do not bypass a producer's invariants with a raw constructor.
+        for cls in classes:
+            if not any(f.hints["return"] == cls for f in functions):
+                functions.append(Function(cls, get_type_hints(cls) | {"return": cls},
+                                          tuple(inspect.signature(cls).parameters.values()), {}))
+        if inspect.isfunction(target):
+            goal = target
+            if not any(f.call is target for f in functions):
+                functions.append(describe(target))
+            wanted = get_type_hints(target)["return"]
+        else:
+            wanted = target
+        # Backward type closure removes irrelevant operations, without selecting
+        # a route. Cycles remain in the relevant subgraph.
+        needed = [wanted]
+        relevant = []
+        changed = True
+        while changed:
+            changed = False
+            for f in functions:
+                if f not in relevant and (f.call is goal or any(type_fits(f.hints["return"], t) for t in needed)):
+                    relevant.append(f)
+                    needed.extend(f.hints[p.name] for p in f.parameters)
+                    changed = True
+        return relevant, wanted, goal
+
+    def explore(self, target, context=None, *, heap=None, rank=None, stop=None):
+        """Enumerate bounded alternatives. stop(value) makes search lazy at a goal.
+
+        rank is an optional result score; argument scorers are discovered from
+        the same modules as providers. No global best-first claim is made.
+        """
+        heap = heap if heap is not None else Heap()
+        event_start = len(heap.events)
+        for name, value in (dict(self.constants) | dict(context or {})).items():
+            heap.provide(name, value)
+        context = heap.context()
+        functions, wanted, goal = self._functions(target)
+        nodes, events, candidates = heap.nodes, heap.events, []
+        seen_calls, seen_nodes, defaults = heap.calls, {}, heap.defaults
+        def finish(complete):
+            candidates.sort(key=lambda c: (-c.score, c.route))
+            return Search(candidates, events[event_start:], heap, complete)
+        for i, node in enumerate(nodes):
+            is_goal = node.producer == (goal.__module__ + "." + goal.__qualname__) if goal else compatible(node.value, wanted)
+            if node.active and is_goal:
+                candidates.append(Candidate(node.value, node.score + (rank(node.value) if rank else 0),
+                                            node.route, node.evidence, i, node.revision))
+                events.append({"kind": "reuse", "object": i, "reason": "existing goal"})
+                if stop and stop(node.value):
+                    events.append({"kind": "stop", "reason": "existing heap object satisfies goal predicate"})
+                    return finish(False)
+        calls, complete, depth_limited = 0, True, False
+        for wave in range(1, self.max_depth + 1):
+            snapshot = [(i, node) for i, node in enumerate(nodes) if node.active]
+            added = 0
+            for f in functions:
+                if inspect.isclass(f.call) and any(compatible(value, f.call) for value in context.values()):
+                    continue
+                pools = []
+                for p in f.parameters:
+                    options = []
+                    for i, node in snapshot:
+                        if node.producer.startswith("@default:"):
+                            continue
+                        if compatible(node.value, f.hints[p.name]):
+                            reasons = ["type:+1"]
+                            scoring_dependencies = set()
+                            score = 1.0
+                            overlap = terms(node.name) & terms(p.name)
+                            if node.name.lower() == p.name.lower():
+                                score += 1
+                                reasons.append("name:+1")
+                            elif overlap:
+                                score += .2 * len(overlap)
+                                reasons.append(f"name-overlap:+{.2 * len(overlap):g}")
+                            if node.route and node.route[-1].rsplit(".", 1)[0] == f.key.rsplit(".", 1)[0]:
+                                score += .1
+                                reasons.append("locality:+0.1")
+                            for attr in f.uses.get(p.name, ()):
+                                if hasattr(node.value, attr):
+                                    score += .1
+                                    reasons.append(f"body-uses-{attr}:+0.1")
+                                else:
+                                    score -= 1
+                                    reasons.append(f"body-missing-{attr}:-1")
+                            for scorer in self.scorers:
+                                observed = _ObservedContext(context)
+                                evidence = scorer(Fit(node.value, p.name, f.call, observed, node.route))
+                                scoring_dependencies.update(heap.bindings[name].index for name in observed.reads if name in heap.bindings)
+                                if not math.isfinite(evidence.score):
+                                    raise ValueError("Scorers must return finite scores")
+                                score += evidence.score
+                                reasons.append(evidence.reason + f":{evidence.score:+g}")
+                            options.append((score + node.score * .15, i, tuple(reasons), tuple(sorted(scoring_dependencies))))
+                    if p.default is not p.empty:
+                        # A default is evidence, not mandatory wiring.
+                        default_key = (f.key, p.name)
+                        if default_key not in defaults:
+                            defaults[default_key] = heap.add(p.name, p.default, producer="@default:" + f.key).index
+                        index = defaults[default_key]
+                        options.append((1.5, index, ("default:+1.5",), ()))
+                    options.sort(key=lambda x: (-x[0], x[1]))
+                    selected = options[:self.width]
+                    # Reserve one beam slot for the frontier: old, high-scoring
+                    # states must not starve productive recurrence indefinitely.
+                    if options:
+                        frontier = max(options, key=lambda x: nodes[x[1]].depth)
+                        if frontier not in selected:
+                            selected[-1] = frontier
+                    pools.append(selected)
+                    if not options:
+                        event = {"kind": "missing", "function": f.name,
+                                 "reason": f"{f.name}.{p.name}: {f.hints[p.name]}"}
+                        if event not in events:
+                            events.append(event)
+                if any(not pool for pool in pools):
+                    continue
+                # Enumerate and rank the Cartesian beam, rather than taking its
+                # lexicographic prefix (which would starve later arguments).
+                for combination in _combinations(pools, self.width ** 2):
+                    ids = tuple(x[1] for x in combination)
+                    score_ids = tuple(sorted(set(i for x in combination for i in x[3])))
+                    dependencies = tuple(dict.fromkeys(ids + score_ids))
+                    key = (f.key, id(f.call), tuple((i, nodes[i].revision) for i in dependencies))
+                    if key in seen_calls:
+                        continue
+                    parents = [nodes[i] for i in ids]
+                    depth = 1 + max((n.depth for n in parents), default=0)
+                    if depth > self.max_depth:
+                        depth_limited = True
+                        events.append({"kind": "budget", "reason": "derivation depth bound reached", "function": f.name})
+                        continue
+                    if calls >= self.max_calls:
+                        complete = False
+                        break
+                    calls += 1
+                    seen_calls.add(key)
+                    arguments = {p.name: n.value for p, n in zip(f.parameters, parents)}
+                    route = tuple(dict.fromkeys(k for n in parents for k in n.route)) + (f.key,)
+                    reentry = any(f.key in n.route for n in parents)
+                    try:
+                        value = f.call(**arguments)
+                        if not compatible(value, f.hints["return"]):
+                            raise TypeError("return value violates annotation")
+                    except Exception as exc:
+                        events.append({"kind": "reject", "function": f.name,
+                                       "reason": f"{type(exc).__name__}: {exc}", "depth": depth})
+                        continue
+                    value_key = fingerprint(value)
+                    ancestors, pending = set(), list(dependencies)
+                    while pending:
+                        i = pending.pop()
+                        if i not in ancestors:
+                            ancestors.add(i)
+                            pending.extend(nodes[i].parents)
+                    repeated = any(fingerprint(nodes[i].value) == value_key for i in ancestors)
+                    is_goal = (f.call is goal if goal else compatible(value, wanted))
+                    if repeated and not is_goal:
+                        reused = next((i for i in ids if nodes[i].value is value), None)
+                        if reused is not None:
+                            heap.reuse(Handle(heap.scope, reused))
+                        events.append({"kind": "stall", "function": f.name, "depth": depth,
+                                       "reason": "unchanged or previously visited ancestor state"})
+                        continue
+                    if reentry:
+                        events.append({"kind": "reenter", "function": f.name, "depth": depth,
+                                       "state": repr(value)[:240]})
+                    score = sum(x[0] for x in combination) / max(1, len(combination))
+                    credit = self.preferences.get(f.key, 0)
+                    score += credit - .02 * depth
+                    evidence = tuple(r for x in combination for r in x[2]) + (f"examples:{credit:+g}",)
+                    identity = (f.key, value_key)
+                    if seen_nodes.get(identity, 0) >= self.width:
+                        continue
+                    seen_nodes[identity] = seen_nodes.get(identity, 0) + 1
+                    index = heap.add(f.name, value, score=score, route=route, depth=depth,
+                                     parents=dependencies, evidence=evidence, producer=f.key).index
+                    events.append({"kind": "apply", "function": f.name, "output": index,
+                                   "arguments": {p.name: i for p, i in zip(f.parameters, ids)},
+                                   "score_dependencies": list(score_ids),
+                                   "score": round(score, 5), "depth": depth, "reentry": reentry,
+                                   "evidence": list(evidence)})
+                    added += 1
+                    if is_goal:
+                        quality = rank(value) if rank else 0.0
+                        if not math.isfinite(quality):
+                            raise ValueError("Result score must be finite")
+                        candidates.append(Candidate(value, score + quality, route, evidence + (f"result:{quality:+g}",), index))
+                        if stop and stop(value):
+                            events.append({"kind": "stop", "reason": "goal predicate satisfied", "depth": depth})
+                            return finish(False)
+                if not complete:
+                    break
+            if not complete or not added:
+                break
+        else:
+            complete = False
+            events.append({"kind": "budget", "reason": "depth bound reached"})
+        return finish(complete and not depth_limited)
+
+    def solve(self, target, context=None, **kwargs):
+        return self.explore(target, context, **kwargs).choose().value
+
+    def learn(self, examples):
+        """Replay executable examples; successful ancestry earns route credit.
+
+        Keep the best credit for each function per example to avoid rewarding
+        redundant routes. Examples shape future search, not an answer lookup.
+        """
+        report = []
+        for example in examples:
+            search = self.explore(example.target, example.inputs)
+            credits = {}
+            successes = 0
+            for candidate in search.candidates:
+                exact = fingerprint(candidate.value) == fingerprint(example.output)
+                if isinstance(candidate.value, str) and isinstance(example.output, str):
+                    similarity = SequenceMatcher(None, candidate.value, example.output).ratio()
+                else:
+                    similarity = float(exact)
+                reward = 2 * similarity - 1
+                if reward > 0:
+                    reward /= max(1, len(set(candidate.route)))
+                successes += exact
+                for key in set(candidate.route):
+                    credits[key] = max(credits.get(key, -1), reward)
+            for key, credit in credits.items():
+                self.preferences[key] = self.preferences.get(key, 0) + credit
+            report.append({"candidates": len(search.candidates), "exact": successes, "credit": credits})
+        return report

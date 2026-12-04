@@ -1,0 +1,30 @@
+{
+  "sources": {
+    "__init__.py": "e7ebd9822b8d2d9d7f75819564e7f4c6f1f1e4beedbc0236847883f4ef0976b3",
+    "__main__.py": "b7955a62e0efca2c04ffc4ced846bf4f6fb0be99d7794ce0fce8e3614403ec3f",
+    "app.py": "a8816a7e5aa5458e8ab000eb8428becd171fde1aeb02e5f0da2fa10c4b5cf002",
+    "compose.py": "2114f7b4dc4db33c137eb8ef0444af988db35f53ae4b122a02bc1d801221c59a",
+    "corpus.py": "78d69cbccaae8c2b17ad6d046653dfbdc708e43a2d322ef6f6a630eef8a26bf1",
+    "demo.py": "ddfd6f9ee284032bb48d632d4ce6a109b5e973ae728719434eb9ec4ace3e608c",
+    "examples.py": "63cbed20c3539cefd8d08512e1432c2391701fc2797d1305750f9ad55fbc3f16",
+    "flow.py": "2af9b72c97e064f2878e01fc73aee28e0f58bb85a25750f087032cdb14881021",
+    "heap.py": "73850423f7a85334d0a2eefc7acc4328cc646857bc9d150be862d6be68973cb7",
+    "induce.py": "35441f82af3af4ba3860befaa107ec9f9a5b2c2c39b98c37d353a88d8d924d95",
+    "language.py": "b55b3395eaf8f7f90fc89584a3e683a89bf00926e3640541d96d7dd200f9d367",
+    "learning.py": "5a3d54effc76b2b2d70de7ebed10d2d79db7ebbbc33f15195ba50efad14c0f82",
+    "model.py": "f2c63f2789f573cac5bfc2d2e0ed01a4657e0ecc2d71421a85b8c0e5df14d838",
+    "rank.py": "540d60ca98bd0122f0326405a28485fb426306c07a71a0e9574d1e5a96703568",
+    "text.py": "295ff7617b3bc5a1a9df1d8e64d5b605459a4ce5ef734d57d13b43fae6710506",
+    "world.py": "81357e04238df5fa75b6bc0ee5db06d0f3e364a89561665a123c123ce9076eb1"
+  },
+  "training_documents": {
+    "conversations.jsonl": "85954d6417b7d02218cf8b2ab9490e28e20eca9592a3e84de756958fe574e4f5",
+    "dialogue.jsonl": "1bba5bed3630785e716a2a88ae585a16bfbd821588274954f29723a9fa200b7b",
+    "garden.txt": "5b3b831859443236fecea34eddca3cb619dd062280c340a177f4eee75be61335"
+  },
+  "model_sha256": "bfabfe511a67f222e665e5712011cee8db853560147ba788e24d12b7e91ba8a1",
+  "pairs": 61,
+  "rules": 7,
+  "replays_with_exact_candidate": 59,
+  "status": "source/data candidate freeze; independent evaluation pending"
+}
