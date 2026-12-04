@@ -1,55 +1,77 @@
-# Recorded walkthrough
+# One prompt, one journey
 
-Regenerate with `python3 -m vessel.demo` from the repository root.
+Prompt: `how often does halley return`, asked of a machine trained on
+`samples/` with the sample world as its only root. Raw data: 
+[trace.json](trace.json) (regenerate with
+`python3 -m vessel chat "how often does halley return" --trace vessel/run/trace.json`).
 
-Prompt: **What soil does rosemary prefer?**
+Reply: **"Halley's comet returns about every seventy six years."**
 
-| Candidate composition | Score | Response |
-| --- | ---: | --- |
-| evidence → passages → quote → respond | 2.28754 | Rosemary prefers sunlight and well drained soil. |
-| evidence → passages → combine → respond | 2.27482 | Rosemary prefers sunlight and well drained soil. |
-| begin → extend → finish → respond | 1.41915 | What do you enjoy about pottery. |
-| begin → extend → finish → respond | 1.39569 | What do you enjoy about pottery. |
+Counters: 33 calls, 544 candidate considerations (widest single horizon: 10),
+12 rejections, 23 products, 21 rounds.
 
-Selected: **Rosemary prefers sunlight and well drained soil.**
+## Initial neighborhood
 
-This is the highest-scoring candidate under the learned preference model and generic binding evidence. The terms below record the actual feature values and learned coefficients; the table records competing outputs, including poor ones.
+The conversation heap opens with three entities: `model#0` (learned
+transitions, affinities, credit), `world#1` (the permitted root), and
+`prompt#2`. The first round's agenda, ordered by promise:
 
-Winner's argument and route evidence:
+| capability | promise | why |
+|---|---|---|
+| `tokenize` | 6.735 | one hop from material/draft routes, prompt right here |
+| `gates` | 4.475 | opens the world, but three hops of terrain from a Reply |
 
-- `type:+1`
-- `locality:+0.1`
-- `body-uses-text:+0.1`
-- `learned candidate preference paired_support=0.185*0.494, input_overlap=0.379*0.458, repeat=0.000*-0.984, length=0.520*1.691, induced_support=0.000*2.329, conditional=-0.100*6.332, information_gain=-0.014*1.938:+0.483029`
-- `not a filesystem region:+0`
-- `inherited-proximity:+0.408702`
-- `examples:+0.275808`
-- `result:+0`
+## Roads considered, in order
 
-The heap executed 29 applications, including 9 productive re-entries while building continuations; 3 branches reached repeated states. The trace records 97 changed parameter neighborhoods. These are relational scores for this context, not distances between storage addresses.
+1. `tokenize(prompt#2)` → `tokens#3`.
+2. `recall(tokens#3, model#0)` → `material#4` — taught sentences pulled in by
+   the weak word *does* (rosemary and garden lessons). A road that exists but
+   points the wrong way.
+3. `quote_reply(material#4, tokens#3)` → **rejected**: no lesson sentence
+   faces *halley*; the capability returns None — "not applicable here".
+4. `seed_draft` → `draft#5`, then ten alternating `extend_draft` /
+   `finish_draft` rounds. The draft spirals longer through the learned
+   transitions (each re-entry is a *new* draft entity, so this loop is heap
+   evolution, not plumbing) until `finish_draft` produces `reply#15`:
+   *"Rosemary and thyme grow in the garden is quiet today."* — fluent drift,
+   wrong terrain.
+5. The first Reply candidate starts the patience window rather than ending
+   the search. `gates(world#1)` → `region#16` (the root region, tagged
+   `world`).
+6. `survey_region` reveals `garden`, `sea`, `sky` (`region#17–19`) — one
+   neighborhood, nothing deeper materialized.
+7. Two further surveys reveal `fileref#20` (`comets.txt`) and `fileref#21`
+   (`tides.txt`).
+8. `read_file(fileref#21)` → `document#22` (tides); `glean(document#22,
+   tokens#3)` → **rejected** — no sentence faces the prompt.
+9. `read_file(fileref#20)` → `document#23` (comets); `glean` → `material#24`:
+   one sentence, *"Halley's comet returns about every seventy six years."*
+   Its locality is inherited from both parents: `['lang', 'world']`.
+10. `quote_reply(material#24, tokens#3)` → `reply#25`.
 
-## A learned new combination
+## Heap changes
 
-Prompt: `I am working on a crystal windmill.`
+23 products entered the medium: tokens, one lesson material, eleven drafts,
+two replies, four regions, two filerefs, two documents, one world material.
+Every product carries parents, producer and inherited region tags; drafts
+are tagged `lang`, world objects `world`, and `material#24` both.
 
-Selected: `What is the next step for your crystal windmill?`
+## Why the winner won
 
-The detail is absent from the teaching material. Multiple examples induced the shared transformation and its linked variable; no response in code names this detail. The heap trace shows the rule's supporting examples, variable binding, candidate neighbors, scores and selected composition. This is systematic sequence transfer; it does not establish understanding of arbitrary paraphrases.
+Two Reply candidates competed:
 
-## A useful numerical cycle
+| candidate | producer | credit | request overlap | recency | total |
+|---|---|---|---|---|---|
+| `reply#25` (halley quote) | `quote_reply` | 1.9429 | 0.1667 | 0.5 | **2.6981** |
+| `reply#15` (markov drift) | `finish_draft` | 0.175 | 0.1667 | 0.1 | 0.4167 |
 
-The same composer discovers `refine(RootState) → RootState` and `root(RootState) → float`. Neither function contains a loop, and no edge is registered. Each estimate added to the heap makes another refinement possible:
+Training credit (earned when calibration journeys through the taught
+exchanges succeeded by quoting) plus recency selected the grounded quote.
+The winner's ancestry is fully recorded: `reply#25 ← material#24 ←
+{document#23 ← fileref#20 ← region#19 ← region#16 ← world#1, tokens#3 ←
+prompt#2}`.
 
-`1 → 1.5 → 1.41666666667 → 1.41421568627 → 1.41421356237`
-
-Result: `1.4142135623746899`. The goal checks the residual against the state's tolerance; the caller's stop predicate ends exploration at the first converged root. The initial object remains available.
-
-## Measured file influence
-
-Conversation training, prompt `hello`: `Welcome.` → `The forest grows slowly. Welcome aboard the silver vessel.`. Mean token log likelihood of the taught reply: -8.6248 → -0.5158.
-
-Adding one file and retraining, prompt `What is the observatory telescope named?`: `The observatory opens at dusk.` → `The observatory telescope is named Skylark.`.
-
-Sample conversation replays found an exact candidate for 59/61 examples. These replays train preferences; they are not a held-out accuracy score. Controlled tests separately use unseen inputs for composition learning and the added-file question. This is a mechanism demonstration, not evidence of general conversational competence.
-
-`trace.json` includes every candidate, application, object handle, parent dependency, neighborhood proximity, score, rejection, re-entry and stopping decision. It also includes model construction through discovered learning capabilities. The walkthrough is development evidence; independent frozen conversations are evaluated separately.
+Nothing in this journey was a stored route. Move `comets.txt` to a different
+directory under a different name and the same evidence — term agreement,
+locality inheritance, credit — finds it again (that is
+[test_transfer.py](../tests/test_transfer.py)).

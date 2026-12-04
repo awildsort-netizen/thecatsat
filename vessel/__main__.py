@@ -1,112 +1,107 @@
-"""python -m vessel train ROOT...; python -m vessel chat [PROMPT]."""
+"""Minimal CLI: train a model from samples, then chat through the medium."""
+from __future__ import annotations
+
 import argparse
 import json
-from pathlib import Path
 import sys
-from dataclasses import replace
+from pathlib import Path
 
-from .app import answer, train
-from .compose import Missing, Ambiguous
-from .corpus import read
-from .model import load, save
-from .heap import Heap
-from .world import World
-from .flow import Draft, Prompt
+from .compose import Trace
+from .learn import train
+from .machine import Machine
+from .model import Model
 
-
-def _why(search):
-    if search is None:
-        print("No response to inspect yet.")
-        return
-    chosen = search.choose()
-    print("route: " + " → ".join(part.rsplit(".", 1)[-1] for part in chosen.route))
-    print(f"score: {chosen.score:.4f}")
-    pending, visited, sources = list(search.nodes[chosen.node].parents), set(), []
-    selection = None
-    while pending and len(visited) < 64:
-        index = pending.pop(0)
-        if index in visited:
-            continue
-        visited.add(index)
-        node = search.nodes[index]
-        if isinstance(node.value, Draft):
-            sources.extend(node.value.sources)
-        if isinstance(node.value, Prompt) and node.value.selection is not None:
-            selection = node.value.selection
-        pending.extend(node.parents)
-    for source in tuple(dict.fromkeys(sources))[:8]:
-        print("source: " + source)
-    if not sources:
-        print("source: no quoted source recorded")
-    if selection is not None:
-        print(f"memory: retained episodes {list(selection.retained_indices)}, recalled {selection.chosen_index}")
-    for evidence in chosen.evidence:
-        print("evidence: " + evidence)
+PACKAGE = Path(__file__).parent
+DEFAULT_MODEL = Path(".vessel/machine.json")
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(prog="vessel", description="A local, file-trained composition machine.")
+def summarize(trace: Trace) -> str:
+    lines = [f"goal={trace.goal} scope={trace.scope} counters={trace.counters}"]
+    regions = [e for e in trace.events if e["kind"] == "product"
+               and e.get("role") in ("region", "fileref")]
+    if regions:
+        lines.append("discovered: " + ", ".join(
+            e["value"] for e in regions[:8]))
+    calls = [e for e in trace.events if e["kind"] == "call"]
+    lines.append("route: " + " -> ".join(
+        dict.fromkeys(e["capability"] for e in calls)))
+    if trace.winner:
+        w = trace.winner
+        lines.append(f"winner: ident={w['ident']} producer={w['producer']} "
+                     f"regions={w['regions']} score={w['score']}")
+        lines.append(f"because: {w['reason']}")
+        lines.append("ancestry: " + " <- ".join(
+            f"{a['role']}#{a['ident']}" for a in w["ancestry"]))
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="vessel")
     commands = parser.add_subparsers(dest="command", required=True)
-    training = commands.add_parser("train", aliases=["t"], help="index roots and learn from conversation JSONL")
-    training.add_argument("roots", nargs="+", type=Path, help="permitted text directories (never scanned outside these roots)")
-    training.add_argument("-m", "--model", type=Path, default=Path(".vessel/model.json"), help="JSON snapshot (default: .vessel/model.json)")
-    training.add_argument("-x", "--exclude", action="append", default=[], help="additional path/name glob to exclude")
-    chat = commands.add_parser("chat", aliases=["c"], help="answer a prompt or start an interactive chat")
-    chat.add_argument("prompt", nargs="?", help="omit for interactive mode; /why explains the last reply; /quit exits")
-    chat.add_argument("-m", "--model", type=Path, default=Path(".vessel/model.json"), help="trained JSON snapshot (default: .vessel/model.json)")
-    chat.add_argument("-t", "--trace", action="store_true", help="show candidate routes, scores, re-entry and stopping events")
-    chat.add_argument("-r", "--root", action="append", type=Path, default=[],
-                      help="permit live read-only discovery under this directory; repeat for more roots (default: model roots; no retraining)")
+
+    training = commands.add_parser("train", help="learn from a samples folder")
+    training.add_argument("samples", nargs="?", default=str(PACKAGE / "samples"))
+    training.add_argument("-m", "--model", default=str(DEFAULT_MODEL))
+    training.add_argument("--seed", type=int, default=7)
+
+    chat = commands.add_parser("chat", help="talk through the medium")
+    chat.add_argument("prompt", nargs="*", help="one-shot prompt; omit for a loop")
+    chat.add_argument("-m", "--model", default=str(DEFAULT_MODEL))
+    chat.add_argument("-r", "--root", action="append", default=[],
+                      help="permitted world root (repeatable)")
+    chat.add_argument("--trace", nargs="?", const="-", default=None,
+                      help="print trace summary, or write full JSON to a file")
+
     args = parser.parse_args(argv)
-    try:
-        if args.command in ("train", "t"):
-            corpus = read(args.roots, exclude=args.exclude)
-            model, report = train(corpus)
-            if not model.documents and model.grammar is None:
-                raise ValueError("No readable training documents")
-            save(model, args.model)
-            print(f"Saved {len(model.documents)} documents, {len(model.pairs)} conversation examples to {args.model}")
-            if model.grammar is not None:
-                print(f"Learned format conventions from {len(model.grammar_sources)} examples")
-            print(f"Example replays: {sum(r['exact'] > 0 for r in report)}/{len(report)} have an exact candidate; skipped {len(corpus.skipped)} files")
-            for reason in corpus.skipped[:5]:
-                print(reason, file=sys.stderr)
-            return 0
-        model = load(args.model)
-        if args.root:
-            permitted = World(tuple(str(path) for path in args.root))
-            model = replace(model, roots=permitted.roots)
-        history = []
-        heap = Heap()
-        last = None
-        while True:
-            try:
-                prompt = args.prompt if args.prompt is not None else input("you> ")
-            except EOFError:
-                break
-            if prompt.strip() == "/quit":
-                break
-            if args.prompt is None and prompt.strip() == "/why":
-                _why(last)
-                continue
-            if not prompt.strip():
-                if args.prompt is not None:
-                    raise ValueError("Prompt must not be empty")
-                continue
-            result = answer(model, prompt, history=history, heap=heap)
-            last = result
-            if args.trace:
-                print(json.dumps(result.explain(), indent=2, ensure_ascii=False))
-            reply = result.choose().value
-            print(reply if args.prompt is not None else "vessel> " + reply)
-            history.extend((prompt, reply))
-            if args.prompt is not None:
-                break
+
+    if args.command == "train":
+        model = train(args.samples, seed=args.seed)
+        model.save(args.model)
+        print(f"trained {model.trained_rows} exchanges, "
+              f"{len(model.transitions)} transitions, "
+              f"credit={json.dumps(model.credit, sort_keys=True)}")
+        print(f"saved {args.model}")
         return 0
-    except (OSError, ValueError, TypeError, KeyError, Missing, Ambiguous) as exc:
-        print(f"vessel: {exc}", file=sys.stderr)
-        return 2
+
+    model_path = Path(args.model)
+    if not model_path.exists():
+        print(f"no model at {model_path}; run: python3 -m vessel train",
+              file=sys.stderr)
+        return 1
+    roots = tuple(args.root) or (str(PACKAGE / "samples" / "world"),)
+    machine = Machine(Model.load(model_path), roots)
+    heap = machine.conversation()
+
+    def turn(text: str) -> None:
+        reply, trace = machine.respond(heap, text)
+        print(reply)
+        if args.trace == "-":
+            print(summarize(trace), file=sys.stderr)
+        elif args.trace:
+            Path(args.trace).write_text(json.dumps(trace.as_dict(), indent=1),
+                                        encoding="utf-8")
+        turn.last = trace                                   # type: ignore
+
+    if args.prompt:
+        turn(" ".join(args.prompt))
+        return 0
+    print("vessel: /why explains the previous reply, /quit leaves")
+    while True:
+        try:
+            text = input("> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return 0
+        if not text:
+            continue
+        if text == "/quit":
+            return 0
+        if text == "/why":
+            last = getattr(turn, "last", None)
+            print(summarize(last) if last else "nothing yet")
+            continue
+        turn(text)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

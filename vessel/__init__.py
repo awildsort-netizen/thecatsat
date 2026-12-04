@@ -1,6 +1,9 @@
-"""An independent, local vessel machine. No imports from the older experiments."""
+"""Vessel: an experimental medium where composition is situated exploration."""
+from .compose import (Budget, Capability, Constant, Exhausted, Missing,
+                      Outcome, Stalled, Trace, compose, discover)
+from .heap import Entity, Heap
+from .score import Context, Score, proximity
 
-from .compose import Composer, Example, Missing, Ambiguous, Stalled, Exhausted
-from .heap import Heap, Handle
-
-__all__ = ["Composer", "Heap", "Handle", "Example", "Missing", "Ambiguous", "Stalled", "Exhausted"]
+__all__ = ["Budget", "Capability", "Constant", "Context", "Entity",
+           "Exhausted", "Heap", "Missing", "Outcome", "Score", "Stalled",
+           "Trace", "compose", "discover", "proximity"]
