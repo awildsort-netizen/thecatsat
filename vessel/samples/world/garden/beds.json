@@ -1,0 +1,8 @@
+{
+  "beds": {
+    "rosemary": {"soil": "sandy", "sun": "full", "water": "sparse"},
+    "thyme": {"soil": "stony", "sun": "full", "water": "sparse"}
+  },
+  "frost_safe": false,
+  "rows": 4
+}

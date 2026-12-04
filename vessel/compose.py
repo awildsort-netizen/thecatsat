@@ -1,18 +1,22 @@
 """Bounded, situated composition of ordinary annotated functions.
 
-No registration: capabilities are discovered from modules by annotation.
-The composer explores from the current heap with a local horizon. Products
-re-enter the medium and can make further interactions applicable, so loops
-emerge from heap evolution rather than written control flow. A capability
-returning None means "not applicable here"; a product the heap already knows
-is no new information. Only repeated non-progress is stalled.
+No registration: capabilities are discovered from modules by annotation —
+by default, from the modules that define what is on the heap and what is
+sought, so definition locality itself does the wiring. The composer explores
+from the current heap with a local horizon. Products re-enter the medium and
+can make further interactions applicable, so loops emerge from heap evolution
+rather than written control flow. A capability returning None means "not
+applicable here"; a product the live heap already knows is no new
+information. Only repeated non-progress is stalled.
 """
 from __future__ import annotations
 
 import inspect
 import itertools
 import math
+import sys
 from dataclasses import dataclass, field, is_dataclass
+from functools import lru_cache
 from typing import Any, get_type_hints
 
 from .heap import Entity, Heap, terms
@@ -64,7 +68,7 @@ class Budget:
     """Explicit resources; exploration is deliberately incomplete."""
     calls: int = 256
     horizon: int = 12       # candidates considered per parameter
-    alternatives: int = 6   # binding combinations per capability per round
+    alternatives: int = 144  # binding combinations scanned per capability
     fanout: int = 24        # products accepted from one collection result
     patience: int = 12      # extra rounds after the latest goal candidate
     events: int = 4000      # trace length bound
@@ -84,8 +88,8 @@ def discover(*modules) -> tuple[tuple[Capability, ...], tuple[Constant, ...]]:
                     hints = get_type_hints(obj)
                 except Exception:
                     continue
-                if "return" not in hints:
-                    continue
+                if hints.get("return") in (None, type(None)):
+                    continue   # a function that can produce nothing is not a capability
                 sig = inspect.signature(obj)
                 if any(p.name not in hints for p in sig.parameters.values()):
                     continue
@@ -100,6 +104,25 @@ def discover(*modules) -> tuple[tuple[Capability, ...], tuple[Constant, ...]]:
                   and name.islower()):
                 consts.append(Constant(name, obj, short))
     return tuple(caps), tuple(consts)
+
+
+@lru_cache(maxsize=64)
+def _nearby(module_names: tuple[str, ...]):
+    return discover(*(sys.modules[name] for name in module_names
+                      if name in sys.modules))
+
+
+def _module_names(heap: Heap, goal: Any) -> tuple[str, ...]:
+    names = [type(entity.value).__module__ for entity in heap.live()]
+    names.append(getattr(goal, "__module__", "builtins"))
+    return tuple(dict.fromkeys(n for n in names if n != "builtins"))
+
+
+def neighborhood(heap: Heap, goal: Any):
+    """Capabilities near the situation: whatever is defined alongside the
+    objects presently on the heap and the thing being sought. File location
+    is evidence; nothing needs declaring."""
+    return _nearby(_module_names(heap, goal))
 
 
 def distances(caps: tuple[Capability, ...], goal: Any) -> dict[str, float]:
@@ -200,7 +223,7 @@ def _candidates(parameter: str, annotation: Any, cap: Capability, heap: Heap,
     trace.counters["widest"] = max(trace.counters.get("widest", 0), len(found))
     if allows_none:
         found.append(Bound(parameter, None, absence(parameter)))
-    return found[:max(2, budget.horizon // 4)]
+    return found[:budget.horizon]
 
 
 def _bindings(cap: Capability, heap: Heap, consts: tuple[Constant, ...],
@@ -209,13 +232,13 @@ def _bindings(cap: Capability, heap: Heap, consts: tuple[Constant, ...],
     per_param: list[list[Bound]] = []
     for parameter, annotation in cap.params:
         options = _candidates(parameter, annotation, cap, heap, consts, ctx,
-                              budget, trace)[:2]
+                              budget, trace)
         if not options:
             return None
         per_param.append(options)
     combos = sorted(itertools.product(*per_param),
                     key=lambda bs: sum(b.score.total for b in bs), reverse=True)
-    for combo in combos[:budget.alternatives]:
+    for combo in itertools.islice(combos, budget.alternatives):
         key = (cap.name, tuple(b.key() for b in combo))
         if key not in attempted:
             return key, combo
@@ -224,11 +247,19 @@ def _bindings(cap: Capability, heap: Heap, consts: tuple[Constant, ...],
 
 # ---------------------------------------------------------------- composing
 
-def compose(goal: Any, heap: Heap, caps: tuple[Capability, ...],
-            consts: tuple[Constant, ...] = (), *,
+def compose(goal: Any, heap: Heap, caps: tuple[Capability, ...] | None = None,
+            consts: tuple[Constant, ...] | None = None, *,
             credit: dict[str, float] | None = None,
             accept=None, budget: Budget | None = None) -> Outcome:
     """Explore from the current heap until an acceptable goal value exists."""
+    roaming = caps is None    # the neighborhood may grow as the heap evolves
+    pinned = consts is not None
+    names: tuple[str, ...] = ()
+    if roaming:
+        names = _module_names(heap, goal)
+        caps, found = _nearby(names)
+        consts = found if consts is None else consts
+    consts = consts or ()
     budget = budget or Budget()
     accept = accept or (lambda value: True)
     ctx = Context.of(heap, credit)
@@ -342,6 +373,9 @@ def compose(goal: Any, heap: Heap, caps: tuple[Capability, ...],
                                              if isinstance(b.source, Entity)
                                              else getattr(b.source, "name",
                                                           "absent")),
+                                  "ident": (b.source.ident
+                                            if isinstance(b.source, Entity)
+                                            else None),
                                   "score": b.score.as_dict()} for b in combo])
             result = cap.fn(*arguments)
             if result is None:
@@ -353,6 +387,12 @@ def compose(goal: Any, heap: Heap, caps: tuple[Capability, ...],
                         if isinstance(result, (list, tuple))
                         and result and all(is_dataclass(v) for v in result)
                         else [result])
+            via = [[b.parameter,
+                    (b.source.role if isinstance(b.source, Entity)
+                     else getattr(b.source, "name", "absent")),
+                    (b.source.producer if isinstance(b.source, Entity)
+                     else "constant" if b.source is not None else None)]
+                   for b in combo]
             fresh = []
             for product in products:
                 if heap.knows(product):
@@ -367,12 +407,25 @@ def compose(goal: Any, heap: Heap, caps: tuple[Capability, ...],
                 fresh.append(entity)
                 trace.counters["products"] += 1
                 trace.note("product", ident=entity.ident, role=entity.role,
+                           producer=cap.name, via=via,
                            regions=sorted(entity.regions),
                            parents=list(entity.parents),
                            value=preview(product))
             if fresh:
                 heap.advance()
                 progressed = True
+                if roaming:
+                    widened = _module_names(heap, goal)
+                    if widened != names:
+                        # A product from a new module entered the medium:
+                        # previously unreachable interactions come within
+                        # the horizon, and the terrain is resurveyed.
+                        names = widened
+                        caps, grown = _nearby(names)
+                        if not pinned:
+                            consts = grown
+                        terrain = distances(caps, goal)
+                        trace.note("neighborhood", modules=list(names))
                 break
             # otherwise backtrack to the next agenda item
             trace.note("backtrack", after=cap.name)

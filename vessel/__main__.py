@@ -59,7 +59,7 @@ def main(argv: list[str] | None = None) -> int:
         model.save(args.model)
         print(f"trained {model.trained_rows} exchanges, "
               f"{len(model.transitions)} transitions, "
-              f"credit={json.dumps(model.credit, sort_keys=True)}")
+              f"{len(model.credit)} learned affinities")
         print(f"saved {args.model}")
         return 0
 

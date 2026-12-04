@@ -12,6 +12,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from .jsonread import Parse
 from .lang import Material, Tokens, _content, _overlap, _words, split_sentences
 
 _SENSITIVE = re.compile(
@@ -108,8 +109,15 @@ def read_file(ref: FileRef, world: World) -> Document | None:
     return Document(text, ref.name)
 
 
+def _datalike(doc: Document) -> bool:
+    return doc.origin.endswith(".json") or doc.text.lstrip()[:1] in ("{", "[")
+
+
 def glean(doc: Document, tokens: Tokens) -> Material | None:
-    """Sentences of this document that face the current prompt."""
+    """Sentences of this document that face the current prompt. Prose only:
+    data-shaped text is the reading journey's ground, not sentence ground."""
+    if _datalike(doc):
+        return None
     asked = _content(tokens.words)
     scored = sorted(
         ((_overlap(asked, _content(_words(s))), i, s)
@@ -117,3 +125,11 @@ def glean(doc: Document, tokens: Tokens) -> Material | None:
         key=lambda item: (-item[0], item[1]))
     kept = tuple(s for match, _, s in scored[:4] if match > 0)
     return Material(kept, doc.origin) if kept else None
+
+
+def start_json(doc: Document) -> Parse | None:
+    """A document shaped like data affords a reading journey. The Parse
+    product widens the neighborhood to the reader's own capabilities."""
+    if _datalike(doc):
+        return Parse(doc.text, 0, (), None, doc.origin)
+    return None

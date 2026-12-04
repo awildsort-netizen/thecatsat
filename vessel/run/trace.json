@@ -2,15 +2,15 @@
  "goal": "Reply",
  "scope": "conversation",
  "counters": {
-  "calls": 33,
-  "considered": 544,
-  "widest": 10,
-  "rejected": 12,
+  "calls": 96,
+  "considered": 3848,
+  "widest": 12,
+  "rejected": 49,
   "no_information": 0,
-  "products": 23
+  "products": 51
  },
  "winner": {
-  "ident": 25,
+  "ident": 31,
   "role": "reply",
   "producer": "quote_reply",
   "regions": [
@@ -18,21 +18,21 @@
    "world"
   ],
   "score": {
-   "total": 2.6981,
+   "total": 2.5833,
    "parts": {
-    "credit": 1.9429,
+    "credit": 2.0,
     "focus": 0.1667,
-    "recency": 0.5
+    "recency": 0.0417
    }
   },
   "ancestry": [
    {
-    "ident": 25,
+    "ident": 31,
     "role": "reply",
     "producer": "quote_reply"
    },
    {
-    "ident": 24,
+    "ident": 30,
     "role": "material",
     "producer": "glean"
    },
@@ -42,7 +42,7 @@
     "producer": "tokenize"
    },
    {
-    "ident": 23,
+    "ident": 29,
     "role": "document",
     "producer": "read_file"
    },
@@ -77,11 +77,11 @@
     "ident": 15,
     "producer": "finish_draft",
     "score": {
-     "total": 0.4167,
+     "total": 0.5078,
      "parts": {
-      "credit": 0.175,
+      "credit": 0.275,
       "focus": 0.1667,
-      "recency": 0.1
+      "recency": 0.0278
      }
     }
    }
@@ -95,24 +95,25 @@
    "agenda": [
     {
      "capability": "tokenize",
-     "promise": 6.735
+     "promise": 8.579
     },
     {
      "capability": "gates",
-     "promise": 4.475
+     "promise": 5.915
     }
    ]
   },
   {
    "kind": "call",
    "capability": "tokenize",
-   "promise": 6.735,
+   "promise": 8.579,
    "bindings": [
     {
      "parameter": "prompt",
      "source": "prompt",
+     "ident": 2,
      "score": {
-      "total": 3.925,
+      "total": 5.769,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -121,7 +122,7 @@
        "region": 0.0,
        "kin": 0.0,
        "recency": 1.0,
-       "credit": 0.0
+       "credit": 1.5367
       }
      }
     }
@@ -131,6 +132,14 @@
    "kind": "product",
    "ident": 3,
    "role": "tokens",
+   "producer": "tokenize",
+   "via": [
+    [
+     "prompt",
+     "prompt",
+     null
+    ]
+   ],
    "regions": [
     "lang"
    ],
@@ -145,28 +154,29 @@
    "agenda": [
     {
      "capability": "recall",
-     "promise": 7.195
+     "promise": 9.044
     },
     {
      "capability": "seed_draft",
-     "promise": 5.427
+     "promise": 5.959
     },
     {
      "capability": "gates",
-     "promise": 4.408
+     "promise": 5.848
     }
    ]
   },
   {
    "kind": "call",
    "capability": "recall",
-   "promise": 7.195,
+   "promise": 9.044,
    "bindings": [
     {
      "parameter": "tokens",
      "source": "tokens",
+     "ident": 3,
      "score": {
-      "total": 4.8,
+      "total": 7.4469,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -175,15 +185,16 @@
        "region": 1.0,
        "kin": 1.0,
        "recency": 0.5,
-       "credit": 0.0
+       "credit": 2.2058
       }
      }
     },
     {
      "parameter": "model",
      "source": "model",
+     "ident": 0,
      "score": {
-      "total": 4.0333,
+      "total": 5.1724,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -192,7 +203,7 @@
        "region": 0.0,
        "kin": 0.0,
        "recency": 0.3333,
-       "credit": 0.0
+       "credit": 0.9492
       }
      }
     }
@@ -202,6 +213,19 @@
    "kind": "product",
    "ident": 4,
    "role": "material",
+   "producer": "recall",
+   "via": [
+    [
+     "tokens",
+     "tokens",
+     "tokenize"
+    ],
+    [
+     "model",
+     "model",
+     null
+    ]
+   ],
    "regions": [
     "lang"
    ],
@@ -217,28 +241,29 @@
    "agenda": [
     {
      "capability": "quote_reply",
-     "promise": 8.351
+     "promise": 11.849
     },
     {
      "capability": "seed_draft",
-     "promise": 5.358
+     "promise": 5.89
     },
     {
      "capability": "gates",
-     "promise": 4.375
+     "promise": 5.815
     }
    ]
   },
   {
    "kind": "call",
    "capability": "quote_reply",
-   "promise": 8.351,
+   "promise": 11.849,
    "bindings": [
     {
      "parameter": "material",
      "source": "material",
+     "ident": 4,
      "score": {
-      "total": 4.95,
+      "total": 8.1039,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -247,15 +272,16 @@
        "region": 1.0,
        "kin": 1.0,
        "recency": 0.5,
-       "credit": 0.0
+       "credit": 2.6282
       }
      }
     },
     {
      "parameter": "tokens",
      "source": "tokens",
+     "ident": 3,
      "score": {
-      "total": 4.7333,
+      "total": 8.4602,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -264,7 +290,7 @@
        "region": 1.0,
        "kin": 1.0,
        "recency": 0.3333,
-       "credit": 0.0
+       "credit": 3.1058
       }
      }
     }
@@ -278,13 +304,14 @@
   {
    "kind": "call",
    "capability": "seed_draft",
-   "promise": 5.358,
+   "promise": 5.89,
    "bindings": [
     {
      "parameter": "tokens",
      "source": "tokens",
+     "ident": 3,
      "score": {
-      "total": 4.7333,
+      "total": 5.4322,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -293,15 +320,16 @@
        "region": 1.0,
        "kin": 1.0,
        "recency": 0.3333,
-       "credit": 0.0
+       "credit": 0.5824
       }
      }
     },
     {
      "parameter": "model",
      "source": "model",
+     "ident": 0,
      "score": {
-      "total": 4.0,
+      "total": 4.165,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -310,7 +338,7 @@
        "region": 0.0,
        "kin": 0.0,
        "recency": 0.25,
-       "credit": 0.0
+       "credit": 0.1375
       }
      }
     }
@@ -320,6 +348,19 @@
    "kind": "product",
    "ident": 5,
    "role": "draft",
+   "producer": "seed_draft",
+   "via": [
+    [
+     "tokens",
+     "tokens",
+     "tokenize"
+    ],
+    [
+     "model",
+     "model",
+     null
+    ]
+   ],
    "regions": [
     "lang"
    ],
@@ -334,58 +375,30 @@
    "tick": 4,
    "agenda": [
     {
-     "capability": "finish_draft",
-     "promise": 6.575
+     "capability": "extend_draft",
+     "promise": 8.066
     },
     {
-     "capability": "extend_draft",
-     "promise": 6.211
+     "capability": "finish_draft",
+     "promise": 7.065
     },
     {
      "capability": "gates",
-     "promise": 4.355
+     "promise": 5.795
     }
    ]
-  },
-  {
-   "kind": "call",
-   "capability": "finish_draft",
-   "promise": 6.575,
-   "bindings": [
-    {
-     "parameter": "draft",
-     "source": "draft",
-     "score": {
-      "total": 4.8667,
-      "parts": {
-       "type": 1.0,
-       "name": 1.0,
-       "body": 0.3333,
-       "focus": 1.0,
-       "region": 1.0,
-       "kin": 1.0,
-       "recency": 0.5,
-       "credit": 0.0
-      }
-     }
-    }
-   ]
-  },
-  {
-   "kind": "rejected",
-   "capability": "finish_draft",
-   "reason": "not applicable here (returned None)"
   },
   {
    "kind": "call",
    "capability": "extend_draft",
-   "promise": 6.211,
+   "promise": 8.066,
    "bindings": [
     {
      "parameter": "draft",
      "source": "draft",
+     "ident": 5,
      "score": {
-      "total": 5.0333,
+      "total": 6.3833,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -394,15 +407,16 @@
        "region": 1.0,
        "kin": 1.0,
        "recency": 0.5,
-       "credit": 0.0
+       "credit": 1.125
       }
      }
     },
     {
      "parameter": "model",
      "source": "model",
+     "ident": 0,
      "score": {
-      "total": 3.98,
+      "total": 4.94,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -411,7 +425,7 @@
        "region": 0.0,
        "kin": 0.0,
        "recency": 0.2,
-       "credit": 0.0
+       "credit": 0.8
       }
      }
     }
@@ -421,6 +435,19 @@
    "kind": "product",
    "ident": 6,
    "role": "draft",
+   "producer": "extend_draft",
+   "via": [
+    [
+     "draft",
+     "draft",
+     "seed_draft"
+    ],
+    [
+     "model",
+     "model",
+     null
+    ]
+   ],
    "regions": [
     "lang"
    ],
@@ -435,58 +462,30 @@
    "tick": 5,
    "agenda": [
     {
-     "capability": "finish_draft",
-     "promise": 6.533
+     "capability": "extend_draft",
+     "promise": 8.333
     },
     {
-     "capability": "extend_draft",
-     "promise": 6.163
+     "capability": "finish_draft",
+     "promise": 7.188
     },
     {
      "capability": "gates",
-     "promise": 3.267
+     "promise": 4.707
     }
    ]
-  },
-  {
-   "kind": "call",
-   "capability": "finish_draft",
-   "promise": 6.533,
-   "bindings": [
-    {
-     "parameter": "draft",
-     "source": "draft",
-     "score": {
-      "total": 4.825,
-      "parts": {
-       "type": 1.0,
-       "name": 1.0,
-       "body": 0.25,
-       "focus": 1.0,
-       "region": 1.0,
-       "kin": 1.0,
-       "recency": 0.5,
-       "credit": 0.0
-      }
-     }
-    }
-   ]
-  },
-  {
-   "kind": "rejected",
-   "capability": "finish_draft",
-   "reason": "not applicable here (returned None)"
   },
   {
    "kind": "call",
    "capability": "extend_draft",
-   "promise": 6.163,
+   "promise": 8.333,
    "bindings": [
     {
      "parameter": "draft",
      "source": "draft",
+     "ident": 6,
      "score": {
-      "total": 4.95,
+      "total": 6.93,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -495,15 +494,16 @@
        "region": 1.0,
        "kin": 1.0,
        "recency": 0.5,
-       "credit": 0.0
+       "credit": 1.65
       }
      }
     },
     {
      "parameter": "model",
      "source": "model",
+     "ident": 0,
      "score": {
-      "total": 3.9667,
+      "total": 4.9267,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -512,7 +512,7 @@
        "region": 0.0,
        "kin": 0.0,
        "recency": 0.1667,
-       "credit": 0.0
+       "credit": 0.8
       }
      }
     }
@@ -522,6 +522,19 @@
    "kind": "product",
    "ident": 7,
    "role": "draft",
+   "producer": "extend_draft",
+   "via": [
+    [
+     "draft",
+     "draft",
+     "extend_draft"
+    ],
+    [
+     "model",
+     "model",
+     null
+    ]
+   ],
    "regions": [
     "lang"
    ],
@@ -536,58 +549,30 @@
    "tick": 6,
    "agenda": [
     {
-     "capability": "finish_draft",
-     "promise": 6.508
+     "capability": "extend_draft",
+     "promise": 8.299
     },
     {
-     "capability": "extend_draft",
-     "promise": 6.129
+     "capability": "finish_draft",
+     "promise": 7.163
     },
     {
      "capability": "gates",
-     "promise": 3.257
+     "promise": 4.697
     }
    ]
-  },
-  {
-   "kind": "call",
-   "capability": "finish_draft",
-   "promise": 6.508,
-   "bindings": [
-    {
-     "parameter": "draft",
-     "source": "draft",
-     "score": {
-      "total": 4.8,
-      "parts": {
-       "type": 1.0,
-       "name": 1.0,
-       "body": 0.2,
-       "focus": 1.0,
-       "region": 1.0,
-       "kin": 1.0,
-       "recency": 0.5,
-       "credit": 0.0
-      }
-     }
-    }
-   ]
-  },
-  {
-   "kind": "rejected",
-   "capability": "finish_draft",
-   "reason": "not applicable here (returned None)"
   },
   {
    "kind": "call",
    "capability": "extend_draft",
-   "promise": 6.129,
+   "promise": 8.299,
    "bindings": [
     {
      "parameter": "draft",
      "source": "draft",
+     "ident": 7,
      "score": {
-      "total": 4.9,
+      "total": 6.88,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -596,15 +581,16 @@
        "region": 1.0,
        "kin": 1.0,
        "recency": 0.5,
-       "credit": 0.0
+       "credit": 1.65
       }
      }
     },
     {
      "parameter": "model",
      "source": "model",
+     "ident": 0,
      "score": {
-      "total": 3.9571,
+      "total": 4.9171,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -613,7 +599,7 @@
        "region": 0.0,
        "kin": 0.0,
        "recency": 0.1429,
-       "credit": 0.0
+       "credit": 0.8
       }
      }
     }
@@ -623,6 +609,19 @@
    "kind": "product",
    "ident": 8,
    "role": "draft",
+   "producer": "extend_draft",
+   "via": [
+    [
+     "draft",
+     "draft",
+     "extend_draft"
+    ],
+    [
+     "model",
+     "model",
+     null
+    ]
+   ],
    "regions": [
     "lang"
    ],
@@ -637,58 +636,30 @@
    "tick": 7,
    "agenda": [
     {
-     "capability": "finish_draft",
-     "promise": 6.518
+     "capability": "extend_draft",
+     "promise": 8.331
     },
     {
-     "capability": "extend_draft",
-     "promise": 6.161
+     "capability": "finish_draft",
+     "promise": 7.173
     },
     {
      "capability": "gates",
-     "promise": 3.25
+     "promise": 4.69
     }
    ]
-  },
-  {
-   "kind": "call",
-   "capability": "finish_draft",
-   "promise": 6.518,
-   "bindings": [
-    {
-     "parameter": "draft",
-     "source": "draft",
-     "score": {
-      "total": 4.8,
-      "parts": {
-       "type": 1.0,
-       "name": 1.0,
-       "body": 0.2,
-       "focus": 1.0,
-       "region": 1.0,
-       "kin": 1.0,
-       "recency": 0.5,
-       "credit": 0.0
-      }
-     }
-    }
-   ]
-  },
-  {
-   "kind": "rejected",
-   "capability": "finish_draft",
-   "reason": "not applicable here (returned None)"
   },
   {
    "kind": "call",
    "capability": "extend_draft",
-   "promise": 6.161,
+   "promise": 8.331,
    "bindings": [
     {
      "parameter": "draft",
      "source": "draft",
+     "ident": 8,
      "score": {
-      "total": 4.9,
+      "total": 6.88,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -697,15 +668,16 @@
        "region": 1.0,
        "kin": 1.0,
        "recency": 0.5,
-       "credit": 0.0
+       "credit": 1.65
       }
      }
     },
     {
      "parameter": "model",
      "source": "model",
+     "ident": 0,
      "score": {
-      "total": 3.95,
+      "total": 4.91,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -714,7 +686,7 @@
        "region": 0.0,
        "kin": 0.0,
        "recency": 0.125,
-       "credit": 0.0
+       "credit": 0.8
       }
      }
     }
@@ -724,6 +696,19 @@
    "kind": "product",
    "ident": 9,
    "role": "draft",
+   "producer": "extend_draft",
+   "via": [
+    [
+     "draft",
+     "draft",
+     "extend_draft"
+    ],
+    [
+     "model",
+     "model",
+     null
+    ]
+   ],
    "regions": [
     "lang"
    ],
@@ -738,58 +723,30 @@
    "tick": 8,
    "agenda": [
     {
-     "capability": "finish_draft",
-     "promise": 6.535
+     "capability": "extend_draft",
+     "promise": 8.362
     },
     {
-     "capability": "extend_draft",
-     "promise": 6.192
+     "capability": "finish_draft",
+     "promise": 7.19
     },
     {
      "capability": "gates",
-     "promise": 3.244
+     "promise": 4.684
     }
    ]
-  },
-  {
-   "kind": "call",
-   "capability": "finish_draft",
-   "promise": 6.535,
-   "bindings": [
-    {
-     "parameter": "draft",
-     "source": "draft",
-     "score": {
-      "total": 4.8,
-      "parts": {
-       "type": 1.0,
-       "name": 1.0,
-       "body": 0.2,
-       "focus": 1.0,
-       "region": 1.0,
-       "kin": 1.0,
-       "recency": 0.5,
-       "credit": 0.0
-      }
-     }
-    }
-   ]
-  },
-  {
-   "kind": "rejected",
-   "capability": "finish_draft",
-   "reason": "not applicable here (returned None)"
   },
   {
    "kind": "call",
    "capability": "extend_draft",
-   "promise": 6.192,
+   "promise": 8.362,
    "bindings": [
     {
      "parameter": "draft",
      "source": "draft",
+     "ident": 9,
      "score": {
-      "total": 4.9,
+      "total": 6.88,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -798,15 +755,16 @@
        "region": 1.0,
        "kin": 1.0,
        "recency": 0.5,
-       "credit": 0.0
+       "credit": 1.65
       }
      }
     },
     {
      "parameter": "model",
      "source": "model",
+     "ident": 0,
      "score": {
-      "total": 3.9444,
+      "total": 4.9044,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -815,7 +773,7 @@
        "region": 0.0,
        "kin": 0.0,
        "recency": 0.1111,
-       "credit": 0.0
+       "credit": 0.8
       }
      }
     }
@@ -825,6 +783,19 @@
    "kind": "product",
    "ident": 10,
    "role": "draft",
+   "producer": "extend_draft",
+   "via": [
+    [
+     "draft",
+     "draft",
+     "extend_draft"
+    ],
+    [
+     "model",
+     "model",
+     null
+    ]
+   ],
    "regions": [
     "lang"
    ],
@@ -839,58 +810,30 @@
    "tick": 9,
    "agenda": [
     {
-     "capability": "finish_draft",
-     "promise": 6.508
+     "capability": "extend_draft",
+     "promise": 8.323
     },
     {
-     "capability": "extend_draft",
-     "promise": 6.153
+     "capability": "finish_draft",
+     "promise": 7.163
     },
     {
      "capability": "gates",
-     "promise": 3.24
+     "promise": 4.68
     }
    ]
-  },
-  {
-   "kind": "call",
-   "capability": "finish_draft",
-   "promise": 6.508,
-   "bindings": [
-    {
-     "parameter": "draft",
-     "source": "draft",
-     "score": {
-      "total": 4.7833,
-      "parts": {
-       "type": 1.0,
-       "name": 1.0,
-       "body": 0.1667,
-       "focus": 1.0,
-       "region": 1.0,
-       "kin": 1.0,
-       "recency": 0.5,
-       "credit": 0.0
-      }
-     }
-    }
-   ]
-  },
-  {
-   "kind": "rejected",
-   "capability": "finish_draft",
-   "reason": "not applicable here (returned None)"
   },
   {
    "kind": "call",
    "capability": "extend_draft",
-   "promise": 6.153,
+   "promise": 8.323,
    "bindings": [
     {
      "parameter": "draft",
      "source": "draft",
+     "ident": 10,
      "score": {
-      "total": 4.8667,
+      "total": 6.8467,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -899,15 +842,16 @@
        "region": 1.0,
        "kin": 1.0,
        "recency": 0.5,
-       "credit": 0.0
+       "credit": 1.65
       }
      }
     },
     {
      "parameter": "model",
      "source": "model",
+     "ident": 0,
      "score": {
-      "total": 3.94,
+      "total": 4.9,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -916,7 +860,7 @@
        "region": 0.0,
        "kin": 0.0,
        "recency": 0.1,
-       "credit": 0.0
+       "credit": 0.8
       }
      }
     }
@@ -926,6 +870,19 @@
    "kind": "product",
    "ident": 11,
    "role": "draft",
+   "producer": "extend_draft",
+   "via": [
+    [
+     "draft",
+     "draft",
+     "extend_draft"
+    ],
+    [
+     "model",
+     "model",
+     null
+    ]
+   ],
    "regions": [
     "lang"
    ],
@@ -940,58 +897,30 @@
    "tick": 10,
    "agenda": [
     {
-     "capability": "finish_draft",
-     "promise": 6.508
+     "capability": "extend_draft",
+     "promise": 8.322
     },
     {
-     "capability": "extend_draft",
-     "promise": 6.152
+     "capability": "finish_draft",
+     "promise": 7.163
     },
     {
      "capability": "gates",
-     "promise": 3.236
+     "promise": 4.676
     }
    ]
-  },
-  {
-   "kind": "call",
-   "capability": "finish_draft",
-   "promise": 6.508,
-   "bindings": [
-    {
-     "parameter": "draft",
-     "source": "draft",
-     "score": {
-      "total": 4.7833,
-      "parts": {
-       "type": 1.0,
-       "name": 1.0,
-       "body": 0.1667,
-       "focus": 1.0,
-       "region": 1.0,
-       "kin": 1.0,
-       "recency": 0.5,
-       "credit": 0.0
-      }
-     }
-    }
-   ]
-  },
-  {
-   "kind": "rejected",
-   "capability": "finish_draft",
-   "reason": "not applicable here (returned None)"
   },
   {
    "kind": "call",
    "capability": "extend_draft",
-   "promise": 6.152,
+   "promise": 8.322,
    "bindings": [
     {
      "parameter": "draft",
      "source": "draft",
+     "ident": 11,
      "score": {
-      "total": 4.8667,
+      "total": 6.8467,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -1000,15 +929,16 @@
        "region": 1.0,
        "kin": 1.0,
        "recency": 0.5,
-       "credit": 0.0
+       "credit": 1.65
       }
      }
     },
     {
      "parameter": "model",
      "source": "model",
+     "ident": 0,
      "score": {
-      "total": 3.9364,
+      "total": 4.8964,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -1017,7 +947,7 @@
        "region": 0.0,
        "kin": 0.0,
        "recency": 0.0909,
-       "credit": 0.0
+       "credit": 0.8
       }
      }
     }
@@ -1027,6 +957,19 @@
    "kind": "product",
    "ident": 12,
    "role": "draft",
+   "producer": "extend_draft",
+   "via": [
+    [
+     "draft",
+     "draft",
+     "extend_draft"
+    ],
+    [
+     "model",
+     "model",
+     null
+    ]
+   ],
    "regions": [
     "lang"
    ],
@@ -1041,58 +984,30 @@
    "tick": 11,
    "agenda": [
     {
-     "capability": "finish_draft",
-     "promise": 6.489
+     "capability": "extend_draft",
+     "promise": 8.294
     },
     {
-     "capability": "extend_draft",
-     "promise": 6.124
+     "capability": "finish_draft",
+     "promise": 7.144
     },
     {
      "capability": "gates",
-     "promise": 3.233
+     "promise": 4.673
     }
    ]
-  },
-  {
-   "kind": "call",
-   "capability": "finish_draft",
-   "promise": 6.489,
-   "bindings": [
-    {
-     "parameter": "draft",
-     "source": "draft",
-     "score": {
-      "total": 4.7714,
-      "parts": {
-       "type": 1.0,
-       "name": 1.0,
-       "body": 0.1429,
-       "focus": 1.0,
-       "region": 1.0,
-       "kin": 1.0,
-       "recency": 0.5,
-       "credit": 0.0
-      }
-     }
-    }
-   ]
-  },
-  {
-   "kind": "rejected",
-   "capability": "finish_draft",
-   "reason": "not applicable here (returned None)"
   },
   {
    "kind": "call",
    "capability": "extend_draft",
-   "promise": 6.124,
+   "promise": 8.294,
    "bindings": [
     {
      "parameter": "draft",
      "source": "draft",
+     "ident": 12,
      "score": {
-      "total": 4.8429,
+      "total": 6.8229,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -1101,15 +1016,16 @@
        "region": 1.0,
        "kin": 1.0,
        "recency": 0.5,
-       "credit": 0.0
+       "credit": 1.65
       }
      }
     },
     {
      "parameter": "model",
      "source": "model",
+     "ident": 0,
      "score": {
-      "total": 3.9333,
+      "total": 4.8933,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -1118,7 +1034,7 @@
        "region": 0.0,
        "kin": 0.0,
        "recency": 0.0833,
-       "credit": 0.0
+       "credit": 0.8
       }
      }
     }
@@ -1128,6 +1044,19 @@
    "kind": "product",
    "ident": 13,
    "role": "draft",
+   "producer": "extend_draft",
+   "via": [
+    [
+     "draft",
+     "draft",
+     "extend_draft"
+    ],
+    [
+     "model",
+     "model",
+     null
+    ]
+   ],
    "regions": [
     "lang"
    ],
@@ -1142,58 +1071,30 @@
    "tick": 12,
    "agenda": [
     {
-     "capability": "finish_draft",
-     "promise": 6.475
+     "capability": "extend_draft",
+     "promise": 8.273
     },
     {
-     "capability": "extend_draft",
-     "promise": 6.103
+     "capability": "finish_draft",
+     "promise": 7.13
     },
     {
      "capability": "gates",
-     "promise": 3.231
+     "promise": 4.671
     }
    ]
-  },
-  {
-   "kind": "call",
-   "capability": "finish_draft",
-   "promise": 6.475,
-   "bindings": [
-    {
-     "parameter": "draft",
-     "source": "draft",
-     "score": {
-      "total": 4.7625,
-      "parts": {
-       "type": 1.0,
-       "name": 1.0,
-       "body": 0.125,
-       "focus": 1.0,
-       "region": 1.0,
-       "kin": 1.0,
-       "recency": 0.5,
-       "credit": 0.0
-      }
-     }
-    }
-   ]
-  },
-  {
-   "kind": "rejected",
-   "capability": "finish_draft",
-   "reason": "not applicable here (returned None)"
   },
   {
    "kind": "call",
    "capability": "extend_draft",
-   "promise": 6.103,
+   "promise": 8.273,
    "bindings": [
     {
      "parameter": "draft",
      "source": "draft",
+     "ident": 13,
      "score": {
-      "total": 4.825,
+      "total": 6.805,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -1202,15 +1103,16 @@
        "region": 1.0,
        "kin": 1.0,
        "recency": 0.5,
-       "credit": 0.0
+       "credit": 1.65
       }
      }
     },
     {
      "parameter": "model",
      "source": "model",
+     "ident": 0,
      "score": {
-      "total": 3.9308,
+      "total": 4.8908,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -1219,7 +1121,7 @@
        "region": 0.0,
        "kin": 0.0,
        "recency": 0.0769,
-       "credit": 0.0
+       "credit": 0.8
       }
      }
     }
@@ -1229,6 +1131,19 @@
    "kind": "product",
    "ident": 14,
    "role": "draft",
+   "producer": "extend_draft",
+   "via": [
+    [
+     "draft",
+     "draft",
+     "extend_draft"
+    ],
+    [
+     "model",
+     "model",
+     null
+    ]
+   ],
    "regions": [
     "lang"
    ],
@@ -1243,29 +1158,78 @@
    "tick": 13,
    "agenda": [
     {
-     "capability": "finish_draft",
-     "promise": 6.475
+     "capability": "extend_draft",
+     "promise": 8.272
     },
     {
-     "capability": "extend_draft",
-     "promise": 6.102
+     "capability": "finish_draft",
+     "promise": 7.13
     },
     {
      "capability": "gates",
-     "promise": 3.229
+     "promise": 4.669
     }
    ]
   },
   {
    "kind": "call",
-   "capability": "finish_draft",
-   "promise": 6.475,
+   "capability": "extend_draft",
+   "promise": 8.272,
    "bindings": [
     {
      "parameter": "draft",
      "source": "draft",
+     "ident": 14,
      "score": {
-      "total": 4.7625,
+      "total": 6.805,
+      "parts": {
+       "type": 1.0,
+       "name": 1.0,
+       "body": 0.25,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 1.65
+      }
+     }
+    },
+    {
+     "parameter": "model",
+     "source": "model",
+     "ident": 0,
+     "score": {
+      "total": 4.8886,
+      "parts": {
+       "type": 1.0,
+       "name": 1.0,
+       "body": 1.0,
+       "focus": 1.0,
+       "region": 0.0,
+       "kin": 0.0,
+       "recency": 0.0714,
+       "credit": 0.8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "extend_draft",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "finish_draft",
+   "promise": 7.13,
+   "bindings": [
+    {
+     "parameter": "draft",
+     "source": "draft",
+     "ident": 14,
+     "score": {
+      "total": 5.3175,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -1274,7 +1238,7 @@
        "region": 1.0,
        "kin": 1.0,
        "recency": 0.5,
-       "credit": 0.0
+       "credit": 0.4625
       }
      }
     }
@@ -1284,6 +1248,14 @@
    "kind": "product",
    "ident": 15,
    "role": "reply",
+   "producer": "finish_draft",
+   "via": [
+    [
+     "draft",
+     "draft",
+     "extend_draft"
+    ]
+   ],
    "regions": [
     "lang"
    ],
@@ -1297,21 +1269,56 @@
    "tick": 14,
    "agenda": [
     {
+     "capability": "finish_draft",
+     "promise": 7.059
+    },
+    {
      "capability": "gates",
-     "promise": 3.227
+     "promise": 4.667
     }
    ]
   },
   {
    "kind": "call",
+   "capability": "finish_draft",
+   "promise": 7.059,
+   "bindings": [
+    {
+     "parameter": "draft",
+     "source": "draft",
+     "ident": 13,
+     "score": {
+      "total": 5.2175,
+      "parts": {
+       "type": 1.0,
+       "name": 1.0,
+       "body": 0.125,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.25,
+       "credit": 0.4625
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "finish_draft",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
    "capability": "gates",
-   "promise": 3.227,
+   "promise": 4.667,
    "bindings": [
     {
      "parameter": "world",
      "source": "world",
+     "ident": 1,
      "score": {
-      "total": 2.9267,
+      "total": 3.4667,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -1320,7 +1327,7 @@
        "region": 0.0,
        "kin": 0.0,
        "recency": 0.0667,
-       "credit": 0.0
+       "credit": 0.45
       }
      }
     }
@@ -1330,6 +1337,14 @@
    "kind": "product",
    "ident": 16,
    "role": "region",
+   "producer": "gates",
+   "via": [
+    [
+     "world",
+     "world",
+     null
+    ]
+   ],
    "regions": [
     "world"
    ],
@@ -1344,20 +1359,25 @@
    "agenda": [
     {
      "capability": "survey_region",
-     "promise": 4.796
+     "promise": 8.848
+    },
+    {
+     "capability": "finish_draft",
+     "promise": 7.055
     }
    ]
   },
   {
    "kind": "call",
    "capability": "survey_region",
-   "promise": 4.796,
+   "promise": 8.848,
    "bindings": [
     {
      "parameter": "region",
      "source": "region",
+     "ident": 16,
      "score": {
-      "total": 4.8429,
+      "total": 7.3269,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -1366,15 +1386,16 @@
        "region": 1.0,
        "kin": 1.0,
        "recency": 0.5,
-       "credit": 0.0
+       "credit": 2.07
       }
      }
     },
     {
      "parameter": "world",
      "source": "world",
+     "ident": 1,
      "score": {
-      "total": 3.925,
+      "total": 5.545,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -1383,7 +1404,7 @@
        "region": 0.0,
        "kin": 0.0,
        "recency": 0.0625,
-       "credit": 0.0
+       "credit": 1.35
       }
      }
     }
@@ -1393,6 +1414,19 @@
    "kind": "product",
    "ident": 17,
    "role": "region",
+   "producer": "survey_region",
+   "via": [
+    [
+     "region",
+     "region",
+     "gates"
+    ],
+    [
+     "world",
+     "world",
+     null
+    ]
+   ],
    "regions": [
     "world"
    ],
@@ -1406,6 +1440,19 @@
    "kind": "product",
    "ident": 18,
    "role": "region",
+   "producer": "survey_region",
+   "via": [
+    [
+     "region",
+     "region",
+     "gates"
+    ],
+    [
+     "world",
+     "world",
+     null
+    ]
+   ],
    "regions": [
     "world"
    ],
@@ -1419,6 +1466,19 @@
    "kind": "product",
    "ident": 19,
    "role": "region",
+   "producer": "survey_region",
+   "via": [
+    [
+     "region",
+     "region",
+     "gates"
+    ],
+    [
+     "world",
+     "world",
+     null
+    ]
+   ],
    "regions": [
     "world"
    ],
@@ -1433,71 +1493,26 @@
    "tick": 16,
    "agenda": [
     {
-     "capability": "extend_draft",
-     "promise": 5.619
-    },
-    {
      "capability": "survey_region",
-     "promise": 4.785
-    }
-   ]
-  },
-  {
-   "kind": "call",
-   "capability": "extend_draft",
-   "promise": 5.619,
-   "bindings": [
-    {
-     "parameter": "draft",
-     "source": "draft",
-     "score": {
-      "total": 3.98,
-      "parts": {
-       "type": 1.0,
-       "name": 1.0,
-       "body": 0.25,
-       "focus": 0.875,
-       "region": 0.0,
-       "kin": 1.0,
-       "recency": 0.2,
-       "credit": 0.0
-      }
-     }
+     "promise": 9.107
     },
     {
-     "parameter": "model",
-     "source": "model",
-     "score": {
-      "total": 3.9235,
-      "parts": {
-       "type": 1.0,
-       "name": 1.0,
-       "body": 1.0,
-       "focus": 1.0,
-       "region": 0.0,
-       "kin": 0.0,
-       "recency": 0.0588,
-       "credit": 0.0
-      }
-     }
+     "capability": "finish_draft",
+     "promise": 6.249
     }
    ]
-  },
-  {
-   "kind": "rejected",
-   "capability": "extend_draft",
-   "reason": "not applicable here (returned None)"
   },
   {
    "kind": "call",
    "capability": "survey_region",
-   "promise": 4.785,
+   "promise": 9.107,
    "bindings": [
     {
      "parameter": "region",
      "source": "region",
+     "ident": 19,
      "score": {
-      "total": 4.825,
+      "total": 7.849,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -1506,15 +1521,16 @@
        "region": 1.0,
        "kin": 1.0,
        "recency": 0.5,
-       "credit": 0.0
+       "credit": 2.52
       }
      }
     },
     {
      "parameter": "world",
      "source": "world",
+     "ident": 1,
      "score": {
-      "total": 3.9235,
+      "total": 5.5435,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -1523,7 +1539,7 @@
        "region": 0.0,
        "kin": 0.0,
        "recency": 0.0588,
-       "credit": 0.0
+       "credit": 1.35
       }
      }
     }
@@ -1533,6 +1549,19 @@
    "kind": "product",
    "ident": 20,
    "role": "fileref",
+   "producer": "survey_region",
+   "via": [
+    [
+     "region",
+     "region",
+     "survey_region"
+    ],
+    [
+     "world",
+     "world",
+     null
+    ]
+   ],
    "regions": [
     "world"
    ],
@@ -1548,24 +1577,29 @@
    "agenda": [
     {
      "capability": "survey_region",
-     "promise": 4.761
+     "promise": 9.083
     },
     {
      "capability": "read_file",
-     "promise": 4.159
+     "promise": 5.923
+    },
+    {
+     "capability": "finish_draft",
+     "promise": 5.524
     }
    ]
   },
   {
    "kind": "call",
    "capability": "survey_region",
-   "promise": 4.761,
+   "promise": 9.083,
    "bindings": [
     {
      "parameter": "region",
      "source": "region",
+     "ident": 18,
      "score": {
-      "total": 4.7583,
+      "total": 7.7823,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -1574,15 +1608,16 @@
        "region": 1.0,
        "kin": 1.0,
        "recency": 0.3333,
-       "credit": 0.0
+       "credit": 2.52
       }
      }
     },
     {
      "parameter": "world",
      "source": "world",
+     "ident": 1,
      "score": {
-      "total": 3.9222,
+      "total": 5.5422,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -1591,7 +1626,7 @@
        "region": 0.0,
        "kin": 0.0,
        "recency": 0.0556,
-       "credit": 0.0
+       "credit": 1.35
       }
      }
     }
@@ -1601,6 +1636,19 @@
    "kind": "product",
    "ident": 21,
    "role": "fileref",
+   "producer": "survey_region",
+   "via": [
+    [
+     "region",
+     "region",
+     "survey_region"
+    ],
+    [
+     "world",
+     "world",
+     null
+    ]
+   ],
    "regions": [
     "world"
    ],
@@ -1615,38 +1663,48 @@
    "tick": 18,
    "agenda": [
     {
+     "capability": "survey_region",
+     "promise": 9.063
+    },
+    {
      "capability": "read_file",
-     "promise": 4.157
+     "promise": 5.921
+    },
+    {
+     "capability": "finish_draft",
+     "promise": 5.52
     }
    ]
   },
   {
    "kind": "call",
-   "capability": "read_file",
-   "promise": 4.157,
+   "capability": "survey_region",
+   "promise": 9.063,
    "bindings": [
     {
-     "parameter": "ref",
-     "source": "fileref",
+     "parameter": "region",
+     "source": "region",
+     "ident": 17,
      "score": {
-      "total": 3.35,
+      "total": 7.749,
       "parts": {
        "type": 1.0,
-       "name": 0.0,
-       "body": 0.1,
+       "name": 1.0,
+       "body": 0.25,
        "focus": 1.0,
        "region": 1.0,
        "kin": 1.0,
-       "recency": 0.5,
-       "credit": 0.0
+       "recency": 0.25,
+       "credit": 2.52
       }
      }
     },
     {
      "parameter": "world",
      "source": "world",
+     "ident": 1,
      "score": {
-      "total": 3.9211,
+      "total": 5.5411,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -1655,7 +1713,7 @@
        "region": 0.0,
        "kin": 0.0,
        "recency": 0.0526,
-       "credit": 0.0
+       "credit": 1.35
       }
      }
     }
@@ -1664,40 +1722,379 @@
   {
    "kind": "product",
    "ident": 22,
-   "role": "document",
+   "role": "fileref",
+   "producer": "survey_region",
+   "via": [
+    [
+     "region",
+     "region",
+     "survey_region"
+    ],
+    [
+     "world",
+     "world",
+     null
+    ]
+   ],
    "regions": [
     "world"
    ],
    "parents": [
-    21,
+    17,
     1
    ],
-   "value": "Document(text='Spring tides come when the sun and moon pull together.\\nNeap tides are gent\u2026"
+   "value": "FileRef(path='/Users/wildoperator/thecatsat/vessel/samples/world/garden/beds.json', name='\u2026"
+  },
+  {
+   "kind": "product",
+   "ident": 23,
+   "role": "fileref",
+   "producer": "survey_region",
+   "via": [
+    [
+     "region",
+     "region",
+     "survey_region"
+    ],
+    [
+     "world",
+     "world",
+     null
+    ]
+   ],
+   "regions": [
+    "world"
+   ],
+   "parents": [
+    17,
+    1
+   ],
+   "value": "FileRef(path='/Users/wildoperator/thecatsat/vessel/samples/world/garden/compost.txt', name\u2026"
+  },
+  {
+   "kind": "product",
+   "ident": 24,
+   "role": "fileref",
+   "producer": "survey_region",
+   "via": [
+    [
+     "region",
+     "region",
+     "survey_region"
+    ],
+    [
+     "world",
+     "world",
+     null
+    ]
+   ],
+   "regions": [
+    "world"
+   ],
+   "parents": [
+    17,
+    1
+   ],
+   "value": "FileRef(path='/Users/wildoperator/thecatsat/vessel/samples/world/garden/rosemary.txt', nam\u2026"
   },
   {
    "kind": "round",
    "tick": 19,
    "agenda": [
     {
+     "capability": "read_file",
+     "promise": 5.917
+    },
+    {
+     "capability": "finish_draft",
+     "promise": 5.683
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "read_file",
+   "promise": 5.917,
+   "bindings": [
+    {
+     "parameter": "ref",
+     "source": "fileref",
+     "ident": 24,
+     "score": {
+      "total": 4.538,
+      "parts": {
+       "type": 1.0,
+       "name": 0.0,
+       "body": 0.1,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 0.99
+      }
+     }
+    },
+    {
+     "parameter": "world",
+     "source": "world",
+     "ident": 1,
+     "score": {
+      "total": 4.46,
+      "parts": {
+       "type": 1.0,
+       "name": 1.0,
+       "body": 1.0,
+       "focus": 1.0,
+       "region": 0.0,
+       "kin": 0.0,
+       "recency": 0.05,
+       "credit": 0.45
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 25,
+   "role": "document",
+   "producer": "read_file",
+   "via": [
+    [
+     "ref",
+     "fileref",
+     "survey_region"
+    ],
+    [
+     "world",
+     "world",
+     null
+    ]
+   ],
+   "regions": [
+    "world"
+   ],
+   "parents": [
+    24,
+    1
+   ],
+   "value": "Document(text='Rosemary prefers poor, sandy, well drained soil.\\nRosemary flowers are pale\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 20,
+   "agenda": [
+    {
+     "capability": "read_file",
+     "promise": 5.903
+    },
+    {
      "capability": "glean",
-     "promise": 4.261
+     "promise": 5.818
+    },
+    {
+     "capability": "finish_draft",
+     "promise": 5.68
+    },
+    {
+     "capability": "start_json",
+     "promise": 4.911
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "read_file",
+   "promise": 5.903,
+   "bindings": [
+    {
+     "parameter": "ref",
+     "source": "fileref",
+     "ident": 23,
+     "score": {
+      "total": 4.4713,
+      "parts": {
+       "type": 1.0,
+       "name": 0.0,
+       "body": 0.1,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.3333,
+       "credit": 0.99
+      }
+     }
+    },
+    {
+     "parameter": "world",
+     "source": "world",
+     "ident": 1,
+     "score": {
+      "total": 4.459,
+      "parts": {
+       "type": 1.0,
+       "name": 1.0,
+       "body": 1.0,
+       "focus": 1.0,
+       "region": 0.0,
+       "kin": 0.0,
+       "recency": 0.0476,
+       "credit": 0.45
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 26,
+   "role": "document",
+   "producer": "read_file",
+   "via": [
+    [
+     "ref",
+     "fileref",
+     "survey_region"
+    ],
+    [
+     "world",
+     "world",
+     null
+    ]
+   ],
+   "regions": [
+    "world"
+   ],
+   "parents": [
+    23,
+    1
+   ],
+   "value": "Document(text='Compost wants a balance of green cuttings and brown leaves.\\nTurn the compo\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 21,
+   "agenda": [
+    {
+     "capability": "read_file",
+     "promise": 5.891
+    },
+    {
+     "capability": "glean",
+     "promise": 5.818
+    },
+    {
+     "capability": "finish_draft",
+     "promise": 5.677
+    },
+    {
+     "capability": "start_json",
+     "promise": 4.911
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "read_file",
+   "promise": 5.891,
+   "bindings": [
+    {
+     "parameter": "ref",
+     "source": "fileref",
+     "ident": 22,
+     "score": {
+      "total": 4.438,
+      "parts": {
+       "type": 1.0,
+       "name": 0.0,
+       "body": 0.1,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.25,
+       "credit": 0.99
+      }
+     }
+    },
+    {
+     "parameter": "world",
+     "source": "world",
+     "ident": 1,
+     "score": {
+      "total": 4.4582,
+      "parts": {
+       "type": 1.0,
+       "name": 1.0,
+       "body": 1.0,
+       "focus": 1.0,
+       "region": 0.0,
+       "kin": 0.0,
+       "recency": 0.0455,
+       "credit": 0.45
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 27,
+   "role": "document",
+   "producer": "read_file",
+   "via": [
+    [
+     "ref",
+     "fileref",
+     "survey_region"
+    ],
+    [
+     "world",
+     "world",
+     null
+    ]
+   ],
+   "regions": [
+    "world"
+   ],
+   "parents": [
+    22,
+    1
+   ],
+   "value": "Document(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 22,
+   "agenda": [
+    {
+     "capability": "glean",
+     "promise": 5.818
     },
     {
      "capability": "read_file",
-     "promise": 4.128
+     "promise": 5.774
+    },
+    {
+     "capability": "finish_draft",
+     "promise": 5.675
+    },
+    {
+     "capability": "start_json",
+     "promise": 5.078
     }
    ]
   },
   {
    "kind": "call",
    "capability": "glean",
-   "promise": 4.261,
+   "promise": 5.818,
    "bindings": [
     {
      "parameter": "doc",
      "source": "document",
+     "ident": 27,
      "score": {
-      "total": 4.0,
+      "total": 4.828,
       "parts": {
        "type": 1.0,
        "name": 0.5,
@@ -1706,15 +2103,16 @@
        "region": 1.0,
        "kin": 1.0,
        "recency": 0.5,
-       "credit": 0.0
+       "credit": 0.69
       }
      }
     },
     {
      "parameter": "tokens",
      "source": "tokens",
+     "ident": 3,
      "score": {
-      "total": 3.0211,
+      "total": 4.107,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -1722,8 +2120,8 @@
        "focus": 0.0,
        "region": 0.0,
        "kin": 1.0,
-       "recency": 0.0526,
-       "credit": 0.0
+       "recency": 0.0455,
+       "credit": 0.9073
       }
      }
     }
@@ -1737,30 +2135,32 @@
   {
    "kind": "call",
    "capability": "read_file",
-   "promise": 4.128,
+   "promise": 5.774,
    "bindings": [
     {
      "parameter": "ref",
      "source": "fileref",
+     "ident": 21,
      "score": {
-      "total": 3.25,
+      "total": 4.2047,
       "parts": {
        "type": 1.0,
        "name": 0.0,
        "body": 0.1,
-       "focus": 1.0,
+       "focus": 0.8,
        "region": 1.0,
        "kin": 1.0,
-       "recency": 0.25,
-       "credit": 0.0
+       "recency": 0.1667,
+       "credit": 0.99
       }
      }
     },
     {
      "parameter": "world",
      "source": "world",
+     "ident": 1,
      "score": {
-      "total": 3.92,
+      "total": 4.4574,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -1768,8 +2168,8 @@
        "focus": 1.0,
        "region": 0.0,
        "kin": 0.0,
-       "recency": 0.05,
-       "credit": 0.0
+       "recency": 0.0435,
+       "credit": 0.45
       }
      }
     }
@@ -1777,8 +2177,160 @@
   },
   {
    "kind": "product",
-   "ident": 23,
+   "ident": 28,
    "role": "document",
+   "producer": "read_file",
+   "via": [
+    [
+     "ref",
+     "fileref",
+     "survey_region"
+    ],
+    [
+     "world",
+     "world",
+     null
+    ]
+   ],
+   "regions": [
+    "world"
+   ],
+   "parents": [
+    21,
+    1
+   ],
+   "value": "Document(text='Spring tides come when the sun and moon pull together.\\nNeap tides are gent\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 23,
+   "agenda": [
+    {
+     "capability": "glean",
+     "promise": 5.817
+    },
+    {
+     "capability": "read_file",
+     "promise": 5.762
+    },
+    {
+     "capability": "finish_draft",
+     "promise": 5.673
+    },
+    {
+     "capability": "start_json",
+     "promise": 5.011
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "glean",
+   "promise": 5.817,
+   "bindings": [
+    {
+     "parameter": "doc",
+     "source": "document",
+     "ident": 28,
+     "score": {
+      "total": 4.828,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 0.69
+      }
+     }
+    },
+    {
+     "parameter": "tokens",
+     "source": "tokens",
+     "ident": 3,
+     "score": {
+      "total": 4.1062,
+      "parts": {
+       "type": 1.0,
+       "name": 1.0,
+       "body": 0.2,
+       "focus": 0.0,
+       "region": 0.0,
+       "kin": 1.0,
+       "recency": 0.0435,
+       "credit": 0.9073
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "glean",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "read_file",
+   "promise": 5.762,
+   "bindings": [
+    {
+     "parameter": "ref",
+     "source": "fileref",
+     "ident": 20,
+     "score": {
+      "total": 4.188,
+      "parts": {
+       "type": 1.0,
+       "name": 0.0,
+       "body": 0.1,
+       "focus": 0.8,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.125,
+       "credit": 0.99
+      }
+     }
+    },
+    {
+     "parameter": "world",
+     "source": "world",
+     "ident": 1,
+     "score": {
+      "total": 4.4567,
+      "parts": {
+       "type": 1.0,
+       "name": 1.0,
+       "body": 1.0,
+       "focus": 1.0,
+       "region": 0.0,
+       "kin": 0.0,
+       "recency": 0.0417,
+       "credit": 0.45
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 29,
+   "role": "document",
+   "producer": "read_file",
+   "via": [
+    [
+     "ref",
+     "fileref",
+     "survey_region"
+    ],
+    [
+     "world",
+     "world",
+     null
+    ]
+   ],
    "regions": [
     "world"
    ],
@@ -1790,24 +2342,33 @@
   },
   {
    "kind": "round",
-   "tick": 20,
+   "tick": 24,
    "agenda": [
     {
      "capability": "glean",
-     "promise": 4.26
+     "promise": 5.817
+    },
+    {
+     "capability": "finish_draft",
+     "promise": 5.624
+    },
+    {
+     "capability": "start_json",
+     "promise": 4.978
     }
    ]
   },
   {
    "kind": "call",
    "capability": "glean",
-   "promise": 4.26,
+   "promise": 5.817,
    "bindings": [
     {
      "parameter": "doc",
      "source": "document",
+     "ident": 29,
      "score": {
-      "total": 4.0,
+      "total": 4.828,
       "parts": {
        "type": 1.0,
        "name": 0.5,
@@ -1816,15 +2377,16 @@
        "region": 1.0,
        "kin": 1.0,
        "recency": 0.5,
-       "credit": 0.0
+       "credit": 0.69
       }
      }
     },
     {
      "parameter": "tokens",
      "source": "tokens",
+     "ident": 3,
      "score": {
-      "total": 3.02,
+      "total": 4.1055,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -1832,8 +2394,8 @@
        "focus": 0.0,
        "region": 0.0,
        "kin": 1.0,
-       "recency": 0.05,
-       "credit": 0.0
+       "recency": 0.0417,
+       "credit": 0.9073
       }
      }
     }
@@ -1841,38 +2403,64 @@
   },
   {
    "kind": "product",
-   "ident": 24,
+   "ident": 30,
    "role": "material",
+   "producer": "glean",
+   "via": [
+    [
+     "doc",
+     "document",
+     "read_file"
+    ],
+    [
+     "tokens",
+     "tokens",
+     "tokenize"
+    ]
+   ],
    "regions": [
     "lang",
     "world"
    ],
    "parents": [
-    23,
+    29,
     3
    ],
    "value": "Material(sentences=(\"Halley's comet returns about every seventy six years.\",), origin='com\u2026"
   },
   {
    "kind": "round",
-   "tick": 21,
+   "tick": 25,
    "agenda": [
     {
      "capability": "quote_reply",
-     "promise": 7.707
+     "promise": 10.83
+    },
+    {
+     "capability": "glean",
+     "promise": 6.087
+    },
+    {
+     "capability": "finish_draft",
+     "promise": 5.973
+    },
+    {
+     "capability": "start_json",
+     "promise": 4.958
     }
    ]
   },
   {
    "kind": "call",
    "capability": "quote_reply",
-   "promise": 7.707,
+   "promise": 10.83,
    "bindings": [
     {
      "parameter": "material",
      "source": "material",
+     "ident": 30,
      "score": {
-      "total": 4.8667,
+      "total": 7.2415,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -1881,15 +2469,16 @@
        "region": 1.0,
        "kin": 1.0,
        "recency": 0.5,
-       "credit": 0.0
+       "credit": 1.979
       }
      }
     },
     {
      "parameter": "tokens",
      "source": "tokens",
+     "ident": 3,
      "score": {
-      "total": 3.619,
+      "total": 7.3429,
       "parts": {
        "type": 1.0,
        "name": 1.0,
@@ -1897,8 +2486,8 @@
        "focus": 0.0,
        "region": 1.0,
        "kin": 1.0,
-       "recency": 0.0476,
-       "credit": 0.0
+       "recency": 0.04,
+       "credit": 3.1058
       }
      }
     }
@@ -1906,21 +2495,3118 @@
   },
   {
    "kind": "product",
-   "ident": 25,
+   "ident": 31,
    "role": "reply",
+   "producer": "quote_reply",
+   "via": [
+    [
+     "material",
+     "material",
+     "glean"
+    ],
+    [
+     "tokens",
+     "tokens",
+     "tokenize"
+    ]
+   ],
    "regions": [
     "lang",
     "world"
    ],
    "parents": [
-    24,
+    30,
     3
    ],
    "value": "Reply(text=\"Halley's comet returns about every seventy six years.\", origin='comets.txt')"
   },
   {
+   "kind": "round",
+   "tick": 26,
+   "agenda": [
+    {
+     "capability": "finish_draft",
+     "promise": 6.006
+    },
+    {
+     "capability": "glean",
+     "promise": 5.997
+    },
+    {
+     "capability": "start_json",
+     "promise": 4.944
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "finish_draft",
+   "promise": 6.006,
+   "bindings": [
+    {
+     "parameter": "draft",
+     "source": "draft",
+     "ident": 6,
+     "score": {
+      "total": 4.1974,
+      "parts": {
+       "type": 1.0,
+       "name": 1.0,
+       "body": 0.25,
+       "focus": 0.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.0435,
+       "credit": 0.4625
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "finish_draft",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "glean",
+   "promise": 5.997,
+   "bindings": [
+    {
+     "parameter": "doc",
+     "source": "document",
+     "ident": 26,
+     "score": {
+      "total": 4.3518,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 0.6667,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.1429,
+       "credit": 0.69
+      }
+     }
+    },
+    {
+     "parameter": "tokens",
+     "source": "tokens",
+     "ident": 3,
+     "score": {
+      "total": 4.9042,
+      "parts": {
+       "type": 1.0,
+       "name": 1.0,
+       "body": 0.2,
+       "focus": 0.2,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.0385,
+       "credit": 0.9073
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "glean",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "start_json",
+   "promise": 4.944,
+   "bindings": [
+    {
+     "parameter": "doc",
+     "source": "document",
+     "ident": 27,
+     "score": {
+      "total": 4.5013,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.1667,
+       "credit": 0.39
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 32,
+   "role": "parse",
+   "producer": "start_json",
+   "via": [
+    [
+     "doc",
+     "document",
+     "read_file"
+    ]
+   ],
+   "regions": [
+    "world"
+   ],
+   "parents": [
+    27
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "neighborhood",
+   "modules": [
+    "vessel.model",
+    "vessel.world",
+    "vessel.lang",
+    "vessel.jsonread"
+   ]
+  },
+  {
+   "kind": "round",
+   "tick": 27,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 9.548
+    },
+    {
+     "capability": "take_string",
+     "promise": 8.263
+    },
+    {
+     "capability": "open_object",
+     "promise": 7.683
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.49
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.185
+    },
+    {
+     "capability": "glean",
+     "promise": 5.99
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 9.548,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 32,
+     "score": {
+      "total": 7.1547,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.49
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_key",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "take_string",
+   "promise": 8.263,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 32,
+     "score": {
+      "total": 6.088,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 1.74
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_string",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "open_object",
+   "promise": 7.683,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 32,
+     "score": {
+      "total": 6.0747,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 1.59
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 33,
+   "role": "parse",
+   "producer": "open_object",
+   "via": [
+    [
+     "state",
+     "parse",
+     "start_json"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    32
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 28,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 10.268
+    },
+    {
+     "capability": "take_string",
+     "promise": 8.263
+    },
+    {
+     "capability": "open_object",
+     "promise": 7.503
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.49
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.185
+    },
+    {
+     "capability": "glean",
+     "promise": 5.988
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 10.268,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 33,
+     "score": {
+      "total": 7.8747,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 3.09
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 34,
+   "role": "parse",
+   "producer": "take_key",
+   "via": [
+    [
+     "state",
+     "parse",
+     "open_object"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    33
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 29,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 9.548
+    },
+    {
+     "capability": "take_string",
+     "promise": 9.343
+    },
+    {
+     "capability": "open_object",
+     "promise": 8.043
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.49
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.185
+    },
+    {
+     "capability": "take_number",
+     "promise": 6.043
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 9.548,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 34,
+     "score": {
+      "total": 7.1547,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.49
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_key",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "take_string",
+   "promise": 9.343,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 34,
+     "score": {
+      "total": 7.168,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.64
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_string",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "open_object",
+   "promise": 8.043,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 34,
+     "score": {
+      "total": 6.4347,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 1.89
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 35,
+   "role": "parse",
+   "producer": "open_object",
+   "via": [
+    [
+     "state",
+     "parse",
+     "take_key"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    34
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 30,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 10.27
+    },
+    {
+     "capability": "take_string",
+     "promise": 8.263
+    },
+    {
+     "capability": "open_object",
+     "promise": 7.503
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.49
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.185
+    },
+    {
+     "capability": "take_number",
+     "promise": 5.976
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 10.27,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 35,
+     "score": {
+      "total": 7.8747,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 3.09
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 36,
+   "role": "parse",
+   "producer": "take_key",
+   "via": [
+    [
+     "state",
+     "parse",
+     "open_object"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    35
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 31,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 9.63
+    },
+    {
+     "capability": "take_string",
+     "promise": 9.343
+    },
+    {
+     "capability": "open_object",
+     "promise": 8.11
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.57
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.255
+    },
+    {
+     "capability": "take_number",
+     "promise": 6.043
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 9.63,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 36,
+     "score": {
+      "total": 7.1547,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.49
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_key",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "take_string",
+   "promise": 9.343,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 36,
+     "score": {
+      "total": 7.168,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.64
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_string",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "open_object",
+   "promise": 8.11,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 36,
+     "score": {
+      "total": 6.4347,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 1.89
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 37,
+   "role": "parse",
+   "producer": "open_object",
+   "via": [
+    [
+     "state",
+     "parse",
+     "take_key"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    36
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 32,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 10.35
+    },
+    {
+     "capability": "take_string",
+     "promise": 8.263
+    },
+    {
+     "capability": "open_object",
+     "promise": 7.57
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.57
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.255
+    },
+    {
+     "capability": "take_number",
+     "promise": 5.976
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 10.35,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 37,
+     "score": {
+      "total": 7.8747,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 3.09
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 38,
+   "role": "parse",
+   "producer": "take_key",
+   "via": [
+    [
+     "state",
+     "parse",
+     "open_object"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    37
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 33,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 9.63
+    },
+    {
+     "capability": "take_string",
+     "promise": 9.343
+    },
+    {
+     "capability": "open_object",
+     "promise": 8.11
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.57
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.255
+    },
+    {
+     "capability": "take_number",
+     "promise": 6.043
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 9.63,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 38,
+     "score": {
+      "total": 7.1547,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.49
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_key",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "take_string",
+   "promise": 9.343,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 38,
+     "score": {
+      "total": 7.168,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.64
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 39,
+   "role": "parse",
+   "producer": "take_string",
+   "via": [
+    [
+     "state",
+     "parse",
+     "take_key"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    38
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 34,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 10.35
+    },
+    {
+     "capability": "take_string",
+     "promise": 8.263
+    },
+    {
+     "capability": "open_object",
+     "promise": 8.043
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.93
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.255
+    },
+    {
+     "capability": "take_number",
+     "promise": 5.976
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 10.35,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 39,
+     "score": {
+      "total": 7.8747,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 3.09
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 40,
+   "role": "parse",
+   "producer": "take_key",
+   "via": [
+    [
+     "state",
+     "parse",
+     "take_string"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    39
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 35,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 9.63
+    },
+    {
+     "capability": "take_string",
+     "promise": 9.343
+    },
+    {
+     "capability": "open_object",
+     "promise": 8.11
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.863
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.255
+    },
+    {
+     "capability": "take_number",
+     "promise": 6.043
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 9.63,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 40,
+     "score": {
+      "total": 7.1547,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.49
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_key",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "take_string",
+   "promise": 9.343,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 40,
+     "score": {
+      "total": 7.168,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.64
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 41,
+   "role": "parse",
+   "producer": "take_string",
+   "via": [
+    [
+     "state",
+     "parse",
+     "take_key"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    40
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 36,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 10.35
+    },
+    {
+     "capability": "take_string",
+     "promise": 8.263
+    },
+    {
+     "capability": "open_object",
+     "promise": 8.043
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.93
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.255
+    },
+    {
+     "capability": "take_number",
+     "promise": 5.976
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 10.35,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 41,
+     "score": {
+      "total": 7.8747,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 3.09
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 42,
+   "role": "parse",
+   "producer": "take_key",
+   "via": [
+    [
+     "state",
+     "parse",
+     "take_string"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    41
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 37,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 9.63
+    },
+    {
+     "capability": "take_string",
+     "promise": 9.343
+    },
+    {
+     "capability": "open_object",
+     "promise": 8.11
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.863
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.255
+    },
+    {
+     "capability": "take_number",
+     "promise": 6.043
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 9.63,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 42,
+     "score": {
+      "total": 7.1547,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.49
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_key",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "take_string",
+   "promise": 9.343,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 42,
+     "score": {
+      "total": 7.168,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.64
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 43,
+   "role": "parse",
+   "producer": "take_string",
+   "via": [
+    [
+     "state",
+     "parse",
+     "take_key"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    42
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 38,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 10.35
+    },
+    {
+     "capability": "take_string",
+     "promise": 8.263
+    },
+    {
+     "capability": "open_object",
+     "promise": 8.043
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.93
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.255
+    },
+    {
+     "capability": "take_number",
+     "promise": 5.976
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 10.35,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 43,
+     "score": {
+      "total": 7.8747,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 3.09
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_key",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "take_string",
+   "promise": 8.263,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 43,
+     "score": {
+      "total": 6.088,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 1.74
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_string",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "open_object",
+   "promise": 8.043,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 42,
+     "score": {
+      "total": 6.368,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.3333,
+       "credit": 1.89
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "open_object",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "close_object",
+   "promise": 7.93,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 43,
+     "score": {
+      "total": 6.2547,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 1.74
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 44,
+   "role": "parse",
+   "producer": "close_object",
+   "via": [
+    [
+     "state",
+     "parse",
+     "take_string"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    43
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 39,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 9.99
+    },
+    {
+     "capability": "take_string",
+     "promise": 8.263
+    },
+    {
+     "capability": "open_object",
+     "promise": 7.976
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.81
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.435
+    },
+    {
+     "capability": "take_number",
+     "promise": 5.943
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 9.99,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 44,
+     "score": {
+      "total": 7.5147,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.79
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 45,
+   "role": "parse",
+   "producer": "take_key",
+   "via": [
+    [
+     "state",
+     "parse",
+     "close_object"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    44
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 40,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 9.63
+    },
+    {
+     "capability": "take_string",
+     "promise": 9.343
+    },
+    {
+     "capability": "open_object",
+     "promise": 8.11
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.796
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.368
+    },
+    {
+     "capability": "take_number",
+     "promise": 6.043
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 9.63,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 45,
+     "score": {
+      "total": 7.1547,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.49
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_key",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "take_string",
+   "promise": 9.343,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 45,
+     "score": {
+      "total": 7.168,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.64
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_string",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "open_object",
+   "promise": 8.11,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 45,
+     "score": {
+      "total": 6.4347,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 1.89
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 46,
+   "role": "parse",
+   "producer": "open_object",
+   "via": [
+    [
+     "state",
+     "parse",
+     "take_key"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    45
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 41,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 10.35
+    },
+    {
+     "capability": "take_string",
+     "promise": 8.263
+    },
+    {
+     "capability": "open_object",
+     "promise": 7.96
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.787
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.335
+    },
+    {
+     "capability": "take_number",
+     "promise": 5.976
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 10.35,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 46,
+     "score": {
+      "total": 7.8747,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 3.09
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 47,
+   "role": "parse",
+   "producer": "take_key",
+   "via": [
+    [
+     "state",
+     "parse",
+     "open_object"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    46
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 42,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 9.63
+    },
+    {
+     "capability": "take_string",
+     "promise": 9.343
+    },
+    {
+     "capability": "open_object",
+     "promise": 8.11
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.78
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.315
+    },
+    {
+     "capability": "take_number",
+     "promise": 6.043
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 9.63,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 47,
+     "score": {
+      "total": 7.1547,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.49
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_key",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "take_string",
+   "promise": 9.343,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 47,
+     "score": {
+      "total": 7.168,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.64
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 48,
+   "role": "parse",
+   "producer": "take_string",
+   "via": [
+    [
+     "state",
+     "parse",
+     "take_key"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    47
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 43,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 10.35
+    },
+    {
+     "capability": "take_string",
+     "promise": 8.263
+    },
+    {
+     "capability": "open_object",
+     "promise": 8.043
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.93
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.301
+    },
+    {
+     "capability": "take_number",
+     "promise": 5.976
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 10.35,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 48,
+     "score": {
+      "total": 7.8747,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 3.09
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 49,
+   "role": "parse",
+   "producer": "take_key",
+   "via": [
+    [
+     "state",
+     "parse",
+     "take_string"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    48
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 44,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 9.63
+    },
+    {
+     "capability": "take_string",
+     "promise": 9.343
+    },
+    {
+     "capability": "open_object",
+     "promise": 8.11
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.863
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.292
+    },
+    {
+     "capability": "take_number",
+     "promise": 6.043
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 9.63,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 49,
+     "score": {
+      "total": 7.1547,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.49
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_key",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "take_string",
+   "promise": 9.343,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 49,
+     "score": {
+      "total": 7.168,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.64
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 50,
+   "role": "parse",
+   "producer": "take_string",
+   "via": [
+    [
+     "state",
+     "parse",
+     "take_key"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    49
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 45,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 10.35
+    },
+    {
+     "capability": "take_string",
+     "promise": 8.263
+    },
+    {
+     "capability": "open_object",
+     "promise": 8.043
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.93
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.285
+    },
+    {
+     "capability": "take_number",
+     "promise": 5.976
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 10.35,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 50,
+     "score": {
+      "total": 7.8747,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 3.09
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 51,
+   "role": "parse",
+   "producer": "take_key",
+   "via": [
+    [
+     "state",
+     "parse",
+     "take_string"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    50
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 46,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 9.63
+    },
+    {
+     "capability": "take_string",
+     "promise": 9.343
+    },
+    {
+     "capability": "open_object",
+     "promise": 8.11
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.863
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.279
+    },
+    {
+     "capability": "take_number",
+     "promise": 6.043
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 9.63,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 51,
+     "score": {
+      "total": 7.1547,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.49
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_key",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "take_string",
+   "promise": 9.343,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 51,
+     "score": {
+      "total": 7.168,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.64
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 52,
+   "role": "parse",
+   "producer": "take_string",
+   "via": [
+    [
+     "state",
+     "parse",
+     "take_key"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    51
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 47,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 10.35
+    },
+    {
+     "capability": "take_string",
+     "promise": 8.263
+    },
+    {
+     "capability": "open_object",
+     "promise": 8.043
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.93
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.275
+    },
+    {
+     "capability": "take_number",
+     "promise": 5.976
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 10.35,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 52,
+     "score": {
+      "total": 7.8747,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 3.09
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_key",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "take_string",
+   "promise": 8.263,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 52,
+     "score": {
+      "total": 6.088,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 1.74
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_string",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "open_object",
+   "promise": 8.043,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 51,
+     "score": {
+      "total": 6.368,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.3333,
+       "credit": 1.89
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "open_object",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "close_object",
+   "promise": 7.93,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 52,
+     "score": {
+      "total": 6.2547,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 1.74
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "product",
+   "ident": 53,
+   "role": "parse",
+   "producer": "close_object",
+   "via": [
+    [
+     "state",
+     "parse",
+     "take_string"
+    ]
+   ],
+   "regions": [
+    "jsonread",
+    "world"
+   ],
+   "parents": [
+    52
+   ],
+   "value": "Parse(text='{\\n  \"beds\": {\\n    \"rosemary\": {\"soil\": \"sandy\", \"sun\": \"full\", \"water\": \"spa\u2026"
+  },
+  {
+   "kind": "round",
+   "tick": 48,
+   "agenda": [
+    {
+     "capability": "take_key",
+     "promise": 9.99
+    },
+    {
+     "capability": "take_string",
+     "promise": 8.263
+    },
+    {
+     "capability": "open_object",
+     "promise": 7.976
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.81
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.435
+    },
+    {
+     "capability": "take_number",
+     "promise": 5.943
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_key",
+   "promise": 9.99,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 53,
+     "score": {
+      "total": 7.5147,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 2.79
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_key",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "take_string",
+   "promise": 8.263,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 53,
+     "score": {
+      "total": 6.088,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 1.74
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_string",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "open_object",
+   "promise": 7.976,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 49,
+     "score": {
+      "total": 6.3013,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.1667,
+       "credit": 1.89
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "open_object",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "close_object",
+   "promise": 7.81,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 50,
+     "score": {
+      "total": 6.1347,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.2,
+       "credit": 1.74
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "close_object",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "finish_json",
+   "promise": 6.435,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 53,
+     "score": {
+      "total": 5.5347,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 1.14
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "finish_json",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "take_number",
+   "promise": 5.943,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 51,
+     "score": {
+      "total": 5.268,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.25,
+       "credit": 1.14
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_number",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "take_word",
+   "promise": 5.943,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 51,
+     "score": {
+      "total": 5.268,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.25,
+       "credit": 1.14
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_word",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "open_array",
+   "promise": 5.65,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 53,
+     "score": {
+      "total": 5.1747,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 0.84
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "open_array",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "close_array",
+   "promise": 5.65,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 53,
+     "score": {
+      "total": 5.1747,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.5,
+       "credit": 0.84
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "close_array",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "finish_draft",
+   "promise": 5.34,
+   "bindings": [
+    {
+     "parameter": "draft",
+     "source": "draft",
+     "ident": 9,
+     "score": {
+      "total": 3.5645,
+      "parts": {
+       "type": 1.0,
+       "name": 1.0,
+       "body": 0.2,
+       "focus": 0.0,
+       "region": 0.0,
+       "kin": 1.0,
+       "recency": 0.0238,
+       "credit": 0.4625
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "finish_draft",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "glean",
+   "promise": 5.219,
+   "bindings": [
+    {
+     "parameter": "doc",
+     "source": "document",
+     "ident": 25,
+     "score": {
+      "total": 3.6413,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 0.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.0333,
+       "credit": 0.69
+      }
+     }
+    },
+    {
+     "parameter": "tokens",
+     "source": "tokens",
+     "ident": 3,
+     "score": {
+      "total": 4.0972,
+      "parts": {
+       "type": 1.0,
+       "name": 1.0,
+       "body": 0.2,
+       "focus": 0.0,
+       "region": 0.0,
+       "kin": 1.0,
+       "recency": 0.0208,
+       "credit": 0.9073
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "glean",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "start_json",
+   "promise": 4.158,
+   "bindings": [
+    {
+     "parameter": "doc",
+     "source": "document",
+     "ident": 29,
+     "score": {
+      "total": 3.2834,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 0.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.0385,
+       "credit": 0.39
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "start_json",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "round",
+   "tick": 48,
+   "agenda": [
+    {
+     "capability": "take_string",
+     "promise": 8.143
+    },
+    {
+     "capability": "open_object",
+     "promise": 7.96
+    },
+    {
+     "capability": "close_object",
+     "promise": 7.787
+    },
+    {
+     "capability": "finish_json",
+     "promise": 6.271
+    },
+    {
+     "capability": "take_number",
+     "promise": 5.91
+    },
+    {
+     "capability": "take_word",
+     "promise": 5.91
+    }
+   ]
+  },
+  {
+   "kind": "call",
+   "capability": "take_string",
+   "promise": 8.143,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 50,
+     "score": {
+      "total": 5.968,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.2,
+       "credit": 1.74
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_string",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "open_object",
+   "promise": 7.96,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 47,
+     "score": {
+      "total": 6.2847,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.125,
+       "credit": 1.89
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "open_object",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "close_object",
+   "promise": 7.787,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 48,
+     "score": {
+      "total": 6.1118,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.1429,
+       "credit": 1.74
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "close_object",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "finish_json",
+   "promise": 6.271,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 44,
+     "score": {
+      "total": 5.371,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.0909,
+       "credit": 1.14
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "finish_json",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "take_number",
+   "promise": 5.91,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 49,
+     "score": {
+      "total": 5.2347,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.1667,
+       "credit": 1.14
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_number",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "take_word",
+   "promise": 5.91,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 49,
+     "score": {
+      "total": 5.2347,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.1667,
+       "credit": 1.14
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "take_word",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "open_array",
+   "promise": 5.583,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 52,
+     "score": {
+      "total": 5.108,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.3333,
+       "credit": 0.84
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "open_array",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "close_array",
+   "promise": 5.583,
+   "bindings": [
+    {
+     "parameter": "state",
+     "source": "parse",
+     "ident": 52,
+     "score": {
+      "total": 5.108,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.3333,
+       "focus": 1.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.3333,
+       "credit": 0.84
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "close_array",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "finish_draft",
+   "promise": 5.339,
+   "bindings": [
+    {
+     "parameter": "draft",
+     "source": "draft",
+     "ident": 8,
+     "score": {
+      "total": 3.5643,
+      "parts": {
+       "type": 1.0,
+       "name": 1.0,
+       "body": 0.2,
+       "focus": 0.0,
+       "region": 0.0,
+       "kin": 1.0,
+       "recency": 0.0233,
+       "credit": 0.4625
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "finish_draft",
+   "reason": "not applicable here (returned None)"
+  },
+  {
+   "kind": "call",
+   "capability": "start_json",
+   "promise": 4.158,
+   "bindings": [
+    {
+     "parameter": "doc",
+     "source": "document",
+     "ident": 28,
+     "score": {
+      "total": 3.2828,
+      "parts": {
+       "type": 1.0,
+       "name": 0.5,
+       "body": 0.0,
+       "focus": 0.0,
+       "region": 1.0,
+       "kin": 1.0,
+       "recency": 0.037,
+       "credit": 0.39
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "rejected",
+   "capability": "start_json",
+   "reason": "not applicable here (returned None)"
+  },
+  {
    "kind": "won",
-   "ident": 25,
+   "ident": 31,
    "producer": "quote_reply"
   }
  ]

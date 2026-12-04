@@ -36,6 +36,37 @@ class TrainingInfluenceTest(unittest.TestCase):
         self.assertGreater(model.credit.get("quote_reply", 0.0), 0.0)
         self.assertGreater(model.credit.get("recall", 0.0), 0.0)
 
+    def test_rehearsal_earns_world_navigation_credit(self):
+        """Field exercises teach which ground is promising: the world route
+        and its actual wirings earn credit, with nothing configured."""
+        model = trained()
+        for capability in ("gates", "survey_region", "read_file", "glean"):
+            self.assertGreater(model.credit.get(capability, 0.0), 0.0,
+                               capability)
+        self.assertTrue(any("<" in key for key in model.credit),
+                        "no provenance affinities learned")
+        self.assertGreater(model.credit.get("role=document", 0.0), 0.0)
+        self.assertIn("glean:doc<read_file", model.credit)
+
+    def test_learned_affinities_shorten_the_world_journey(self):
+        """Navigation credit makes exploration cheaper without changing the
+        destination — learned ground, not a memorized path."""
+        model = trained()
+        blank = Model(seed=model.seed, starts=model.starts,
+                      transitions=model.transitions, affinity=model.affinity,
+                      lessons=model.lessons)        # same language, no credit
+        roots = (str(SAMPLES / "world"),)
+        question = "how often does halley return"
+        taught = Machine(model, roots)
+        taught_reply, taught_trace = taught.respond(taught.conversation(),
+                                                    question)
+        naive = Machine(blank, roots)
+        naive_reply, naive_trace = naive.respond(naive.conversation(),
+                                                 question)
+        self.assertEqual(taught_reply, naive_reply)
+        self.assertLess(taught_trace.counters["calls"],
+                        naive_trace.counters["calls"])
+
     def test_credit_changes_the_journey_not_just_the_words(self):
         """The same medium navigates to different winners under different
         learned credit; the choice is steered, not hard-coded."""

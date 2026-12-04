@@ -111,6 +111,19 @@ class BoundedExplorationTest(unittest.TestCase):
         self.assertLessEqual(out.trace.counters["calls"], budget.calls)
 
 
+class CueDiscoveryTest(unittest.TestCase):
+    """No declared capabilities at all: the composer finds them from the
+    modules that define what is on the heap and what is sought."""
+
+    def test_compose_with_no_capability_list(self):
+        out = compose(toy.Crop, kitchen(toy.Pile(1)))
+        self.assertEqual(out.value.amount, 50)
+
+    def test_module_constants_arrive_through_the_same_cue(self):
+        out = compose(toy.Card, kitchen(toy.Flour(300), toy.Water(200)))
+        self.assertIn("hello from toyland", out.value.text)
+
+
 class ResultNotRouteTest(unittest.TestCase):
     """Criterion 14: different journeys may validly reach the result; assert
     the destination, never the exact trace."""

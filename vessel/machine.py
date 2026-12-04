@@ -1,9 +1,12 @@
-"""A thin entry point. Conversations are heaps; behavior lives in the medium."""
+"""A thin entry point. Conversations are heaps; behavior lives in the medium.
+
+The machine declares no capabilities: the composer discovers them from the
+modules that define whatever is on the heap — the model, the world, the
+prompt. Adding material changes behavior; code wiring does not."""
 from __future__ import annotations
 
-from .compose import Budget, Missing, Trace, compose, discover
+from .compose import Budget, Missing, Trace, compose
 from .heap import Heap
-from . import lang, world as habitat
 from .lang import Draft, Material, Prompt, Reply, Tokens
 from .model import Model
 from .world import World
@@ -14,7 +17,6 @@ fallback = "I have nothing nearby for that yet."
 class Machine:
     def __init__(self, model: Model, roots: tuple[str, ...] = ()):
         self.model = model
-        self.caps, self.consts = discover(lang, habitat)
         self.world = World.at(*roots) if roots else None
 
     def conversation(self, scope: str = "conversation") -> Heap:
@@ -39,9 +41,8 @@ class Machine:
         else:
             heap.add(Prompt(text), "prompt")
         try:
-            outcome = compose(Reply, heap, self.caps, self.consts,
-                              credit=self.model.credit,
-                              budget=budget or Budget(calls=220))
+            outcome = compose(Reply, heap, credit=self.model.credit,
+                              budget=budget or Budget(calls=640, patience=96))
             return outcome.value.text, outcome.trace
         except Missing as error:
             return fallback, error.trace or Trace(Reply, heap.scope)

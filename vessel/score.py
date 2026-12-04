@@ -131,6 +131,7 @@ def proximity(entity: Entity, parameter: str, annotation: Any,
     cap_name = getattr(capability, "name", str(capability))
     body_terms = getattr(capability, "body_terms", frozenset())
     credit = (ctx.credit.get(f"{cap_name}:{parameter}={entity.role}", 0.0)
+              + ctx.credit.get(f"{cap_name}:{parameter}<{entity.producer}", 0.0)
               + 0.5 * ctx.credit.get(f"role={entity.role}", 0.0))
     parts = (
         ("type", 1.0 if exact else 0.6),
