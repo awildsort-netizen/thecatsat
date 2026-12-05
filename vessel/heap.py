@@ -3,12 +3,18 @@
 Entities carry identity, provenance, locality tags and recency. A heap is one
 conversation-scoped medium; nothing here is global. Values are treated as
 immutable; `update` supersedes an entity while keeping its lineage visible.
+
+Locality is a data structure here, not just a score: entities live in
+type-ordered neighborhoods so a capability can see its nearby candidates
+without the heap ever being scanned whole.
 """
 from __future__ import annotations
 
 import re
+import types
 from dataclasses import dataclass, fields, is_dataclass
-from typing import Any
+from functools import cached_property
+from typing import Any, Union, get_args, get_origin
 
 _WORD = re.compile(r"[a-z0-9]+")
 
@@ -26,6 +32,9 @@ def terms(text: str) -> frozenset[str]:
 
 def fingerprint(value: Any, limit: int = 64) -> tuple:
     """Stable structural digest used for no-new-information detection."""
+    if isinstance(value, str):
+        # Long texts digest by identity-grade summary, never a full repr.
+        return ("str", len(value), value[:80], hash(value))
     if is_dataclass(value) and not isinstance(value, type):
         return (type(value).__name__,
                 tuple((f.name, fingerprint(getattr(value, f.name), limit))
@@ -43,6 +52,52 @@ def fingerprint(value: Any, limit: int = 64) -> tuple:
     return (type(value).__name__, repr(value)[:400])
 
 
+def compatible(value: Any, annotation: Any) -> bool:
+    if annotation in (Any, object):
+        return True
+    if annotation is None:
+        annotation = type(None)
+    origin = get_origin(annotation)
+    if origin in (Union, types.UnionType):
+        return any(compatible(value, a) for a in get_args(annotation))
+    if origin in (list, tuple, set):
+        if not isinstance(value, origin):
+            return False
+        args = [a for a in get_args(annotation) if a is not Ellipsis]
+        return all(compatible(v, args[0]) for v in value) if args else True
+    try:
+        # A bool is not a numeric configuration value merely because Python
+        # makes it a subclass of int.
+        return isinstance(value, annotation) and not (
+            annotation in (int, float) and isinstance(value, bool))
+    except TypeError:
+        return False
+
+
+def _kind_fits(kind: type, annotation: Any) -> bool | None:
+    """Type-level fit for a whole neighborhood; None means ask per value."""
+    if annotation in (Any, object):
+        return True
+    if annotation is None:
+        annotation = type(None)
+    origin = get_origin(annotation)
+    if origin in (Union, types.UnionType):
+        votes = [_kind_fits(kind, a) for a in get_args(annotation)]
+        if any(v is True for v in votes):
+            return True
+        return None if any(v is None for v in votes) else False
+    if origin in (list, tuple, set):
+        if not issubclass(kind, origin):
+            return False
+        return None if get_args(annotation) else True
+    try:
+        if annotation in (int, float) and issubclass(kind, bool):
+            return False
+        return issubclass(kind, annotation)
+    except TypeError:
+        return None
+
+
 @dataclass(frozen=True)
 class Entity:
     """A value present in the situation, with identity and provenance."""
@@ -55,6 +110,10 @@ class Entity:
     regions: frozenset[str]      # inherited locality tags
 
     def term_set(self) -> frozenset[str]:
+        return self._terms
+
+    @cached_property
+    def _terms(self) -> frozenset[str]:
         own = terms(self.role)
         value = self.value
         if isinstance(value, str):
@@ -83,6 +142,9 @@ class Heap:
         self._tick = 0
         self._digest_of: dict[int, tuple] = {}
         self._live_digests: dict[tuple, int] = {}
+        self._neighborhoods: dict[type, list[Entity]] = {}
+        self._fit: dict[tuple[type, Any], bool | None] = {}
+        self._live_cache: tuple[Entity, ...] | None = None
 
     def __len__(self) -> int:
         return len(self.live())
@@ -103,6 +165,8 @@ class Heap:
         digest = (type(value).__name__, fingerprint(value))
         self._digest_of[entity.ident] = digest
         self._live_digests[digest] = self._live_digests.get(digest, 0) + 1
+        self._neighborhoods.setdefault(type(value), []).append(entity)
+        self._live_cache = None
         return entity
 
     def derive(self, value: Any, role: str, parents: tuple[Entity, ...],
@@ -125,6 +189,7 @@ class Heap:
         if entity.ident in self._superseded:
             return
         self._superseded.add(entity.ident)
+        self._live_cache = None
         digest = self._digest_of[entity.ident]
         remaining = self._live_digests.get(digest, 0) - 1
         if remaining > 0:
@@ -133,7 +198,37 @@ class Heap:
             self._live_digests.pop(digest, None)
 
     def live(self) -> tuple[Entity, ...]:
-        return tuple(e for e in self._entities if e.ident not in self._superseded)
+        if self._live_cache is None:
+            self._live_cache = tuple(e for e in self._entities
+                                     if e.ident not in self._superseded)
+        return self._live_cache
+
+    def recent(self, annotation: Any, k: int) -> list[Entity]:
+        """The local horizon for one request: newest fitting entities, found
+        through type neighborhoods rather than a scan of the whole heap."""
+        gathered: list[Entity] = []
+        for kind, neighborhood in self._neighborhoods.items():
+            key = (kind, annotation)
+            try:
+                decided = self._fit[key]
+            except KeyError:
+                decided = self._fit[key] = _kind_fits(kind, annotation)
+            except TypeError:
+                decided = _kind_fits(kind, annotation)
+            if decided is False:
+                continue
+            taken = 0
+            for entity in reversed(neighborhood):
+                if entity.ident in self._superseded:
+                    continue
+                if decided is None and not compatible(entity.value, annotation):
+                    continue
+                gathered.append(entity)
+                taken += 1
+                if taken >= k:
+                    break
+        gathered.sort(key=lambda e: e.ident, reverse=True)
+        return gathered[:k]
 
     def get(self, ident: int) -> Entity:
         return self._entities[ident]

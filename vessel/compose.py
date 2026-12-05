@@ -20,6 +20,7 @@ from functools import lru_cache
 from typing import Any, get_type_hints
 
 from .heap import Entity, Heap, terms
+from .groove import carve
 from .score import (Context, Score, absence, compatible, overlap, provides,
                     proximity, type_fits, unwrap_optional)
 
@@ -49,6 +50,7 @@ class Capability:
     returns: Any
     module: str
     body_terms: frozenset[str]
+    anatomy: tuple[tuple[str, Any, bool], ...] = ()  # (name, core, optional)
 
     @property
     def returns_core(self) -> Any:
@@ -94,12 +96,13 @@ def discover(*modules) -> tuple[tuple[Capability, ...], tuple[Constant, ...]]:
                 if any(p.name not in hints for p in sig.parameters.values()):
                     continue
                 params = tuple((p, hints[p]) for p in sig.parameters)
+                anatomy = tuple((p, *unwrap_optional(a)) for p, a in params)
                 code = obj.__code__
                 body = frozenset().union(terms(name),
                                          *(terms(n) for n in code.co_names),
                                          *(terms(n) for n in code.co_varnames))
                 caps.append(Capability(name, obj, params, hints["return"],
-                                       short, body))
+                                       short, body, anatomy))
             elif (isinstance(obj, (str, int, float)) and not isinstance(obj, bool)
                   and name.islower()):
                 consts.append(Constant(name, obj, short))
@@ -137,9 +140,9 @@ def distances(caps: tuple[Capability, ...], goal: Any) -> dict[str, float]:
         for cap in caps:
             feeds = [dist[other.name] + 1 for other in caps
                      if dist[other.name] < math.inf
-                     and any(type_fits(p, unwrap_optional(a)[0])
+                     and any(type_fits(p, core)
                              for p in provides(cap.returns_core)
-                             for _, a in other.params)]
+                             for _, core, _ in other.anatomy)]
             best = min(feeds, default=math.inf)
             if best < dist[cap.name]:
                 dist[cap.name] = best
@@ -162,7 +165,8 @@ class Trace:
         self.limit = limit
         self.events: list[dict] = []
         self.counters = {"calls": 0, "considered": 0, "widest": 0,
-                         "rejected": 0, "no_information": 0, "products": 0}
+                         "rejected": 0, "no_information": 0, "products": 0,
+                         "groove": 0}
         self.winner: dict | None = None
 
     def note(self, kind: str, **data) -> None:
@@ -202,13 +206,10 @@ class Bound:
         return "absent"
 
 
-def _candidates(parameter: str, annotation: Any, cap: Capability, heap: Heap,
-                consts: tuple[Constant, ...], ctx: Context,
+def _candidates(parameter: str, core: Any, allows_none: bool, cap: Capability,
+                heap: Heap, consts: tuple[Constant, ...], ctx: Context,
                 budget: Budget, trace: Trace) -> list[Bound]:
-    core, allows_none = unwrap_optional(annotation)
-    pool = [e for e in heap.live() if compatible(e.value, core)]
-    pool.sort(key=lambda e: (e.tick, e.ident), reverse=True)
-    pool = pool[:budget.horizon]            # the local horizon, not the world
+    pool = heap.recent(core, budget.horizon)    # the local horizon, not the world
     found = [Bound(parameter, e, proximity(e, parameter, core, cap, ctx))
              for e in pool]
     for const in consts:
@@ -230,8 +231,9 @@ def _bindings(cap: Capability, heap: Heap, consts: tuple[Constant, ...],
               ctx: Context, budget: Budget, attempted: set, trace: Trace):
     """Best unattempted binding combination for this capability, if any."""
     per_param: list[list[Bound]] = []
-    for parameter, annotation in cap.params:
-        options = _candidates(parameter, annotation, cap, heap, consts, ctx,
+    for parameter, core, allows_none in cap.anatomy:
+        options = _candidates(parameter, core, allows_none, cap, heap, consts,
+                              ctx,
                               budget, trace)
         if not options:
             return None
@@ -271,6 +273,28 @@ def compose(goal: Any, heap: Heap, caps: tuple[Capability, ...] | None = None,
     stalled_rounds = 0
     patience = budget.patience
     seen_goals = 0
+    lane = carve(ctx.credit)         # carved hot paths, if anything is learned
+    by_name = {cap.name: cap for cap in caps}
+    streak = 0
+    trail: Entity | None = None
+
+    def widen() -> None:
+        """A product from a new module entered the medium: previously
+        unreachable interactions come within the horizon, and the terrain
+        is resurveyed."""
+        nonlocal names, caps, consts, terrain, by_name
+        if not roaming:
+            return
+        grown_names = _module_names(heap, goal)
+        if grown_names == names:
+            return
+        names = grown_names
+        caps, grown = _nearby(names)
+        if not pinned:
+            consts = grown
+        terrain = distances(caps, goal)
+        by_name = {cap.name: cap for cap in caps}
+        trace.note("neighborhood", modules=list(names))
 
     def materialize(bound: Bound) -> tuple[Any, Entity | None]:
         if isinstance(bound.source, Entity):
@@ -286,8 +310,7 @@ def compose(goal: Any, heap: Heap, caps: tuple[Capability, ...] | None = None,
         return None, None
 
     def finished() -> Outcome | None:
-        goals = [e for e in heap.live()
-                 if compatible(e.value, goal) and accept(e.value)]
+        goals = [e for e in heap.recent(goal, 64) if accept(e.value)]
         if not goals:
             return None
         ranked = []
@@ -312,10 +335,80 @@ def compose(goal: Any, heap: Heap, caps: tuple[Capability, ...] | None = None,
         trace.note("won", ident=best.ident, producer=best.producer)
         return Outcome(best, trace)
 
+    def ride() -> None:
+        """Take the carved groove while its predictions keep coming true.
+        Full provenance, digests, budget and trace are preserved; the first
+        disagreement hands control back to scored exploration."""
+        nonlocal trail, streak
+        current = trail
+        taken = 0
+        pins: dict[tuple[str, str], tuple[Any, Entity | None] | None] = {}
+        trace.note("groove", producer=current.producer,
+                   successors=list(lane.table.get(current.producer, ())))
+
+        def attempt(name: str):
+            nonlocal taken
+            cap = by_name.get(name)
+            if cap is None or trace.counters["calls"] >= budget.calls:
+                return None
+            arguments, parents, keys = [], [], []
+            chained = False
+            for parameter, core, allows_none in cap.anatomy:
+                if not chained and compatible(current.value, core):
+                    arguments.append(current.value)
+                    parents.append(current)
+                    keys.append(current.ident)
+                    chained = True
+                    continue
+                slot = (name, parameter)
+                if slot not in pins:
+                    options = _candidates(parameter, core, allows_none, cap,
+                                          heap, consts, ctx, budget, trace)
+                    pins[slot] = (materialize(options[0]) if options else None)
+                pin = pins[slot]
+                if pin is None:
+                    return None
+                arguments.append(pin[0])
+                if pin[1] is not None:
+                    parents.append(pin[1])
+                keys.append(pin[1].ident if pin[1] is not None else "absent")
+            if not chained:
+                return None
+            key = (cap.name, tuple(keys))
+            if key in attempted:
+                return None
+            attempted.add(key)
+            trace.counters["calls"] += 1
+            result = cap.fn(*arguments)
+            if result is None or isinstance(result, (list, tuple)):
+                return None    # collections return to the general rounds
+            if heap.knows(result):
+                return None
+            entity = heap.derive(result, type(result).__name__.lower(),
+                                 tuple(parents), cap.name, extra=(cap.module,))
+            heap.advance()
+            taken += 1
+            trace.counters["products"] += 1
+            trace.counters["groove"] += 1
+            trace.note("ridden", capability=cap.name, ident=entity.ident,
+                       value=preview(entity.value))
+            return entity
+
+        while (taken < 128 and trace.counters["calls"] < budget.calls
+               and not (compatible(current.value, goal)
+                        and accept(current.value))):
+            widen()
+            found = lane.follow(current.producer, attempt)
+            if found is None:
+                break
+            current = found
+        trail = current
+        if taken == 0:
+            streak = 0
+
     while True:
         ctx.refresh()
-        goals_now = sum(1 for e in heap.live()
-                        if compatible(e.value, goal) and accept(e.value))
+        goals_now = sum(1 for e in heap.recent(goal, 64) if accept(e.value))
         if goals_now:
             # Candidates exist; linger while nearby interactions keep offering
             # new ones, then choose. Multiple compositions are considered
@@ -414,23 +507,21 @@ def compose(goal: Any, heap: Heap, caps: tuple[Capability, ...] | None = None,
             if fresh:
                 heap.advance()
                 progressed = True
-                if roaming:
-                    widened = _module_names(heap, goal)
-                    if widened != names:
-                        # A product from a new module entered the medium:
-                        # previously unreachable interactions come within
-                        # the horizon, and the terrain is resurveyed.
-                        names = widened
-                        caps, grown = _nearby(names)
-                        if not pinned:
-                            consts = grown
-                        terrain = distances(caps, goal)
-                        trace.note("neighborhood", modules=list(names))
+                widen()
+                if lane is not None and len(fresh) == 1:
+                    confirmed = (trail is not None and cap.name in
+                                 lane.table.get(trail.producer or "", ()))
+                    streak = streak + 1 if confirmed else 0
+                    trail = fresh[0]
+                else:
+                    streak, trail = 0, None
                 break
             # otherwise backtrack to the next agenda item
             trace.note("backtrack", after=cap.name)
             if trace.counters["calls"] >= budget.calls:
                 break
+        if progressed and lane is not None and trail is not None and streak >= 3:
+            ride()
         stalled_rounds = 0 if progressed else stalled_rounds + 1
         if stalled_rounds > 1:
             done = finished()

@@ -1,7 +1,7 @@
 # Vessel
 
 An experimental vessel machine: a conversational program whose behavior is
-learned from files and produced by situated composition. Python 3.10+,
+learned from files and produced by situated composition. Python 3.14+,
 standard library only. No external model or service answers anything.
 
 The vessel is not a shell around computation; it is the medium computation
@@ -140,6 +140,30 @@ teaching reference, never to answer.
 initial neighborhood, regions discovered, roads considered, heap changes,
 the two competing replies, and the selection. The raw journey is
 [run/trace.json](run/trace.json).
+
+## Performance: locality as structure, hot paths as carved code
+
+GOAL.md's locality principle is implemented literally. The heap keeps
+type-ordered neighborhoods, so a parameter's candidates come from
+`Heap.recent(annotation, k)` — the local horizon — and the whole heap is
+never scanned. Entity term sets and structural digests are computed once;
+long texts digest without a full render.
+
+Hot paths come from the workload. When agenda choices keep confirming what
+the learned succession affinities predict (three in a row), the composer
+takes a **groove**: [groove.py](groove.py) generates straight-line dispatch
+source from `cap:param<producer` credit, and the chain runs without
+per-step scoring — provenance, digests, budget and trace intact. The first
+disagreement hands control back to scored exploration, so the groove is a
+cache, never the intelligence; `train` writes the generated source beside
+the model (`groove.py`) for inspection, and retraining recarves it.
+Succession affinities fade with a candidate's age: "what comes next" is
+about the frontier, not a permanent rank for stale products.
+
+Measured on reading the machine's own 18 KB model snapshot through the
+composed JSON reader: 35 s before this work, 5.8 s after (locality ≈ 3×,
+grooves and richer rehearsal the rest), identical journeys' results.
+Ordinary chat turns run in ~60 ms with roughly a third of products ridden.
 
 ## Current limitations
 

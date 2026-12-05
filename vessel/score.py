@@ -11,7 +11,7 @@ import types
 from dataclasses import dataclass, field, is_dataclass
 from typing import Any, Union, get_args, get_origin
 
-from .heap import Entity, Heap, terms
+from .heap import Entity, Heap, compatible, terms
 
 WEIGHTS = {
     "type": 1.0,      # structural compatibility (stable terrain)
@@ -68,28 +68,6 @@ def unwrap_optional(annotation: Any) -> tuple[Any, bool]:
     return annotation, False
 
 
-def compatible(value: Any, annotation: Any) -> bool:
-    if annotation in (Any, object):
-        return True
-    if annotation is None:
-        annotation = type(None)
-    origin = get_origin(annotation)
-    if origin in (Union, types.UnionType):
-        return any(compatible(value, a) for a in get_args(annotation))
-    if origin in (list, tuple, set):
-        if not isinstance(value, origin):
-            return False
-        args = [a for a in get_args(annotation) if a is not Ellipsis]
-        return all(compatible(v, args[0]) for v in value) if args else True
-    try:
-        # A bool is not a numeric configuration value merely because Python
-        # makes it a subclass of int.
-        return isinstance(value, annotation) and not (
-            annotation in (int, float) and isinstance(value, bool))
-    except TypeError:
-        return False
-
-
 def provides(annotation: Any) -> tuple[Any, ...]:
     """A collection annotation also affords its element type: its members
     become entities when the product enters the heap."""
@@ -128,10 +106,15 @@ def proximity(entity: Entity, parameter: str, annotation: Any,
     exact = compatible(entity.value, annotation) and (
         type(entity.value) is annotation or is_dataclass(entity.value))
     age = max(0, ctx.heap.tick - entity.tick)
+    freshness = 1.0 / (1.0 + age)
     cap_name = getattr(capability, "name", str(capability))
     body_terms = getattr(capability, "body_terms", frozenset())
+    # Succession affinities (`cap:param<producer`) describe the frontier —
+    # what tends to come next — so their pull fades with the candidate's
+    # age instead of anointing stale products forever.
     credit = (ctx.credit.get(f"{cap_name}:{parameter}={entity.role}", 0.0)
-              + ctx.credit.get(f"{cap_name}:{parameter}<{entity.producer}", 0.0)
+              + freshness * ctx.credit.get(
+                  f"{cap_name}:{parameter}<{entity.producer}", 0.0)
               + 0.5 * ctx.credit.get(f"role={entity.role}", 0.0))
     parts = (
         ("type", 1.0 if exact else 0.6),
@@ -140,7 +123,7 @@ def proximity(entity: Entity, parameter: str, annotation: Any,
         ("focus", overlap(entity_terms, ctx.focus)),
         ("region", overlap(entity.regions, ctx.focus_regions)),
         ("kin", 1.0 if entity.producer else 0.0),
-        ("recency", 1.0 / (1.0 + age)),
+        ("recency", freshness),
         ("credit", credit),
     )
     return Score(parts)

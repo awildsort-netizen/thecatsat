@@ -1,0 +1,8 @@
+{
+  "tides": [
+    {"day": "monday", "height": 1.2, "spring": true},
+    {"day": "tuesday", "height": 0.8, "spring": false}
+  ],
+  "buoys": [3, 5, 8],
+  "notes": ["calm", "fog", null]
+}

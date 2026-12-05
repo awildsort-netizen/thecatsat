@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 from .compose import Trace
+from .groove import carve
 from .learn import train
 from .machine import Machine
 from .model import Model
@@ -61,6 +62,11 @@ def main(argv: list[str] | None = None) -> int:
               f"{len(model.transitions)} transitions, "
               f"{len(model.credit)} learned affinities")
         print(f"saved {args.model}")
+        lane = carve(model.credit)
+        if lane is not None:
+            carved = Path(args.model).parent / "groove.py"
+            carved.write_text(lane.source, encoding="utf-8")
+            print(f"carved {len(lane.table)} grooves into {carved}")
         return 0
 
     model_path = Path(args.model)
