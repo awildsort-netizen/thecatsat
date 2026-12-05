@@ -21,9 +21,10 @@ python3 -m unittest discover -s vessel/tests -t .
 ```
 
 `train` writes a JSON snapshot (default `.vessel/machine.json`); `chat` reads
-it. `-r/--root` grants read access to a directory; the default root is the
-sample world. `--trace` prints a journey summary to stderr, or writes full
-JSON when given a file path.
+it. `-r/--root` grants read access to a directory and replaces the default;
+with no `-r`, chat may read the vessel package itself, including `samples/`.
+`--trace` prints a journey summary to stderr, or writes full JSON when given
+a file path.
 
 ## The composer
 
@@ -35,13 +36,14 @@ product from a new module enters the medium, the neighborhood widens and
 the terrain is resurveyed — building an object can open routes that were
 previously out of reach.
 
-To fill a parameter the composer weighs evidence: type compatibility,
-parameter/role name agreement, the function body's own vocabulary,
-conversational focus, shared locality tags, provenance, recency, and
-learned credit — including provenance affinities such as
-`quote_reply:material<glean` ("this parameter has gone well with values
-made by that capability"). Score components are retained so a trace can say
-why something was near ([score.py](score.py)).
+To fill a parameter the composer weighs evidence. Each signal is an ordinary
+function that turns the tokens of a prospective binding into a number:
+type, name, body, focus, region, kin, recency, and credit — including
+provenance affinities such as `quote_reply:material<glean` ("this parameter
+has gone well with values made by that capability"). Any public function
+with that supply signature, in a module the heap has reached, joins the
+score without registration. Its name is kept as a component, so a trace can
+say why something was near ([score.py](score.py)).
 
 Adding a `greeting: str` parameter to a function is enough to receive a
 suitable value from the heap or a module constant; no call sites change,
@@ -74,6 +76,15 @@ defense against exhaustive search. Some signals are stable terrain (types,
 definition locality), others are weather (focus terms from recently arrived
 entities, recency, credit).
 
+Candidate selection normally uses the newest type-compatible entities. To
+experiment with region-aware selection, pass `Budget(locality=True)` to
+`compose` or `Machine.respond`: the bounded horizon mixes recent candidates
+with candidates from the current focus regions before applying the same
+proximity scoring. This can change the selected interaction. Region
+neighborhoods are indexed as entities are added; retired entities are
+excluded. The prototype still considers only the newest candidates within
+each focused region, and goal selection retains its usual recency bound.
+
 ## Exploration and iteration
 
 The composer runs rounds against the current heap. Each round it gathers
@@ -90,6 +101,10 @@ local frontier is `Missing`. When a first acceptable goal appears the
 composer lingers a few bounded rounds (`Budget.patience`, reset by each new
 candidate) so several compositions compete, then selects by producer credit,
 request overlap and recency — the trace records why the winner won.
+If no goal is found and the current frontier is exhausted, the composer
+tries another bounded candidate window (`Budget.horizons`, default 2);
+new products return it to the most recent window. Widening remains subject
+to the call budget and appears in the trace.
 
 ## The open world
 
@@ -100,6 +115,19 @@ indexed in advance; adding a file changes later answers through rediscovery
 alone. Reads are bounded (64 KiB, depth 6, 24 entries per region) and gated:
 hidden, sensitive-named, oversized, binary, symlinked, or out-of-root things
 are quietly elsewhere.
+
+For Python-shaped source, `glean` uses syntax and token cues rather than a
+filename whitelist to extract prompt-facing comments and docstrings. It
+does not execute the source or quote code and ordinary string literals as
+comments. Unparseable source may instead be treated as ordinary text.
+The default chat root is the vessel package, so source and documents there
+are already in reach. Pass `-r` to look somewhere else instead. A document
+opened during chat carries the prompt's words. Prose, comments, and
+docstrings update a successor of the model (`absorb`); that successor is
+the live model for the rest of the conversation, and the trained snapshot
+is left unchanged. Data files are entered only when those words face the
+text. If the search ends with no facing reply, the gathered language of
+the files actually opened is what speaks.
 
 ## Training
 
@@ -114,9 +142,24 @@ stored; credit and affinity transfer to rearranged worlds where replaying a
 path would fail (see [test_transfer.py](tests/test_transfer.py)). Tests
 assert destinations, not exact traces.
 
+A test marked `@train` is a lesson the composer can read. `train` reads
+those files. Each marked string assertion is cut where the test's own
+variables sit: an assigned value found inside the assertion, or a hole in
+an f-string, becomes `{name}` in a template. `fill` writes one heap ink
+into the hole of the same name, and the composer re-enters it until the
+template can be spoken. The assertion is the specimen. Later ink can fill
+the same template; see [test_template.py](tests/test_template.py).
+A value claimed by two names stays as `{left|right}` until an ink chooses.
+Seeing the same lesson again does not raise credit a second time.
+
+[fixed.py](fixed.py) reabsorbs only `@train` source, renders one held-out
+ink through `render`, and records whether those observations are stable,
+improving, drifting, oscillating, or blocked. The report is
+[run/fixedpoint.md](run/fixedpoint.md).
+
 ## Reading JSON through the medium
 
-[jsonread.py](jsonread.py) is not a parser object. A `Parse` state lives on
+[json/read.py](json/read.py) is not a parser object. A `Parse` state lives on
 the heap and tiny capabilities — `take_key`, `take_string`, `take_number`,
 `take_word`, `open_/close_` containers, `finish_json` — each apply only
 when the text ahead is their kind of ground, returning the next state. The
@@ -141,6 +184,130 @@ initial neighborhood, regions discovered, roads considered, heap changes,
 the two competing replies, and the selection. The raw journey is
 [run/trace.json](run/trace.json).
 
+## Chunks, seams and gluing
+
+[json/seam.py](json/seam.py) lets parsing begin wherever evidence exists. A
+`Chunk` is a source interval cut anywhere — inside a string, an escape, a
+number, a literal. `survey_chunk` reads it under every lexical-state
+hypothesis its position allows ("outside any string", "inside a string",
+"mid-escape"), producing a `Fragment` whose readings keep their edges
+honestly partial: a raw lead that may continue an earlier token, certain
+interior tokens, a raw tail that may continue in the next chunk. A `}` in
+the middle of a chunk may be structure or string content; both readings
+survive until source evidence decides, and scoring never overrides a
+contradiction (a hypothesis dies when its text cannot be that ground).
+
+This is sheaf-like without the category theory: fragments are local
+sections, `abut` makes the boundary between adjacent fragments an explicit
+`Seam` artifact, and `glue_seam` joins exactly the readings whose states
+can meet across it — splicing strings, escapes, numbers and literals split
+by the cut. A fragment with more closers than it can account for keeps the
+values it built and exposes the unexplained closers as outward boundary
+information; no parent is ever invented, and unknown stays distinct from
+JSON null because the unknown is never represented as a value at all.
+
+Chunk boundaries never change the complete value:
+[test_jsonseam.py](tests/test_jsonseam.py) checks every single split
+position, random multi-way chunkings, regrouped joins (associativity), and
+that globally malformed input still fails under every chunking.
+
+Gluing is demand-driven. `pluck` answers a `FieldAsk` from a lone fragment
+when the field is locally complete — a consumer that needs one value does
+not force a global join, and a mid-document fragment can answer honestly
+(carrying its hypothesis) while the rest of the document never arrives.
+Only a consumer requesting the complete root (`finish_fragment` → `Json`)
+creates demand for full coverage, resolved edges, and strict validation.
+Completeness is the consumer's requirement, not a prerequisite.
+
+## Structural binding: the signature is the request
+
+[json/bind.py](json/bind.py) closes the loop from JSON to ordinary code. A
+caller defines a local dataclass and an ordinary function:
+
+```python
+@dataclass(frozen=True)
+class CrewMember:
+    name: str
+    role: str
+
+def describe_crew(members: list[CrewMember]) -> str: ...
+```
+
+With a suitable `.record`/`.json` document on the heap (or a file in the
+world), `fulfill(describe_crew, heap)` satisfies the signature with no
+loadCrew function, no adapter, no registration and no caller-written
+parsing: the requested `Shape` becomes a heap artifact, the composer finds
+the reading route, `match_shape` recognizes the structural correspondence,
+and `project` fans the suitable objects onto the heap in document order.
+Extra JSON fields (`score`) are ignored by a permitted projection; missing
+required fields and wrong types make a candidate unsuitable with the reason
+preserved; `int` may widen to `float` as a legitimate conversion; null
+never stands in for unknown. Nested requested structures are built by the
+same rules, and `match_fragment` binds from a lone fragment when its local
+evidence suffices.
+
+A singular request (`describe_person(person: CrewMember)`) with several
+suitable objects is selected only when context justifies it (a hint with a
+unique best overlap); otherwise it is honestly `Ambiguous`, never an
+arbitrary pick.
+
+## Writing as observation
+
+[json/write.py](json/write.py) mirrors the reader. Reading constructs an
+internal value from an external serialized observation; writing projects an
+internal value into one. A `ToWrite` request affords an `Emit` state, and
+small capabilities — `put_string`, `put_number`, `put_word`,
+`open_/grow_/close_` for arrays and objects, `seal` — each apply only when
+the top of the agenda is their kind of ground. No `json.dumps` hides behind
+the route ([test_jsonwrite.py](tests/test_jsonwrite.py) bars stdlib JSON
+inside composed operations and verifies with it only outside them). The
+sealed `Observation` carries text, source value, validity and completeness;
+provenance and route live in the trace. Ambiguous, partial, unknown,
+unsupported and non-finite values leave no applicable interaction — the
+writer refuses to manufacture valid-looking JSON.
+
+Round trips are semantic, with type-sensitive equality: booleans are not
+numbers, null is distinct from absence, array order matters, key order does
+not, numeric spelling need not survive. `ToWrite(canonical=True)` pins key
+order when byte-stable output is wanted.
+
+## Self-persistence
+
+[persist.py](persist.py) is the experimental composed path beside the
+trusted default (`Model.save`/`Model.load` remain stdlib and remain the
+default). `warm_cycle` serializes a real model's snapshot through the
+composed writer, reads it back through the composed reader, compares with
+semantic equality, and returns the rebuilt model ready to activate; writes
+go through a scratch file and an atomic host-side replace, so the only real
+snapshot is never at risk. The untrained experiment is preserved in
+`cold_read`: a minimal seed reads the snapshot before the learned credit it
+contains is active, the result is verified externally, and only then are
+the reconstructed affinities introduced and shown navigating — the vessel
+reads its own credentials before using them. A fully composed cold start
+(bootstrapping with no trusted I/O at all) is deliberately not attempted
+yet.
+
+Distinctions worth keeping straight:
+
+- **Route composition** — the composer discovering and executing small
+  steps; never a monolithic parser or serializer behind a facade.
+- **Example guidance** — examples and learned credit steer route selection,
+  step order and numeric interpretation.
+- **Syntax knowledge** — supplied by the small lexical/structural functions
+  and validators; grammar is a hard constraint that examples cannot relax,
+  and malformed input stays rejected.
+- **Partial parsing** — fragments, seams and local sections; honest
+  boundaries instead of premature commitment.
+- **Self-reading** — the vessel's snapshot recovered through its own
+  composed reader.
+- **Self-writing** — the snapshot serialized through its own composed
+  writer, stdlib barred from the route.
+- **Warm persistence** — write-and-read with learned credit active
+  (demonstrated, measured in [run/persistence.json](run/persistence.json)).
+- **Cold self-hosting** — reading the credentials before using them
+  (demonstrated from a minimal seed); a fully composed cold start remains
+  future work.
+
 ## Performance: locality as structure, hot paths as carved code
 
 GOAL.md's locality principle is implemented literally. The heap keeps
@@ -160,10 +327,24 @@ the model (`groove.py`) for inspection, and retraining recarves it.
 Succession affinities fade with a candidate's age: "what comes next" is
 about the frontier, not a permanent rank for stale products.
 
-Measured on reading the machine's own 18 KB model snapshot through the
-composed JSON reader: 35 s before this work, 5.8 s after (locality ≈ 3×,
-grooves and richer rehearsal the rest), identical journeys' results.
-Ordinary chat turns run in ~60 ms with roughly a third of products ridden.
+Two behaviors keep long journeys local. When a capability derives a single
+product of the same type as exactly one of its parents, the parent is
+superseded — the journey moved on, and the consumed `Parse`/`Emit` state
+leaves the live scene instead of crowding every later horizon (lineage
+stays visible; the old superlinear rescanning of accumulated parse states
+came from exactly this crowd). And a round that still sifts fresh binding
+combinations is exploration, not repetition: `Stalled` now requires rounds
+in which nothing new was even attempted, so capabilities with many
+near-equal bindings (seam joiners meeting several fragments) get sifted
+rather than abandoned.
+
+Measured on the machine's own 18 KB trained snapshot
+([run/persistence.json](run/persistence.json)): the composed read took
+16,643 interactions and ~35 s before this work; it now takes ~8.7 k calls
+in ~4 s, and the full warm write-and-read cycle completes in ~12 s with the
+final live heap at 3 entities. Writer rehearsal gives the write its own
+grooves (~1.7 k ridden steps). Performance parity with stdlib JSON is not a
+goal; the journey is the point.
 
 ## Current limitations
 
@@ -174,6 +355,13 @@ Ordinary chat turns run in ~60 ms with roughly a third of products ridden.
 - The JSON reader covers standard JSON without surrogate-pair `\u` escapes;
   duplicate keys keep the last value; long documents cost many interactions
   and can exceed a turn's budget.
+- Seams glue adjacent fragments only; overlapping chunks are not yet
+  reconciled as compatibility evidence.
+- Projection fan-out deduplicates by value, so a JSON array with two
+  identical objects projects a single instance of the requested structure.
+- Warm self-persistence is experimental and slower than the trusted
+  default, which remains in place; a fully composed cold start is not
+  attempted.
 - Region-identity credit is deliberately not stored (that would be a
   route); world steering relies on term evidence plus learned capability
   and provenance affinities, so poorly named material can stay beyond the

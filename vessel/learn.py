@@ -13,10 +13,13 @@ from pathlib import Path
 
 from .compose import Budget, Missing, compose
 from .heap import Heap
-from .jsonread import _leaves
-from .lang import Prompt, Reply, _content, _overlap, _words, split_sentences
+from .json.read import _leaves
+from .json.write import Observation, ToWrite, _equivalent
+from .lang import (Prompt, Reply, _content, _overlap, _words, note_exchange,
+                    note_sentences, split_sentences)
 from .model import Model
-from .world import World
+from .template import Speech, _apply, lessons
+from .world import Document, World
 
 max_corpus_bytes = 262144
 good_enough = 0.3
@@ -25,6 +28,7 @@ good_enough = 0.3
 def observe_exchange(model: Model, user: str, assistant: str) -> None:
     model.lessons.append([user, assistant])
     _observe_sentences(model, assistant)
+    note_exchange(model, user, assistant)
     asked = _content(_words(user))
     answered = _content(_words(assistant))
     for term in asked:
@@ -40,18 +44,7 @@ def observe_text(model: Model, text: str) -> None:
 
 
 def _observe_sentences(model: Model, text: str) -> None:
-    for sentence in split_sentences(text):
-        words = list(_words(sentence))
-        if words and words[-1] not in ".!?":
-            words.append(".")
-        if len(words) < 3:
-            continue
-        start = " ".join(words[:2])
-        model.starts[start] = model.starts.get(start, 0) + 1
-        for i in range(len(words) - 2):
-            key = " ".join(words[i:i + 2])
-            bucket = model.transitions.setdefault(key, {})
-            bucket[words[i + 2]] = bucket.get(words[i + 2], 0) + 1
+    note_sentences(model, text)
 
 
 def rows(path: Path):
@@ -76,7 +69,18 @@ def train(samples: str | Path, *, seed: int = 7) -> Model:
             continue
     calibrate(model)
     rehearse(model, root)
+    rehearse_writing(model)
+    rehearse_templates(model)
     return model
+
+
+def reward_once(model: Model, trace, match: float, key: str) -> bool:
+    """The same example seen again does not raise the same affinities."""
+    if key in model.seen:
+        return False
+    model.seen.append(key)
+    _reward(model, trace, match)
+    return True
 
 
 def _reward(model: Model, trace, match: float) -> None:
@@ -178,3 +182,56 @@ def rehearse(model: Model, root: Path) -> None:
             # teaches nothing about reading it.
             if _words(outcome.value.text) == _words(leaf):
                 _reward(model, outcome.trace, 1.0)
+
+
+def rehearse_templates(model: Model) -> None:
+    """@train tests are lessons. The file is read as source; a composed fill
+    that reaches the assertion earns credit. The route is not stored."""
+    tests = Path(__file__).parent / "tests"
+    for path in sorted(tests.glob("test_*.py")):
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        found = lessons(text)
+        if not found:
+            continue
+        oracles = {speech for lesson in found
+                   if (speech := _apply(lesson.template, lesson.inks))}
+        if not oracles:
+            continue
+        heap = Heap("rehearsal")
+        heap.add(Document(text, path.name), "document")
+        try:
+            outcome = compose(Speech, heap, credit=model.credit,
+                              budget=Budget(calls=64, patience=8))
+        except Missing:
+            continue
+        if outcome.value.text in oracles:
+            reward_once(model, outcome.trace, 1.0,
+                        "template:" + outcome.value.text)
+
+
+def rehearse_writing(model: Model) -> None:
+    """Writing is rehearsed like reading: small fixtures travel through the
+    composed writer and successful journeys earn navigation credit. Trusted
+    JSON only verifies the finished observation; it never joins the route."""
+    fixtures = (
+        {"garden": {"beds": 3, "frost_safe": False},
+         "notes": ["thyme", "sage"]},
+        [1, -2.5e2, "tide", True, None, {"deep": [[]]}],
+    )
+    for value in fixtures:
+        heap = Heap("rehearsal")
+        heap.add(ToWrite(value, "fixture"), "request")
+        try:
+            outcome = compose(Observation, heap, credit=model.credit,
+                              budget=Budget(calls=512))
+        except Missing:
+            continue
+        try:
+            observed = json.loads(outcome.value.text)   # external oracle
+        except ValueError:
+            continue
+        if _equivalent(observed, value):
+            _reward(model, outcome.trace, 1.0)

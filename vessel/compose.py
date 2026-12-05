@@ -7,7 +7,9 @@ from the current heap with a local horizon. Products re-enter the medium and
 can make further interactions applicable, so loops emerge from heap evolution
 rather than written control flow. A capability returning None means "not
 applicable here"; a product the live heap already knows is no new
-information. Only repeated non-progress is stalled.
+information. A single product of the same type as exactly one of its parents
+supersedes that parent — succession, not accumulation. Only rounds in which
+nothing new is even attempted count as stalled repetition.
 """
 from __future__ import annotations
 
@@ -21,8 +23,8 @@ from typing import Any, get_type_hints
 
 from .heap import Entity, Heap, terms
 from .groove import carve
-from .score import (Context, Score, absence, compatible, overlap, provides,
-                    proximity, type_fits, unwrap_optional)
+from .score import (Context, Score, absence, compatible, measure_signature,
+                    overlap, provides, proximity, type_fits, unwrap_optional)
 
 
 class Missing(RuntimeError):
@@ -74,6 +76,8 @@ class Budget:
     fanout: int = 24        # products accepted from one collection result
     patience: int = 12      # extra rounds after the latest goal candidate
     events: int = 4000      # trace length bound
+    locality: bool = False  # mix focused-region candidates into the horizon
+    horizons: int = 2       # bounded candidate windows when no goal is found
 
 
 def discover(*modules) -> tuple[tuple[Capability, ...], tuple[Constant, ...]]:
@@ -95,6 +99,8 @@ def discover(*modules) -> tuple[tuple[Capability, ...], tuple[Constant, ...]]:
                 sig = inspect.signature(obj)
                 if any(p.name not in hints for p in sig.parameters.values()):
                     continue
+                if measure_signature(hints, tuple(sig.parameters)):
+                    continue   # a measure scores a binding; it is not a product
                 params = tuple((p, hints[p]) for p in sig.parameters)
                 anatomy = tuple((p, *unwrap_optional(a)) for p, a in params)
                 code = obj.__code__
@@ -189,6 +195,15 @@ class Outcome:
         return self.entity.value
 
 
+def _succeeded(parents: tuple[Entity, ...], product: Any) -> Entity | None:
+    """A single product of the same type as exactly one of its parents is
+    that parent's successor: the journey moved on, the consumed state is no
+    longer part of the live situation. Lineage stays visible; this is how
+    inactive chain states retire instead of crowding every later horizon."""
+    kin = [p for p in parents if type(p.value) is type(product)]
+    return kin[0] if len(kin) == 1 else None
+
+
 # ---------------------------------------------------------------- binding
 
 @dataclass(frozen=True)
@@ -208,8 +223,12 @@ class Bound:
 
 def _candidates(parameter: str, core: Any, allows_none: bool, cap: Capability,
                 heap: Heap, consts: tuple[Constant, ...], ctx: Context,
-                budget: Budget, trace: Trace) -> list[Bound]:
-    pool = heap.recent(core, budget.horizon)    # the local horizon, not the world
+                budget: Budget, trace: Trace, window: int = 0) -> list[Bound]:
+    size = budget.horizon * (window + 1)
+    pool = (heap.nearby(core, size, ctx.focus_regions)
+            if budget.locality else heap.recent(core, size))
+    start = budget.horizon * window
+    pool = pool[start:start + budget.horizon] or pool[:budget.horizon]
     found = [Bound(parameter, e, proximity(e, parameter, core, cap, ctx))
              for e in pool]
     for const in consts:
@@ -228,13 +247,13 @@ def _candidates(parameter: str, core: Any, allows_none: bool, cap: Capability,
 
 
 def _bindings(cap: Capability, heap: Heap, consts: tuple[Constant, ...],
-              ctx: Context, budget: Budget, attempted: set, trace: Trace):
+              ctx: Context, budget: Budget, attempted: set, trace: Trace,
+              window: int = 0):
     """Best unattempted binding combination for this capability, if any."""
     per_param: list[list[Bound]] = []
     for parameter, core, allows_none in cap.anatomy:
         options = _candidates(parameter, core, allows_none, cap, heap, consts,
-                              ctx,
-                              budget, trace)
+                              ctx, budget, trace, window)
         if not options:
             return None
         per_param.append(options)
@@ -273,6 +292,7 @@ def compose(goal: Any, heap: Heap, caps: tuple[Capability, ...] | None = None,
     stalled_rounds = 0
     patience = budget.patience
     seen_goals = 0
+    window = 0
     lane = carve(ctx.credit)         # carved hot paths, if anything is learned
     by_name = {cap.name: cap for cap in caps}
     streak = 0
@@ -386,6 +406,9 @@ def compose(goal: Any, heap: Heap, caps: tuple[Capability, ...] | None = None,
                 return None
             entity = heap.derive(result, type(result).__name__.lower(),
                                  tuple(parents), cap.name, extra=(cap.module,))
+            spent = _succeeded(tuple(parents), result)
+            if spent is not None:
+                heap.retire(spent)
             heap.advance()
             taken += 1
             trace.counters["products"] += 1
@@ -423,8 +446,10 @@ def compose(goal: Any, heap: Heap, caps: tuple[Capability, ...] | None = None,
             raise Exhausted(f"budget spent before {trace.goal} was reached", trace)
 
         agenda = []
+        tried_before = len(attempted)
         for cap in caps:
-            found = _bindings(cap, heap, consts, ctx, budget, attempted, trace)
+            found = _bindings(cap, heap, consts, ctx, budget, attempted, trace,
+                              window)
             if not found:
                 continue
             key, combo = found
@@ -439,6 +464,10 @@ def compose(goal: Any, heap: Heap, caps: tuple[Capability, ...] | None = None,
             done = finished()
             if done is not None:
                 return done
+            if window + 1 < budget.horizons:
+                window += 1
+                trace.note("horizon", window=window, size=budget.horizon)
+                continue
             kind = Stalled if stalled_rounds else Missing
             raise kind(f"no local interaction can reach {trace.goal}"
                        + (" (repetition without progress)" if stalled_rounds
@@ -505,6 +534,13 @@ def compose(goal: Any, heap: Heap, caps: tuple[Capability, ...] | None = None,
                            parents=list(entity.parents),
                            value=preview(product))
             if fresh:
+                window = 0
+                if len(fresh) == 1 and len(products) == 1:
+                    spent = _succeeded(tuple(parents), fresh[0].value)
+                    if spent is not None:
+                        heap.retire(spent)
+                        trace.note("superseded", ident=spent.ident,
+                                   by=fresh[0].ident)
                 heap.advance()
                 progressed = True
                 widen()
@@ -523,7 +559,10 @@ def compose(goal: Any, heap: Heap, caps: tuple[Capability, ...] | None = None,
         if progressed and lane is not None and trail is not None and streak >= 3:
             ride()
         stalled_rounds = 0 if progressed else stalled_rounds + 1
-        if stalled_rounds > 1:
+        if stalled_rounds > 1 and len(attempted) == tried_before:
+            # Not one new interaction was even attempted: the local frontier
+            # repeats without new information. A round that still sifted
+            # fresh binding combinations is exploration, not repetition.
             done = finished()
             if done:
                 return done

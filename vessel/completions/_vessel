@@ -1,0 +1,38 @@
+#compdef vessel
+
+# Parent command: vessel. Descriptions put back the context short names omit.
+# Load with: fpath+=(/path/to/vessel/completions); autoload -Uz compinit && compinit
+
+_vessel() {
+  local -a commands
+  commands=(
+    'train:learn from a corpus directory'
+    'chat:talk with a trained model'
+  )
+  if (( CURRENT == 2 )); then
+    _describe -t commands 'vessel command' commands
+    return
+  fi
+  case $words[2] in
+    train)
+      _arguments -s : \
+        '1:corpus directory:_files -/' \
+        {-m,--model}'[model file to write]:model file:_files' \
+        {-s,--seed}'[deterministic training seed]:seed:' \
+        '(-h --help)'{-h,--help}'[show help]'
+      ;;
+    chat)
+      _arguments -s : \
+        '*:prompt:' \
+        {-m,--model}'[trained model to read]:model file:_files' \
+        {-r,--root}'[world root to read]:world root:_files -/' \
+        {-t,--trace}'[journey on stderr, or JSON trace file]:trace file:_files' \
+        '(-h --help)'{-h,--help}'[show help]'
+      ;;
+    *)
+      _default
+      ;;
+  esac
+}
+
+_vessel "$@"

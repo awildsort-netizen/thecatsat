@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from vessel import Budget, Heap, Missing, compose
-from vessel.jsonread import Json, peek
+from vessel.json.read import Json, peek
 from vessel.lang import Tokens
 from vessel.learn import train
 from vessel.machine import Machine
@@ -36,6 +36,11 @@ class ComposedParsingTest(unittest.TestCase):
         for text in DOCUMENTS:
             with self.subTest(text=text):
                 self.assertEqual(read(text).value, trusted.loads(text))
+
+    def test_locality_horizon_reads_nested_data(self):
+        text = '{"beds": [{"name": "sage", "water": 2}], "active": true}'
+        self.assertEqual(read(text, Budget(calls=512, locality=True)).value,
+                         trusted.loads(text))
 
     def test_the_parse_loop_emerges_from_reentry(self):
         heap = Heap("reading")
@@ -101,7 +106,7 @@ class ChatOverJsonTest(unittest.TestCase):
                                            "what port does the server use")
         self.assertIn("8080", reply)
         widened = [e for e in trace.events if e["kind"] == "neighborhood"]
-        self.assertTrue(any("vessel.jsonread" in e["modules"]
+        self.assertTrue(any("vessel.json.read" in e["modules"]
                             for e in widened),
                         "the Parse product should widen the neighborhood")
 
@@ -112,6 +117,16 @@ class ChatOverJsonTest(unittest.TestCase):
         self.assertIn("sparse", reply.lower())
         follow_up, _ = machine.respond(heap, "is the garden frost safe")
         self.assertIn("false", follow_up.lower())
+
+    def test_locality_horizon_answers_from_unseen_json(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "config.json").write_text(
+                '{"server": {"host": "harbor", "port": 8080}}')
+            machine = Machine(self.model, (tmp,))
+            reply, _ = machine.respond(
+                machine.conversation(), "what port does the server use",
+                Budget(calls=640, patience=96, locality=True))
+        self.assertIn("8080", reply)
 
 
 if __name__ == "__main__":

@@ -4,7 +4,9 @@ import unittest
 from pathlib import Path
 
 from vessel.lang import Tokens
-from vessel.world import (FileRef, Region, World, gates, glean, read_file,
+
+FACING = Tokens(("notes",), "prompt")
+from vessel.world import (Document, FileRef, Region, World, gates, glean, read_file,
                           survey_region, max_file_bytes, max_region_depth)
 
 
@@ -69,17 +71,17 @@ class SafetyTest(unittest.TestCase):
             self.assertNotIn(".hidden.txt", revealed)
 
             self.assertIsNotNone(
-                read_file(FileRef(str(root / "ok.txt"), "ok.txt"), world))
+                read_file(FileRef(str(root / "ok.txt"), "ok.txt"), world, FACING))
             self.assertIsNone(
                 read_file(FileRef(str(root / "secret_token.txt"),
-                                  "secret_token.txt"), world))
+                                  "secret_token.txt"), world, FACING))
             self.assertIsNone(
-                read_file(FileRef(str(root / "big.txt"), "big.txt"), world))
+                read_file(FileRef(str(root / "big.txt"), "big.txt"), world, FACING))
             self.assertIsNone(
                 read_file(FileRef(str(root / "binary.bin"), "binary.bin"),
-                          world))
+                          world, FACING))
             self.assertIsNone(
-                read_file(FileRef(str(outside), "outside.txt"), world))
+                read_file(FileRef(str(outside), "outside.txt"), world, FACING))
 
     def test_symlink_does_not_leave_the_roots(self):
         with tempfile.TemporaryDirectory() as tmp, \
@@ -90,7 +92,7 @@ class SafetyTest(unittest.TestCase):
             os.symlink(secret, link)
             world = World.at(tmp)
             self.assertIsNone(
-                read_file(FileRef(str(link), "innocent.txt"), world))
+                read_file(FileRef(str(link), "innocent.txt"), world, FACING))
 
 
 class GleanTest(unittest.TestCase):
@@ -100,12 +102,43 @@ class GleanTest(unittest.TestCase):
                               "Rosemary likes sun. Granite is heavy."})
             world = World.at(tmp)
             doc = read_file(FileRef(str(Path(tmp) / "notes.txt"),
-                                    "notes.txt"), world)
+                                    "notes.txt"), world, FACING)
             tokens = Tokens(("rosemary", "sun"), "prompt")
             material = glean(doc, tokens)
             self.assertIn("Rosemary likes sun.", material.sentences)
             self.assertNotIn("Granite is heavy.", material.sentences)
             self.assertIsNone(glean(doc, Tokens(("quokka",), "prompt")))
+
+    def test_python_comments_and_docstrings_are_material_not_code(self):
+        source = Document(
+            'message = "# quokka is merely a string"\n'
+            '# Quokka journeys stay inside their own heap.\n'
+            'def travel():\n'
+            '    """Quokka paths change as the heap evolves."""\n'
+            '    raise RuntimeError("source must not execute")\n',
+            "journey.py")
+        material = glean(source, Tokens(("quokka",), "prompt"))
+        self.assertIn("Quokka journeys stay inside their own heap.",
+                      material.sentences)
+        self.assertIn("Quokka paths change as the heap evolves.",
+                      material.sentences)
+        self.assertNotIn("quokka is merely a string",
+                         " ".join(material.sentences))
+        self.assertNotIn("raise RuntimeError", " ".join(material.sentences))
+
+    def test_python_code_and_string_literals_are_not_comments(self):
+        source = Document('quokka = "# quokka is a string"\n', "sample.py")
+        self.assertIsNone(glean(source, Tokens(("quokka",), "prompt")))
+
+    def test_source_is_recognized_from_structure_not_filename(self):
+        source = Document(
+            "# Quokka paths begin nearby\n"
+            "# and lead through the heap.\n"
+            "def journey():\n"
+            "    pass\n", "notes")
+        material = glean(source, Tokens(("quokka",), "prompt"))
+        self.assertEqual(material.sentences,
+                         ("Quokka paths begin nearby and lead through the heap.",))
 
 
 if __name__ == "__main__":

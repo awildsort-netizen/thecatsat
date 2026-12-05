@@ -38,7 +38,7 @@ first round's agenda, ordered by promise:
 5. `read_file` works through nearby habitats; prose documents face `glean`,
    and the data-shaped page affords `start_json` → `parse#20`. That product
    comes from a module not yet in the neighborhood, so the neighborhood
-   **widens** to `vessel.jsonread` and the terrain is resurveyed.
+   **widens** to `vessel.json.read` and the terrain is resurveyed.
 6. Two scored rounds confirm what the learned succession affinities
    predict, and the composer takes the **groove**: ~60 parse steps
    (`take_key → take_string → … → close_object`) ride generated dispatch

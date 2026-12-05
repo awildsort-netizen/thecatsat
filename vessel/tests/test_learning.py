@@ -2,10 +2,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from vessel import Budget
+from vessel import Budget, Heap, discover
+from vessel.lang import note_exchange, note_sentences
 from vessel.learn import train
 from vessel.machine import Machine, fallback
 from vessel.model import Model
+from vessel.score import Context, proximity
+from vessel import world as world_module
 
 SAMPLES = Path(__file__).parent.parent / "samples"
 
@@ -116,6 +119,76 @@ class CorpusGrowthTest(unittest.TestCase):
             reply, _ = machine.respond(machine.conversation(),
                                        "what is a numbat")
             self.assertIn("termite", reply.lower())
+
+    def test_source_examples_teach_navigation_to_unseen_comments(self):
+        with tempfile.TemporaryDirectory() as training, \
+                tempfile.TemporaryDirectory() as world:
+            (Path(training) / "lesson.txt").write_text(
+                "# Quokka habitats stay warm in winter.\n"
+                "def shelter():\n    pass\n", encoding="utf-8")
+            model = train(training)
+            self.assertGreater(model.credit.get("glean:doc<read_file", 0.0), 0)
+
+            (Path(world) / "unseen.py").write_text(
+                "# Quokka journeys follow quiet forest trails.\n"
+                "def journey():\n    pass\n", encoding="utf-8")
+            source = world_module.Document(
+                (Path(world) / "unseen.py").read_text(encoding="utf-8"),
+                "unseen.py")
+            heap = Heap("comparison")
+            document = heap.add(source, "document", producer="read_file")
+            caps, _ = discover(world_module)
+            glean = next(cap for cap in caps if cap.name == "glean")
+            untrained = proximity(document, "doc", world_module.Document,
+                                  glean, Context.of(heap))
+            trained = proximity(document, "doc", world_module.Document,
+                                glean, Context.of(heap, model.credit))
+            self.assertGreater(dict(trained.parts)["credit"],
+                               dict(untrained.parts)["credit"])
+
+            machine = Machine(model, (world,))
+            reply, trace = machine.respond(machine.conversation(), "quokka")
+            self.assertEqual(reply, "Quokka journeys follow quiet forest trails.")
+            self.assertTrue(any(a["producer"] == "read_file"
+                                for a in trace.winner["ancestry"]))
+
+
+class ContinuationTest(unittest.TestCase):
+    """A prompt is a prefix. Known words continue, and a turn just spoken
+    becomes a prefix the next turn can use."""
+
+    def test_a_prompt_prefix_completes_trained_prose(self):
+        machine = Machine(trained())
+        reply, trace = machine.respond(machine.conversation(), "wild child")
+        self.assertIn("door", reply.lower())
+        self.assertTrue(any(a["producer"] == "prefix_draft"
+                            for a in trace.winner["ancestry"]))
+
+    def test_a_familiar_question_still_quotes(self):
+        machine = Machine(trained())
+        reply, trace = machine.respond(machine.conversation(),
+                                       "what is rosemary")
+        self.assertIn("rosemary", reply.lower())
+        self.assertEqual(trace.winner["producer"], "quote_reply")
+
+    def test_a_turn_becomes_the_next_prefix(self):
+        model = Model()
+        note_sentences(model, "Purple boats drift toward the evening star.")
+        machine = Machine(model)
+        heap = machine.conversation()
+        opened, _ = machine.respond(heap, "purple boats")
+        self.assertIn("evening star", opened.lower())
+        continued, trace = machine.respond(heap, "boats purple")
+        self.assertIn("drift", continued.lower())
+        self.assertTrue(any(a["producer"] == "prefix_draft"
+                            for a in trace.winner["ancestry"]))
+
+    def test_an_exchange_continues_from_the_utterance(self):
+        model = Model()
+        note_exchange(model, "look up", "The evening star is out tonight.")
+        reply, _ = Machine(model).respond(Machine(model).conversation(),
+                                          "look up")
+        self.assertIn("evening star", reply.lower())
 
 
 if __name__ == "__main__":

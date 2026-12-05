@@ -7,13 +7,19 @@ elsewhere — a capability that cannot act here returns None.
 """
 from __future__ import annotations
 
+import ast
+import io
+import logging
 import os
 import re
+import tokenize
 from dataclasses import dataclass
 from pathlib import Path
 
-from .jsonread import Parse
-from .lang import Material, Tokens, _content, _overlap, _words, split_sentences
+from .json.read import Parse
+from .lang import (Material, Tokens, _content, _overlap, _words,
+                   note_sentences, split_sentences)
+from .model import Model
 
 _SENSITIVE = re.compile(
     r"(^|[._-])(secret|secrets|credential|credentials|token|password|"
@@ -22,6 +28,8 @@ _SENSITIVE = re.compile(
 max_file_bytes = 65536
 max_region_entries = 24
 max_region_depth = 6
+
+_log = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -64,6 +72,7 @@ class FileRef:
 class Document:
     text: str
     origin: str
+    facing: tuple[str, ...] = ()
 
 
 def gates(world: World) -> tuple[Region, ...]:
@@ -94,7 +103,7 @@ def survey_region(region: Region, world: World) -> tuple[Region | FileRef, ...] 
     return tuple(revealed) or None
 
 
-def read_file(ref: FileRef, world: World) -> Document | None:
+def read_file(ref: FileRef, world: World, tokens: Tokens) -> Document | None:
     path = Path(ref.path)
     if not world.admits(path) or _SENSITIVE.search(path.name):
         return None
@@ -106,22 +115,91 @@ def read_file(ref: FileRef, world: World) -> Document | None:
         return None
     if not text.strip():
         return None
-    return Document(text, ref.name)
+    return Document(text, ref.name, tokens.words)
 
 
 def _datalike(doc: Document) -> bool:
     return doc.origin.endswith(".json") or doc.text.lstrip()[:1] in ("{", "[")
 
 
+def _faces(words: tuple[str, ...], text: str) -> bool:
+    asked = frozenset(w for w in words if w not in ".!?")
+    if not asked:
+        return False
+    return bool(asked & frozenset(_words(text)))
+
+
+def _speakable(doc: Document) -> str | None:
+    """Prose, or the comments and docstrings of source. Data stays with the
+    reader; braces are not sentence material."""
+    if _datalike(doc):
+        return None
+    sentences = _source_sentences(doc)
+    if sentences is None:
+        text = doc.text.strip()
+        return text or None
+    if not sentences:
+        return None
+    return " ".join(sentences)
+
+
+def _source_sentences(doc: Document) -> tuple[str, ...] | None:
+    try:
+        tree = ast.parse(doc.text, filename=doc.origin)
+    except (SyntaxError, ValueError):
+        return None
+
+    passages: list[tuple[int, int, str]] = []
+    previous_line = -1
+    previous_column = -1
+    previous_standalone = False
+    try:
+        for token in tokenize.generate_tokens(io.StringIO(doc.text).readline):
+            if token.type != tokenize.COMMENT:
+                continue
+            text = token.string[1:].strip()
+            line, column = token.start
+            standalone = not token.line[:column].strip()
+            if (text and passages and standalone and previous_standalone
+                    and line == previous_line + 1 and column == previous_column):
+                start_line, start_column, previous = passages[-1]
+                passages[-1] = (start_line, start_column, previous + " " + text)
+            elif text:
+                passages.append((line, column, text))
+            previous_line = line
+            previous_column = column
+            previous_standalone = standalone and bool(text)
+    except (tokenize.TokenError, IndentationError) as error:
+        _log.warning("Cannot tokenize source %s: %s", doc.origin, error)
+
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef,
+                             ast.AsyncFunctionDef)):
+            text = ast.get_docstring(node)
+            if text:
+                first = node.body[0]
+                passages.append((first.lineno, first.col_offset, text))
+    if not passages and not any(isinstance(
+            node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef,
+                   ast.Import, ast.ImportFrom, ast.Assign, ast.AnnAssign,
+                   ast.AugAssign)) for node in tree.body):
+        return None
+    passages.sort(key=lambda passage: (passage[0], passage[1]))
+    return tuple(sentence for _, _, text in passages
+                 for sentence in split_sentences(text))
+
+
 def glean(doc: Document, tokens: Tokens) -> Material | None:
-    """Sentences of this document that face the current prompt. Prose only:
-    data-shaped text is the reading journey's ground, not sentence ground."""
+    """Prompt-facing prose or source comments, without executing the source."""
     if _datalike(doc):
         return None
     asked = _content(tokens.words)
+    sentences = _source_sentences(doc)
+    if sentences is None:
+        sentences = split_sentences(doc.text)
     scored = sorted(
         ((_overlap(asked, _content(_words(s))), i, s)
-         for i, s in enumerate(split_sentences(doc.text))),
+         for i, s in enumerate(sentences)),
         key=lambda item: (-item[0], item[1]))
     kept = tuple(s for match, _, s in scored[:4] if match > 0)
     return Material(kept, doc.origin) if kept else None
@@ -129,7 +207,26 @@ def glean(doc: Document, tokens: Tokens) -> Material | None:
 
 def start_json(doc: Document) -> Parse | None:
     """A document shaped like data affords a reading journey. The Parse
-    product widens the neighborhood to the reader's own capabilities."""
-    if _datalike(doc):
-        return Parse(doc.text, 0, (), None, doc.origin)
-    return None
+    product widens the neighborhood to the reader's own capabilities.
+    A document opened against a prompt is entered only when that prompt
+    faces the text; a document with no facing words is itself the request."""
+    if not _datalike(doc):
+        return None
+    if doc.facing and not _faces(doc.facing, doc.text):
+        return None
+    return Parse(doc.text, 0, (), None, doc.origin)
+
+
+def absorb(doc: Document, model: Model) -> Model | None:
+    """Fold one opened document into a successor model. The prior stays
+    intact; the conversation's live model is this successor."""
+    if doc.origin in model.noticed:
+        return None
+    text = _speakable(doc)
+    if text is None:
+        return None
+    nxt = model.branch()
+    if note_sentences(nxt, text, live=True) == 0:
+        return None
+    nxt.noticed = tuple(model.noticed) + (doc.origin,)
+    return nxt

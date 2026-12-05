@@ -143,8 +143,10 @@ class Heap:
         self._digest_of: dict[int, tuple] = {}
         self._live_digests: dict[tuple, int] = {}
         self._neighborhoods: dict[type, list[Entity]] = {}
+        self._region_neighborhoods: dict[str, dict[type, list[Entity]]] = {}
         self._fit: dict[tuple[type, Any], bool | None] = {}
         self._live_cache: tuple[Entity, ...] | None = None
+        self._live_order: dict[int, Entity] = {}   # insertion-ordered, O(1) retire
 
     def __len__(self) -> int:
         return len(self.live())
@@ -166,6 +168,10 @@ class Heap:
         self._digest_of[entity.ident] = digest
         self._live_digests[digest] = self._live_digests.get(digest, 0) + 1
         self._neighborhoods.setdefault(type(value), []).append(entity)
+        for region in entity.regions:
+            neighborhood = self._region_neighborhoods.setdefault(region, {})
+            neighborhood.setdefault(type(value), []).append(entity)
+        self._live_order[entity.ident] = entity
         self._live_cache = None
         return entity
 
@@ -189,6 +195,7 @@ class Heap:
         if entity.ident in self._superseded:
             return
         self._superseded.add(entity.ident)
+        self._live_order.pop(entity.ident, None)
         self._live_cache = None
         digest = self._digest_of[entity.ident]
         remaining = self._live_digests.get(digest, 0) - 1
@@ -199,15 +206,20 @@ class Heap:
 
     def live(self) -> tuple[Entity, ...]:
         if self._live_cache is None:
-            self._live_cache = tuple(e for e in self._entities
-                                     if e.ident not in self._superseded)
+            self._live_cache = tuple(self._live_order.values())
         return self._live_cache
 
     def recent(self, annotation: Any, k: int) -> list[Entity]:
         """The local horizon for one request: newest fitting entities, found
         through type neighborhoods rather than a scan of the whole heap."""
+        return self._recent_from(self._neighborhoods, annotation, k)
+
+    def _recent_from(self, neighborhoods: dict[type, list[Entity]],
+                     annotation: Any, k: int) -> list[Entity]:
+        if k <= 0:
+            return []
         gathered: list[Entity] = []
-        for kind, neighborhood in self._neighborhoods.items():
+        for kind, neighborhood in neighborhoods.items():
             key = (kind, annotation)
             try:
                 decided = self._fit[key]
@@ -218,8 +230,10 @@ class Heap:
             if decided is False:
                 continue
             taken = 0
+            skipped = 0
             for entity in reversed(neighborhood):
                 if entity.ident in self._superseded:
+                    skipped += 1
                     continue
                 if decided is None and not compatible(entity.value, annotation):
                     continue
@@ -227,8 +241,36 @@ class Heap:
                 taken += 1
                 if taken >= k:
                     break
+            if skipped > 64 and skipped * 2 > len(neighborhood):
+                # Retired chain states crowd this neighborhood; compact so
+                # later walks stay local to the living.
+                neighborhoods[kind] = [e for e in neighborhood
+                                       if e.ident not in self._superseded]
         gathered.sort(key=lambda e: e.ident, reverse=True)
         return gathered[:k]
+
+    def nearby(self, annotation: Any, k: int,
+               regions: frozenset[str]) -> list[Entity]:
+        """Mix recent candidates with candidates from focused regions."""
+        recent = self.recent(annotation, k)
+        local: dict[int, Entity] = {}
+        for region in regions:
+            for entity in self._recent_from(
+                    self._region_neighborhoods.get(region, {}), annotation, k):
+                local[entity.ident] = entity
+        nearby = sorted(local.values(), key=lambda e: e.ident, reverse=True)[:k]
+        selected: list[Entity] = []
+        seen: set[int] = set()
+        for index in range(k):
+            for candidates in (nearby, recent):
+                if index < len(candidates):
+                    entity = candidates[index]
+                    if entity.ident not in seen:
+                        selected.append(entity)
+                        seen.add(entity.ident)
+                        if len(selected) == k:
+                            return selected
+        return selected
 
     def get(self, ident: int) -> Entity:
         return self._entities[ident]
@@ -249,17 +291,25 @@ class Heap:
             queue.extend(self._entities[i] for i in current.parents)
         return tuple(out)
 
+    def _newest(self, recent: int) -> list[Entity]:
+        """The most recently arrived live entities, without touching the
+        rest of the heap: arrival order is identity order."""
+        out: list[Entity] = []
+        for entity in reversed(self._live_order.values()):
+            out.append(entity)
+            if len(out) >= recent:
+                break
+        return out
+
     def focus_terms(self, recent: int = 5) -> frozenset[str]:
         """Changing weather: terms of the most recently arrived entities."""
-        newest = sorted(self.live(), key=lambda e: (e.tick, e.ident))[-recent:]
         out: frozenset[str] = frozenset()
-        for entity in newest:
+        for entity in self._newest(recent):
             out |= entity.term_set()
         return out
 
     def focus_regions(self, recent: int = 4) -> frozenset[str]:
-        newest = sorted(self.live(), key=lambda e: (e.tick, e.ident))[-recent:]
         out: frozenset[str] = frozenset()
-        for entity in newest:
+        for entity in self._newest(recent):
             out |= entity.regions
         return out

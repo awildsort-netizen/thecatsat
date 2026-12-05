@@ -21,6 +21,30 @@ class Model:
     credit: dict[str, float] = field(default_factory=dict)
     trained_rows: int = 0
     version: int = 1
+    # Files opened during a conversation. gathered* is the language of those
+    # files only, so an unanticipated reply is not drowned by the prior.
+    noticed: tuple[str, ...] = ()
+    gathered: dict[str, int] = field(default_factory=dict)
+    gathered_transitions: dict[str, dict[str, int]] = field(default_factory=dict)
+    seen: list[str] = field(default_factory=list)
+
+    def branch(self) -> "Model":
+        """A successor that carries the same evidence without sharing it."""
+        return Model(
+            seed=self.seed,
+            starts={k: v for k, v in self.starts.items()},
+            transitions={k: dict(v) for k, v in self.transitions.items()},
+            affinity={k: dict(v) for k, v in self.affinity.items()},
+            lessons=[list(pair) for pair in self.lessons],
+            credit=dict(self.credit),
+            trained_rows=self.trained_rows,
+            version=self.version,
+            noticed=tuple(self.noticed),
+            gathered={k: v for k, v in self.gathered.items()},
+            gathered_transitions={k: dict(v)
+                                  for k, v in self.gathered_transitions.items()},
+            seen=list(self.seen),
+        )
 
     def save(self, path: str | Path) -> None:
         target = Path(path)
@@ -31,5 +55,8 @@ class Model:
     @classmethod
     def load(cls, path: str | Path) -> "Model":
         data = json.loads(Path(path).read_text(encoding="utf-8"))
+        noticed = data.get("noticed")
+        if isinstance(noticed, list):
+            data["noticed"] = tuple(noticed)
         return cls(**{k: v for k, v in data.items()
                       if k in cls.__dataclass_fields__})

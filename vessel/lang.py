@@ -50,6 +50,13 @@ class Reply:
     origin: str
 
 
+@dataclass(frozen=True)
+class Unfaced:
+    """On the heap only after no facing reply could be reached. Its presence
+    lets gathered language speak; until then exploration is not crowded out
+    by an unrelated continuation."""
+
+
 def _words(text: str) -> tuple[str, ...]:
     return tuple(_TOKEN.findall(text.lower()))
 
@@ -84,6 +91,28 @@ def tokenize(prompt: Prompt) -> Tokens:
     return Tokens(_words(prompt.text), "prompt")
 
 
+def note_sentences(model: Model, text: str, *, live: bool = False) -> int:
+    """Count sentence starts and bigram transitions. Live notes stay in the
+    gathered tables, which are the language opened during this conversation."""
+    starts = model.gathered if live else model.starts
+    transitions = (model.gathered_transitions if live else model.transitions)
+    noted = 0
+    for sentence in split_sentences(text):
+        words = list(_words(sentence))
+        if words and words[-1] not in ".!?":
+            words.append(".")
+        if len(words) < 3:
+            continue
+        start = " ".join(words[:2])
+        starts[start] = starts.get(start, 0) + 1
+        for i in range(len(words) - 2):
+            key = " ".join(words[i:i + 2])
+            bucket = transitions.setdefault(key, {})
+            bucket[words[i + 2]] = bucket.get(words[i + 2], 0) + 1
+        noted += 1
+    return noted
+
+
 def recall(tokens: Tokens, model: Model) -> Material | None:
     """Taught exchanges whose situation resembles this one."""
     asked = _content(tokens.words)
@@ -99,6 +128,44 @@ def recall(tokens: Tokens, model: Model) -> Material | None:
     for _, _, assistant in scored[:3]:
         sentences.extend(split_sentences(assistant))
     return Material(tuple(sentences[:5]), "lessons")
+
+
+def note_exchange(model: Model, user: str, assistant: str) -> None:
+    """An utterance and its reply are one sequence, so a later prompt can
+    continue from words it just used, through the reply."""
+    left = [w for w in _words(user) if w not in ".!?"]
+    right = list(_words(assistant))
+    if not left or not right:
+        return
+    if right[-1] not in ".!?":
+        right.append(".")
+    seq = left + right
+    for i in range(len(seq) - 2):
+        key = " ".join(seq[i:i + 2])
+        bucket = model.transitions.setdefault(key, {})
+        nxt = seq[i + 2]
+        bucket[nxt] = bucket.get(nxt, 0) + 1
+
+
+def prefix_draft(tokens: Tokens, model: Model) -> Draft | None:
+    """The prompt is a prefix. Where its last two words already lead
+    somewhere, continue from there instead of choosing a fresh start."""
+    words = tuple(w for w in tokens.words if w not in ".!?")
+    if len(words) < 2:
+        return None
+    tail = words[-2:]
+    key = " ".join(tail)
+    if key in model.transitions:
+        origin = "model"
+        nxt = model.transitions[key]
+    elif key in model.gathered_transitions:
+        origin = "live"
+        nxt = model.gathered_transitions[key]
+    else:
+        return None
+    if set(nxt) <= {".", "!", "?"}:
+        return None
+    return Draft(tail, origin)
 
 
 def seed_draft(tokens: Tokens, model: Model) -> Draft | None:
@@ -119,13 +186,26 @@ def seed_draft(tokens: Tokens, model: Model) -> Draft | None:
     return Draft(tuple(best.split()), "model")
 
 
+def seed_live(tokens: Tokens, model: Model, unfaced: Unfaced) -> Draft | None:
+    """Continue from files opened on this journey, and only once the search
+    has shown that nothing already faces the prompt. The prior's transitions
+    are not used."""
+    del tokens, unfaced
+    if not model.gathered:
+        return None
+    start = max(model.gathered, key=lambda s: (model.gathered[s], s))
+    return Draft(tuple(start.split()), "live")
+
+
 def extend_draft(draft: Draft, model: Model) -> Draft | None:
     """One more step along the learned transitions; the composer re-enters
     this capability as each longer draft arrives on the heap."""
     if len(draft.words) >= max_draft_words or draft.words[-1:] == (".",):
         return None
     key = " ".join(draft.words[-2:])
-    nexts = model.transitions.get(key)
+    table = (model.gathered_transitions if draft.origin == "live"
+             else model.transitions)
+    nexts = table.get(key)
     if not nexts:
         return None
     ordered = sorted(nexts.items(), key=lambda kv: (-kv[1], kv[0]))[:3]
@@ -146,15 +226,28 @@ def finish_draft(draft: Draft) -> Reply | None:
 
 
 def quote_reply(material: Material, tokens: Tokens) -> Reply | None:
-    """Answer with the nearest supporting sentence from gathered material."""
+    """Answer with the nearest supporting sentence. A word that appears in
+    one sentence outranks a word that is repeated through the material,
+    when both cover the prompt equally."""
     asked = _content(tokens.words)
-    scored = sorted(
-        ((_overlap(asked, _content(_words(s))), i, s)
-         for i, s in enumerate(material.sentences)),
-        key=lambda item: (-item[0], item[1]))
-    if not scored or scored[0][0] <= 0:
+    parsed = [(_content(_words(sentence)), index, sentence)
+              for index, sentence in enumerate(material.sentences)]
+    seen: dict[str, int] = {}
+    for words, _, _ in parsed:
+        for word in words:
+            seen[word] = seen.get(word, 0) + 1
+    scored = []
+    for words, index, sentence in parsed:
+        shared = asked & words
+        if not shared or not words:
+            continue
+        cover = len(shared) / min(len(asked), len(words))
+        rare = sum(1.0 / seen[word] for word in shared) / len(shared)
+        scored.append((cover, rare, -index, sentence))
+    if not scored:
         return None
-    best = scored[0][2]
+    scored.sort(reverse=True)
+    best = scored[0][3]
     if not best.rstrip().endswith((".", "!", "?")):
         best = best.rstrip() + "."
     return Reply(best[:1].upper() + best[1:], material.origin)

@@ -1,0 +1,35 @@
+{
+ "credit_entries": 155,
+ "read": {
+  "bytes": 17985,
+  "counters": {
+   "calls": 8710,
+   "considered": 1366,
+   "groove": 2821,
+   "no_information": 0,
+   "products": 2946,
+   "rejected": 431,
+   "widest": 1
+  },
+  "credit_active": true,
+  "elapsed": 3.91,
+  "heap": 3
+ },
+ "semantically_equal": true,
+ "snapshot_bytes": 17985,
+ "write": {
+  "bytes": 17985,
+  "counters": {
+   "calls": 9896,
+   "considered": 16309,
+   "groove": 1660,
+   "no_information": 0,
+   "products": 3018,
+   "rejected": 3624,
+   "widest": 1
+  },
+  "credit_active": true,
+  "elapsed": 8.382,
+  "heap": 3
+ }
+}

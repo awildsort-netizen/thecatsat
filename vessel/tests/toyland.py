@@ -1,6 +1,8 @@
 """A small module of toy capabilities. Nothing registers anything."""
 from dataclasses import dataclass
 
+from vessel.heap import Entity
+
 greeting = "hello from toyland"
 oven_heat = 220
 
@@ -74,6 +76,12 @@ def stamp(bread: Bread, greeting: str) -> Card:
 
 def describe_shelf(spice: Spice | None) -> Note:
     return Note("empty shelf" if spice is None else "jar of " + spice.name)
+
+
+def spark(entity: Entity, tokens: frozenset[str]) -> float:
+    """A measure joined only because its signature fits. Sage in focus
+    pulls a sage-bearing entity nearer."""
+    return 1.0 if "sage" in entity.term_set() & tokens else 0.0
 
 
 def grow(pile: Pile) -> Pile | None:

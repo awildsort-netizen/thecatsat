@@ -14,6 +14,7 @@ from .model import Model
 
 PACKAGE = Path(__file__).parent
 DEFAULT_MODEL = Path(".vessel/machine.json")
+DEFAULT_ROOT = PACKAGE
 
 
 def summarize(trace: Trace) -> str:
@@ -23,6 +24,10 @@ def summarize(trace: Trace) -> str:
     if regions:
         lines.append("discovered: " + ", ".join(
             e["value"] for e in regions[:8]))
+    widened = [e for e in trace.events if e["kind"] == "horizon"]
+    if widened:
+        lines.append("widened candidate horizon: " + ", ".join(
+            f"window {e['window'] + 1} (size {e['size']})" for e in widened))
     calls = [e for e in trace.events if e["kind"] == "call"]
     lines.append("route: " + " -> ".join(
         dict.fromkeys(e["capability"] for e in calls)))
@@ -37,26 +42,40 @@ def summarize(trace: Trace) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="vessel")
+    parser = argparse.ArgumentParser(
+        prog="vessel", description="Train a model, then talk with it.")
     commands = parser.add_subparsers(dest="command", required=True)
 
-    training = commands.add_parser("train", help="learn from a samples folder")
-    training.add_argument("samples", nargs="?", default=str(PACKAGE / "samples"))
-    training.add_argument("-m", "--model", default=str(DEFAULT_MODEL))
-    training.add_argument("--seed", type=int, default=7)
+    training = commands.add_parser("train", help="learn from a corpus directory")
+    training.add_argument("corpus", nargs="?", metavar="CORPUS",
+                          default=str(PACKAGE / "samples"),
+                          help="directory of conversations and documents "
+                               f"(default: {PACKAGE / 'samples'})")
+    training.add_argument("-m", "--model", default=str(DEFAULT_MODEL),
+                          metavar="FILE",
+                          help=f"model file to write (default: {DEFAULT_MODEL})")
+    training.add_argument("-s", "--seed", type=int, default=7,
+                          help="deterministic training seed (default: 7)")
 
-    chat = commands.add_parser("chat", help="talk through the medium")
-    chat.add_argument("prompt", nargs="*", help="one-shot prompt; omit for a loop")
-    chat.add_argument("-m", "--model", default=str(DEFAULT_MODEL))
+    chat = commands.add_parser("chat", help="talk with a trained model")
+    chat.add_argument("prompt", nargs="*",
+                      help="one-shot prompt; omit to talk in a loop")
+    chat.add_argument("-m", "--model", default=str(DEFAULT_MODEL),
+                      metavar="FILE",
+                      help=f"trained model to read (default: {DEFAULT_MODEL})")
     chat.add_argument("-r", "--root", action="append", default=[],
-                      help="permitted world root (repeatable)")
-    chat.add_argument("--trace", nargs="?", const="-", default=None,
-                      help="print trace summary, or write full JSON to a file")
+                      metavar="DIR",
+                      help="world root to read; repeatable "
+                           "(default: the vessel package)")
+    chat.add_argument("-t", "--trace", nargs="?", const="-", default=None,
+                      metavar="FILE",
+                      help="print the journey to stderr, or write the "
+                           "full JSON trace to FILE")
 
     args = parser.parse_args(argv)
 
     if args.command == "train":
-        model = train(args.samples, seed=args.seed)
+        model = train(args.corpus, seed=args.seed)
         model.save(args.model)
         print(f"trained {model.trained_rows} exchanges, "
               f"{len(model.transitions)} transitions, "
@@ -74,7 +93,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"no model at {model_path}; run: python3 -m vessel train",
               file=sys.stderr)
         return 1
-    roots = tuple(args.root) or (str(PACKAGE / "samples" / "world"),)
+    roots = tuple(args.root) or (str(DEFAULT_ROOT),)
     machine = Machine(Model.load(model_path), roots)
     heap = machine.conversation()
 

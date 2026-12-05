@@ -4,7 +4,7 @@ from pathlib import Path
 
 from vessel import Budget, Heap, Missing, compose
 from vessel.groove import carve
-from vessel.jsonread import Json
+from vessel.json.read import Json
 from vessel.learn import train
 from vessel.world import Document
 

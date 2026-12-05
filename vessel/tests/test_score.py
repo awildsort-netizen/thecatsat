@@ -28,9 +28,24 @@ class DirectionalProximityTest(unittest.TestCase):
         score = proximity(spice, "spice", toy.Spice, BLEND, Context.of(heap))
         explained = score.as_dict()
         self.assertIn("parts", explained)
-        self.assertEqual(set(dict(score.parts)),
-                         {"type", "name", "body", "focus", "region", "kin",
-                          "recency", "credit"})
+        self.assertTrue({"type", "name", "body", "focus", "region", "kin",
+                         "recency", "credit"} <= set(dict(score.parts)))
+
+    def test_a_compatible_signature_joins_without_registration(self):
+        """A float from the tokens of the binding is a score component.
+        An incompatible function in the same module stays a capability."""
+        heap = Heap("geometry")
+        spice = heap.add(toy.Spice("sage"), "spice")
+        score = proximity(spice, "spice", toy.Spice, BLEND, Context.of(heap))
+        self.assertEqual(dict(score.parts)["spark"], 1.0)
+
+        plain = heap.add(toy.Water(1), "water")
+        quiet = proximity(plain, "water", toy.Water, BLEND, Context.of(heap))
+        self.assertEqual(dict(quiet.parts)["spark"], 0.0)
+
+        names = {cap.name for cap in discover(toy)[0]}
+        self.assertIn("mix", names)
+        self.assertNotIn("spark", names)
 
 
 class InheritedLocalityTest(unittest.TestCase):

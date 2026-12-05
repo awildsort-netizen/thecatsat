@@ -53,6 +53,26 @@ class HeapTest(unittest.TestCase):
     def test_terms_split_camel_and_snake(self):
         self.assertEqual(terms("readFile_now"), {"read", "file", "now"})
 
+    def test_nearby_mixes_focused_regions_with_recent_entities(self):
+        heap = Heap("h")
+        older = heap.add("older", regions={"garden", "herbs"})
+        heap.add("decoy one", regions={"elsewhere"})
+        recent = heap.add("decoy two", regions={"elsewhere"})
+        self.assertEqual(heap.recent(str, 2)[0], recent)
+        candidates = heap.nearby(str, 2, frozenset({"garden", "herbs"}))
+        self.assertEqual(candidates, [older, recent])
+        self.assertEqual(heap.nearby(str, 2, frozenset()), heap.recent(str, 2))
+        self.assertEqual(heap.nearby(str, 0, frozenset({"garden"})), [])
+
+    def test_nearby_skips_retired_and_value_incompatible_entities(self):
+        heap = Heap("h")
+        good = heap.add(["sage"], regions={"garden"})
+        retired = heap.add(["mint"], regions={"garden"})
+        heap.retire(retired)
+        heap.add([1], regions={"garden"})
+        self.assertEqual(heap.nearby(list[str], 2, frozenset({"garden"})),
+                         [good])
+
 
 if __name__ == "__main__":
     unittest.main()

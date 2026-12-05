@@ -110,6 +110,25 @@ class BoundedExplorationTest(unittest.TestCase):
         self.assertLess(out.trace.counters["widest"], 40)
         self.assertLessEqual(out.trace.counters["calls"], budget.calls)
 
+    def test_focused_region_can_bring_an_older_candidate_into_horizon(self):
+        describe = tuple(c for c in CAPS if c.name == "describe_shelf")
+
+        def scene():
+            heap = Heap("garden")
+            heap.add(toy.Spice("sage"), "spice", regions={"garden"})
+            for _ in range(5):
+                heap.add(toy.Spice("dill"), "spice")
+            heap.add("sage", "prompt", regions={"garden"})
+            return heap
+
+        ordinary = compose(toy.Note, scene(), describe, (),
+                           budget=Budget(horizon=2, patience=0))
+        local = compose(toy.Note, scene(), describe, (),
+                        budget=Budget(horizon=2, patience=0, locality=True))
+        self.assertEqual(ordinary.value.text, "jar of dill")
+        self.assertEqual(local.value.text, "jar of sage")
+        self.assertLessEqual(local.trace.counters["widest"], 2)
+
 
 class CueDiscoveryTest(unittest.TestCase):
     """No declared capabilities at all: the composer finds them from the
